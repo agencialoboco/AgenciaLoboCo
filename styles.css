@@ -695,3 +695,27 @@ img.iphone__screen {
   background: #000;
 }
 .manifesto__figure img, .about__figure img { object-fit: cover; }
+
+/* ==========================================================================
+   V6 — Design holográfico 3D: composição geométrica atrás da frase de
+   impacto e ondas facetadas holográficas no CTA final, sempre no preto.
+   ========================================================================== */
+.statement {
+  position: relative;
+  background: #000 url("assets/img/geo3d.webp") center / cover no-repeat;
+}
+.statement::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.86), rgba(0,0,0,.78) 50%, rgba(0,0,0,.90));
+}
+.statement .container { position: relative; z-index: 1; }
+
+.final-cta {
+  position: relative;
+  background: #000 url("assets/img/ondas-holo.webp") center / cover no-repeat;
+}
+.final-cta::before {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(0,0,0,.84);
+}
+.final-cta .container { position: relative; z-index: 1; }
