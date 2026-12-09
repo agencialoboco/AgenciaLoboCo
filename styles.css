@@ -10,13 +10,13 @@
   --bg-alt: #050505;
   --surface: #0A0A0B;
   --surface-2: #101013;
-  --border: #26262C;
+  --border: rgba(255,255,255,.13);
   --text: #FFFFFF;
-  --text-dim: #B9BEC9;    /* prata platinado */
+  --text-dim: #D3D8E2;    /* prata platinado, contraste alto */
   --accent: #D8DDE8;      /* platinado sólido — texto, bordas e detalhes */
   --accent-2: #F4F6FA;    /* platinado claro — hover e foco */
-  --accent-grad: linear-gradient(115deg, #F4F6FA 0%, #C9D1E0 28%, #8E99AE 50%, #E9EDF5 72%, #AEB8CC 100%); /* holográfico platinado */
-  --accent-grad-2: linear-gradient(115deg, #FFFFFF 0%, #DDE4F0 30%, #A7B1C6 52%, #F2F5FA 74%, #C3CCDE 100%);
+  --accent-grad: linear-gradient(110deg, #F6F7FB 0%, #DFE7F5 16%, #F3E8F7 33%, #DFF5EE 50%, #FDF3D8 66%, #E3EBFB 83%, #F6F7FB 100%); /* holográfico de verdade: platinado com iridescência */
+  --accent-grad-2: linear-gradient(110deg, #FFFFFF 0%, #E8EFFF 20%, #F9EDFB 40%, #E6FBF3 58%, #FFF7DE 76%, #EDF3FF 90%, #FFFFFF 100%);
   --accent-ink: #000000;  /* texto sobre o platinado (contraste alto) */
   --ok: #D8DDE8;
   --radius: 16px;
@@ -83,8 +83,22 @@ p { margin: 0 0 1rem; }
   will-change: transform;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn--primary { background: var(--accent-grad); color: var(--accent-ink); box-shadow: 0 12px 30px -10px rgba(205,213,230,.5); }
-.btn--primary:hover { background: var(--accent-grad-2); }
+@keyframes holoShift { to { background-position: 200% center; } }
+@keyframes spinSlow { to { transform: translateY(-50%) rotate(360deg); } }
+@keyframes marqueeMove { to { transform: translateX(-50%); } }
+
+::selection { background: var(--accent); color: #000; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.22); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.38); }
+
+.btn--primary { background: var(--accent-grad); background-size: 200% auto; animation: holoShift 7s linear infinite; color: var(--accent-ink); box-shadow: 0 12px 30px -10px rgba(205,213,230,.5); position: relative; overflow: hidden; }
+.btn--primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: -80%; width: 50%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-20deg); transition: left .6s var(--ease); pointer-events: none; }
+.btn--primary:hover::after { left: 130%; }
+.btn--primary:hover { background: var(--accent-grad-2); background-size: 200% auto; }
+.btn--ghost { background: transparent; color: var(--text); border-color: rgba(255,255,255,.38); }
+.btn--ghost:hover { border-color: #FFFFFF; color: #FFFFFF; background: rgba(255,255,255,.06); }
 .btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
 .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -416,4 +430,100 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
   .nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* ==========================================================================
+   V2 — Holográfico vivo, personalidade e interações
+   (o gradiente platinado chapado virou folha holográfica iridescente em
+   movimento; entram geometria girando, letreiro, brilho que segue o mouse,
+   números que contam e seções que surgem na rolagem)
+   ========================================================================== */
+
+/* Hero: o lobo aparece (overlay mais leve à direita) e a grade vira textura
+   discreta só do lado do texto; saem as faixas diagonais que riscavam a foto */
+.hero {
+  background:
+    linear-gradient(100deg, rgba(0,0,0,.96) 30%, rgba(0,0,0,.64) 58%, rgba(0,0,0,.26)),
+    url("assets/img/hero-lobo.jpg") right center / cover no-repeat;
+}
+.hero::before {
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 76px 76px;
+  -webkit-mask-image: linear-gradient(90deg, #000 22%, transparent 68%);
+  mask-image: linear-gradient(90deg, #000 22%, transparent 68%);
+}
+.hero__geo {
+  position: absolute; z-index: 0; right: -70px; top: 50%;
+  width: min(560px, 62vw); height: auto; opacity: .5;
+  transform: translateY(-50%);
+  animation: spinSlow 70s linear infinite;
+  pointer-events: none;
+}
+@media (max-width: 640px) { .hero__geo { opacity: .28; right: -130px; width: 92vw; } }
+.hero .accent { background-size: 200% auto; animation: holoShift 6s linear infinite; }
+
+/* Losango holográfico antes de cada eyebrow */
+.eyebrow::before {
+  content: ""; display: inline-block; width: 8px; height: 8px;
+  margin-right: 10px; transform: rotate(45deg);
+  background: var(--accent-grad); vertical-align: 1px;
+}
+
+/* Letreiro em movimento entre o hero e as métricas */
+.marquee { overflow: hidden; background: #000; border-bottom: 1px solid var(--border); padding: 20px 0; }
+.marquee__track { display: flex; align-items: center; gap: 2.6rem; width: max-content; animation: marqueeMove 30s linear infinite; }
+.marquee__track span { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(1.35rem, 3.4vw, 2.15rem); white-space: nowrap; line-height: 1; }
+.mq-holo { background: var(--accent-grad); background-size: 200% auto; animation: holoShift 7s linear infinite; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.mq-line { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.55); }
+.mq-dot { color: var(--accent); font-size: 1rem !important; }
+
+/* Números das métricas em holográfico animado */
+.stat__num {
+  background: var(--accent-grad); background-size: 200% auto; animation: holoShift 7s linear infinite;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.stats__note { opacity: 1; }
+
+/* Plano em destaque: borda holográfica viva */
+.plan--featured {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--accent-grad) border-box;
+  background-size: auto, 300% 300%;
+  animation: featBorder 9s linear infinite;
+}
+@keyframes featBorder { to { background-position: 0 0, 300% center; } }
+
+/* Pilares: filete superior em degradê holográfico */
+.pillar { border-top: 3px solid transparent; border-image: linear-gradient(90deg, var(--accent) 0%, rgba(216,221,232,.06) 90%) 1; }
+
+/* Brilho que segue o mouse nos cards */
+.card, .material { position: relative; overflow: hidden; }
+.card::after, .material::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.10), transparent 65%);
+  opacity: 0; transition: opacity .3s var(--ease);
+}
+.card:hover::after, .material:hover::after { opacity: 1; }
+
+/* Surgimento suave na rolagem */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Fotos com tratamento frio, pra conversar com o preto e o platinado */
+.manifesto__mark img, .about__mark img { filter: grayscale(.45) contrast(1.07) brightness(.9); }
+
+/* Cabeçalho ganha sombra ao rolar */
+.site-header.scrolled { box-shadow: 0 12px 32px rgba(0,0,0,.65); border-bottom-color: rgba(255,255,255,.2); }
+
+/* Detalhes de acabamento */
+.iphone { border-color: rgba(255,255,255,.18); }
+.form__hint { font-size: .88rem; }
+
+/* Marca gigante vazada no fim do rodapé */
+.footer__giant {
+  margin-top: 44px; text-align: center; user-select: none; overflow: hidden;
+  font-size: clamp(3.6rem, 13.5vw, 10.5rem); font-weight: 900; line-height: .95;
+  letter-spacing: .01em; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.14);
 }

@@ -111,6 +111,24 @@
     <!-- ===================== HERO ===================== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="hero__geo" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="holoStroke" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F6F7FB" />
+            <stop offset=".25" stop-color="#DFE7F5" />
+            <stop offset=".45" stop-color="#F3E8F7" />
+            <stop offset=".62" stop-color="#DFF5EE" />
+            <stop offset=".8" stop-color="#FDF3D8" />
+            <stop offset="1" stop-color="#E3EBFB" />
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="188" stroke="url(#holoStroke)" stroke-width="1" />
+        <circle cx="200" cy="200" r="132" stroke="url(#holoStroke)" stroke-width="1" stroke-dasharray="3 9" />
+        <rect x="92" y="92" width="216" height="216" stroke="url(#holoStroke)" />
+        <rect x="92" y="92" width="216" height="216" transform="rotate(30 200 200)" stroke="url(#holoStroke)" />
+        <rect x="92" y="92" width="216" height="216" transform="rotate(60 200 200)" stroke="url(#holoStroke)" />
+        <rect x="176" y="176" width="48" height="48" transform="rotate(45 200 200)" fill="url(#holoStroke)" opacity=".85" />
+      </svg>
       <div class="container hero__inner">
         <p class="eyebrow">Agência de marketing digital &middot; Rio de Janeiro</p>
         <h1 id="hero-title">Transformamos ideias em <span class="accent">resultados palpáveis</span></h1>
@@ -131,6 +149,13 @@
         </ul>
       </div>
     </section>
+
+    <!-- ===================== LETREIRO ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="mq-holo">Estratégia</span><span class="mq-dot">&#9670;</span><span class="mq-line">Tráfego pago</span><span class="mq-dot">&#9670;</span><span class="mq-holo">Conteúdo</span><span class="mq-dot">&#9670;</span><span class="mq-line">Branding</span><span class="mq-dot">&#9670;</span><span class="mq-holo">Automação</span><span class="mq-dot">&#9670;</span><span class="mq-line">SEO</span><span class="mq-dot">&#9670;</span><span class="mq-holo">Estratégia</span><span class="mq-dot">&#9670;</span><span class="mq-line">Tráfego pago</span><span class="mq-dot">&#9670;</span><span class="mq-holo">Conteúdo</span><span class="mq-dot">&#9670;</span><span class="mq-line">Branding</span><span class="mq-dot">&#9670;</span><span class="mq-holo">Automação</span><span class="mq-dot">&#9670;</span><span class="mq-line">SEO</span><span class="mq-dot">&#9670;</span>
+      </div>
+    </div>
 
     <!-- ===================== MÉTRICAS / CREDIBILIDADE ===================== -->
     <section class="stats" aria-label="Por que marketing digital">
@@ -638,6 +663,7 @@
     <div class="container footer__legal">
       <p>&copy; <span id="ano">2026</span> Agência Lobo &amp; Co. Todos os direitos reservados.</p>
     </div>
+    <div class="footer__giant" aria-hidden="true">LOBO &amp; CO</div>
   </footer>
 
   <a class="whatsapp-float" href="https://wa.me/5521979716810?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Lobo%20%26%20Co." target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-cta="float-whatsapp">

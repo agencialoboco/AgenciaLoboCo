@@ -148,3 +148,68 @@
     });
   });
 })();
+
+// Agência Lobo & Co — camada V2: interações (revelar na rolagem, brilho que
+// segue o mouse, números que contam, cabeçalho com sombra ao rolar)
+(function () {
+  "use strict";
+
+  var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Cabeçalho com sombra ao rolar
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var aoRolar = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    aoRolar();
+  }
+
+  // Surgimento suave das seções e cards na rolagem
+  var alvos = document.querySelectorAll(".section__head, .card, .step, .plan, .pillar, .material, .stat, .form, .contact__card, .manifesto__inner, .ig");
+  if ("IntersectionObserver" in window && !reduzMovimento) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    alvos.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  // Brilho holográfico que segue o mouse nos cards
+  if (window.matchMedia("(pointer: fine)").matches && !reduzMovimento) {
+    document.querySelectorAll(".card, .material").forEach(function (el) {
+      el.addEventListener("pointermove", function (ev) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
+        el.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
+      });
+    });
+  }
+
+  // Números das métricas contando ao entrar na tela
+  var numeros = document.querySelectorAll(".stat__num");
+  function contar(el) {
+    var texto = el.textContent.trim();
+    var m = texto.match(/^(\D*)([\d]+(?:[.,]\d+)?)(\D*)$/);
+    if (!m) return;
+    var alvo = parseFloat(m[2].replace(",", "."));
+    if (reduzMovimento || !("requestAnimationFrame" in window)) { el.textContent = texto; return; }
+    var inicio = null, duracao = 1300;
+    function passo(ts) {
+      if (!inicio) inicio = ts;
+      var p = Math.min((ts - inicio) / duracao, 1);
+      var atual = alvo * (1 - Math.pow(1 - p, 3));
+      el.textContent = m[1] + Math.round(atual) + m[3];
+      if (p < 1) requestAnimationFrame(passo); else el.textContent = texto;
+    }
+    requestAnimationFrame(passo);
+  }
+  if ("IntersectionObserver" in window) {
+    var ioNum = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { contar(e.target); ioNum.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    numeros.forEach(function (el) { ioNum.observe(el); });
+  }
+})();
