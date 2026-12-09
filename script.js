@@ -213,3 +213,55 @@
     numeros.forEach(function (el) { ioNum.observe(el); });
   }
 })();
+
+/* V8: nós de rede no hero + reveal ao rolar */
+(function () {
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var alvos = document.querySelectorAll("main section:not(.hero)");
+  if ("IntersectionObserver" in window && !reduz) {
+    alvos.forEach(function (el) { el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    alvos.forEach(function (el) { io.observe(el); });
+  }
+  var cv = document.querySelector(".hero__nodes");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var hero = cv.parentElement;
+  var W = 0, H = 0, pontos = [];
+  function resize() { W = cv.width = hero.clientWidth; H = cv.height = hero.clientHeight; }
+  resize();
+  window.addEventListener("resize", resize);
+  var N = window.innerWidth < 640 ? 24 : 42;
+  for (var i = 0; i < N; i++) {
+    pontos.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.0007, vy: (Math.random() - 0.5) * 0.0007 });
+  }
+  function desenhar() {
+    ctx.clearRect(0, 0, W, H);
+    var i, j, p, q, dx, dy, d;
+    for (i = 0; i < pontos.length; i++) {
+      p = pontos[i]; p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > 1) p.vx *= -1;
+      if (p.y < 0 || p.y > 1) p.vy *= -1;
+    }
+    for (i = 0; i < pontos.length; i++) {
+      for (j = i + 1; j < pontos.length; j++) {
+        p = pontos[i]; q = pontos[j];
+        dx = (p.x - q.x) * W; dy = (p.y - q.y) * H;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 150) {
+          ctx.strokeStyle = "rgba(255,255,255," + (0.13 * (1 - d / 150)).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x * W, p.y * H); ctx.lineTo(q.x * W, q.y * H); ctx.stroke();
+        }
+      }
+    }
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    for (i = 0; i < pontos.length; i++) {
+      p = pontos[i];
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, 1.6, 0, 6.2832); ctx.fill();
+    }
+    if (!reduz) requestAnimationFrame(desenhar);
+  }
+  desenhar();
+})();

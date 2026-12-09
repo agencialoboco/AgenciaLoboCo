@@ -769,3 +769,63 @@ img.iphone__screen {
   border-radius: 14px;
   display: block;
 }
+
+/* ================= V8: especificação do Gabriel (JSON) ================= */
+:root {
+  --bg8: #050505;
+  --bg8-2: #0A0A0A;
+  --texto8: #FFFFFF;
+  --texto8-2: #A1A1AA;
+  --holo8: linear-gradient(135deg, #E0E0E0 0%, #FFFFFF 25%, #D4D4D8 50%, #E2E8F0 75%, #FFFFFF 100%);
+  --glow8: rgba(255, 255, 255, 0.15);
+}
+body { background: var(--bg8); font-family: "Inter", "Poppins", system-ui, sans-serif; }
+h1, h2, h3, .stat__num, .plan__price, .footer__giant { font-family: "Space Grotesk", "Poppins", sans-serif; letter-spacing: -0.02em; }
+.site-header { background: rgba(5, 5, 5, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.hero__nodes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.55; }
+.hero__geo { animation: float8 14s ease-in-out infinite; }
+@keyframes float8 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.card, .plan, .material, .contact__card, .step, .pillar {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+.card:hover, .plan:hover, .material:hover, .contact__card:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 44px -18px rgba(0, 0, 0, 0.8), 0 0 34px -4px var(--glow8);
+}
+.plan--featured, .card--flagship {
+  border: 1px solid transparent;
+  background: linear-gradient(#0A0A0A, #0A0A0A) padding-box, var(--holo8) border-box;
+}
+.card__badge {
+  display: inline-block; margin-top: 14px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(#0A0A0A, #0A0A0A) padding-box, var(--holo8) border-box;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF;
+}
+.stat__num { background: var(--holo8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.plan__auto { background: var(--holo8); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+.btn--primary::after { animation: shimmer8 5s ease-in-out infinite; }
+@keyframes shimmer8 { 0%, 70% { left: -80%; } 90%, 100% { left: 135%; } }
+.flagship { position: relative; padding: 96px 0; background: var(--bg8-2); overflow: hidden; border-block: 1px solid rgba(255, 255, 255, 0.07); }
+.flagship__geo { position: absolute; right: -110px; top: 50%; transform: translateY(-50%); width: 430px; height: 430px; opacity: 0.16; pointer-events: none; animation: float8 16s ease-in-out infinite; }
+.flagship__inner { position: relative; max-width: 780px; }
+.flagship__desc { color: var(--texto8-2); font-size: 1.08rem; line-height: 1.65; margin-top: 18px; }
+.flagship__bullets { list-style: none; margin: 30px 0 36px; padding: 0; display: grid; gap: 14px; }
+.flagship__bullets li { position: relative; padding-left: 24px; font-weight: 500; }
+.flagship__bullets li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 10px; background: var(--holo8); transform: rotate(45deg); }
+.form input, .form textarea, .form select {
+  background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); border-radius: 0;
+}
+.form input:focus, .form textarea:focus, .form select:focus {
+  outline: none; border-bottom: 2px solid transparent; border-image: var(--holo8) 1;
+}
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero__geo, .flagship__geo { animation: none; }
+  .btn--primary::after { animation: none; }
+}

@@ -43,6 +43,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" />
 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Dados estruturados: negócio local (SEO) -->
@@ -110,6 +111,7 @@
           <span></span><span></span><span></span>
         </button>
         <ul class="nav__list" id="menu">
+          <li><a href="#automacao">Automação</a></li>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#diferenciais">Diferenciais</a></li>
           <li><a href="#pacotes">Pacotes</a></li>
@@ -125,6 +127,7 @@
     <!-- ===================== HERO ===================== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__nodes" aria-hidden="true"></canvas>
       <svg class="hero__geo" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="holoStroke" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
@@ -145,15 +148,15 @@
       </svg>
       <div class="container hero__inner">
         <p class="eyebrow">Agência de marketing digital &middot; Rio de Janeiro</p>
-        <h1 id="hero-title">Transformamos ideias em <span class="accent">resultados palpáveis</span></h1>
+        <h1 id="hero-title">Automação Inteligente e Estratégia Digital que Geram <span class="accent">Vendas Reais</span>.</h1>
         <p class="hero__lead">
-          Na vastidão digital, a Lobo &amp; Co desenha estratégias robustas de tráfego pago,
-          conteúdo e branding para transformar sua presença online em vendas de verdade.
+          Na vastidão digital, a Lobo &amp; Co une Automação de Marketing, Tráfego Pago e Branding
+          para transformar sua presença online em uma máquina de conversão.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://wa.me/5521979716810?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20diagn%C3%B3stico%20gratuito%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-cta="hero-whatsapp">
             <svg class="ic-wa" viewBox="0 0 32 32" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.7.9 3.6 1.4 5.7 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.8 16 4.8S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.5-6.9c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2.9 1.2 2.9.8 3.4.8.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
-            Quero um diagnóstico gratuito
+            Quero um diagnóstico gratuito de automação
           </a>
           <a class="btn btn--ghost" href="#servicos" data-cta="hero-servicos">Ver serviços</a>
         </div>
@@ -171,6 +174,26 @@
 
     <!-- ===================== FAIXA GEOMÉTRICA ===================== -->
     <div class="geo-band" aria-hidden="true"></div>
+    <!-- ===================== CARRO-CHEFE: AUTOMAÇÃO ===================== -->
+    <section class="flagship" id="automacao" aria-labelledby="automacao-title">
+      <svg class="flagship__geo" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+        <rect x="70" y="70" width="260" height="260" stroke="url(#holoStroke)" stroke-width="1" />
+        <rect x="70" y="70" width="260" height="260" transform="rotate(45 200 200)" stroke="url(#holoStroke)" stroke-width="1" />
+        <circle cx="200" cy="200" r="86" stroke="url(#holoStroke)" stroke-width="1" stroke-dasharray="3 9" />
+      </svg>
+      <div class="container flagship__inner">
+        <p class="eyebrow">Carro-chefe da matilha</p>
+        <h2 id="automacao-title">O Coração da Matilha: <span class="accent">Automação de Alta Performance</span></h2>
+        <p class="flagship__desc">Não apenas postamos ou anunciamos. Criamos ecossistemas que trabalham por você 24/7. Qualificação de leads, disparos inteligentes e integrações que eliminam o trabalho manual e multiplicam seus resultados.</p>
+        <ul class="flagship__bullets">
+          <li>Jornadas de lead automáticas e personalizadas</li>
+          <li>Integração total entre CRM, WhatsApp e Plataformas de Anúncio</li>
+          <li>Redução de custo operacional e aumento de escala</li>
+        </ul>
+        <a class="btn btn--primary" href="https://wa.me/5521979716810?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20ver%20como%20a%20automa%C3%A7%C3%A3o%20escala%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-cta="automacao-whatsapp">Ver como a automação escala seu negócio</a>
+      </div>
+    </section>
+
 
     <!-- ===================== LETREIRO ===================== -->
     <div class="marquee" aria-hidden="true">
@@ -235,6 +258,12 @@
         </header>
 
         <ul class="cards">
+          <li class="card card--flagship">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#holoIco)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.3"/><circle cx="19" cy="5.5" r="2.3"/><circle cx="19" cy="18.5" r="2.3"/><path d="M7.1 10.9 16.9 6.4"/><path d="M7.1 13.1l9.8 4.5"/></svg></span>
+            <span class="card__badge">Especialidade da Casa</span>
+            <h3>Automação de Marketing</h3>
+            <p>Jornadas automáticas que qualificam leads sem esforço manual repetido.</p>
+          </li>
           <li class="card">
             <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#holoIco)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="url(#holoIco)" stroke="none"/></svg></span>
             <h3>Meta Ads</h3>
@@ -279,11 +308,6 @@
             <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#holoIco)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg></span>
             <h3>E-mail Marketing</h3>
             <p>Fluxos e disparos para vender de novo para quem já te conhece.</p>
-          </li>
-          <li class="card">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#holoIco)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.3"/><circle cx="19" cy="5.5" r="2.3"/><circle cx="19" cy="18.5" r="2.3"/><path d="M7.1 10.9 16.9 6.4"/><path d="M7.1 13.1l9.8 4.5"/></svg></span>
-            <h3>Automação de Marketing</h3>
-            <p>Jornadas automáticas que qualificam leads sem esforço manual repetido.</p>
           </li>
         </ul>
       </div>
@@ -403,7 +427,7 @@
             <ul class="plan__list">
               <li>Tudo do Plus, e mais:</li>
               <li>Google Ads</li>
-              <li>E-mail marketing e automação</li>
+              <li class="plan__auto">E-mail marketing e automação</li>
               <li>Desenvolvimento de sites e blogs</li>
               <li>Criação de landing pages</li>
               <li><strong>31 criativos por mês</strong></li>
@@ -691,7 +715,7 @@
               <span>Aceito os termos de uso e a política de compartilhamento de dados: as informações enviadas são usadas apenas para responder este contato.</span>
             </label>
 
-            <button type="submit" class="btn btn--primary form__submit" data-cta="form-proposta-enviar">Solicitar proposta</button>
+            <button type="submit" class="btn btn--primary form__submit" data-cta="form-proposta-enviar">Acionar a Matilha: Solicitar Proposta</button>
             <p class="form__hint">Sua solicitação abre pronta no nosso WhatsApp — é só confirmar o envio.</p>
           </form>
         </div>
