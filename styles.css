@@ -719,3 +719,53 @@ img.iphone__screen {
   background: rgba(0,0,0,.84);
 }
 .final-cta .container { position: relative; z-index: 1; }
+
+/* ==========================================================================
+   V7 — Referências geométricas holográficas de verdade: a geometria vira
+   arte grande no layout. Composição de anéis no hero, faixa de chevrons
+   como divisor e painéis de prismas e malha facetada emoldurados nas
+   seções. Preto dominante, texto sempre por cima e legível.
+   ========================================================================== */
+
+/* Hero: a composição (anéis, quadrados rotacionados, losangos) como peça
+   de arte grande ao lado do título; o preto da arte some no blend screen
+   e a geometria iridescente flutua sobre o lobo */
+.hero__art {
+  margin: 0;
+  right: -24px;
+  width: min(660px, 60vw);
+  opacity: 1;
+}
+.hero__art img { width: 100%; height: auto; display: block; }
+.hero__inner { z-index: 1; }
+@media (max-width: 640px) {
+  .hero__art { opacity: .55; right: -110px; width: 98vw; }
+}
+
+/* Faixa geométrica de chevrons e losangos: divisor visual entre o hero
+   e o letreiro, com as bordas dissolvendo no preto */
+.geo-band {
+  height: clamp(130px, 17vw, 200px);
+  background:
+    linear-gradient(180deg, #000 0%, transparent 26%, transparent 74%, #000 100%),
+    #000 url("assets/img/geo-chevrons.webp") center / cover no-repeat;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Painéis de arte geométrica emoldurados (prismas no Manifesto, malha
+   facetada no Método): moldura fina holográfica, tamanho generoso */
+.geo-panel {
+  margin: clamp(44px, 6vw, 68px) 0 0;
+  padding: 10px;
+  border-radius: 22px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(#050505, #050505) padding-box, var(--accent-grad) border-box;
+  box-shadow: 0 30px 60px -24px rgba(0,0,0,.8);
+}
+.geo-panel img {
+  width: 100%;
+  height: clamp(230px, 36vw, 380px);
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
