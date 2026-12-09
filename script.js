@@ -37,7 +37,7 @@
   // ------- Instagram no iPhone: ajusta a tela à altura real do feed -------
   // O embed do Instagram envia mensagens MEASURE com a altura do conteúdo;
   // usamos isso pra tela do iPhone terminar exatamente onde o feed termina.
-  var igFrame = document.querySelector(".iphone__screen");
+  var igFrame = document.querySelector("iframe.iphone__screen");
   if (igFrame) {
     // Altura calculada pela geometria do embed de perfil:
     // cabeçalho (~132px) + 2 fileiras de posts quadrados (largura/3 cada).

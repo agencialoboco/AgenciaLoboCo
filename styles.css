@@ -128,7 +128,7 @@ p { margin: 0 0 1rem; }
   padding: clamp(64px, 12vw, 128px) 0 clamp(48px, 8vw, 96px);
   background:
     linear-gradient(100deg, rgba(0,0,0,.97) 35%, rgba(0,0,0,.85) 65%, rgba(0,0,0,.6)),
-    url("assets/img/hero-lobo.jpg") right center / cover no-repeat;
+    url("assets/img/lobo-close.webp") right center / cover no-repeat;
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -444,7 +444,7 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
 .hero {
   background:
     linear-gradient(100deg, rgba(0,0,0,.96) 30%, rgba(0,0,0,.64) 58%, rgba(0,0,0,.26)),
-    url("assets/img/hero-lobo.jpg") right center / cover no-repeat;
+    url("assets/img/lobo-close.webp") right center / cover no-repeat;
 }
 .hero::before {
   background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
@@ -683,3 +683,15 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
   .whatsapp-float { display: none; }
   body { padding-bottom: 76px; }
 }
+
+/* ==========================================================================
+   V5 — Imagens reais na identidade: lobo em close no hero, equipe, estúdio
+   e celular com crescimento no lugar do embed.
+   ========================================================================== */
+img.iphone__screen {
+  height: 600px;
+  object-fit: cover;
+  object-position: center top;
+  background: #000;
+}
+.manifesto__figure img, .about__figure img { object-fit: cover; }
