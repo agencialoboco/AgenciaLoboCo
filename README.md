@@ -3,7 +3,7 @@
 Site institucional estático da **Agência Lobo & Co** (marketing digital, Rio de Janeiro).
 HTML/CSS/JS puro, sem build e sem dependências.
 
-- **Identidade:** fundo grafite `#0E1217`, acento âmbar, tipografia Poppins.
+- **Identidade:** HOOK, fundo preto `#000000`, holográfico platinado/prata geométrico, tipografia Poppins.
 - **Conteúdo:** site WordPress antigo + Mídia Kit + Portfólio.
 - **Marca em SVG:** logo, favicon e og-image são vetoriais (recriados conforme `agencia.md`),
   então o site renderiza **sem precisar rodar nenhum script**.

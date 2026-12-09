@@ -1,25 +1,28 @@
 /* ==========================================================================
    Agência Lobo & Co — Estilos
-   Identidade: fundo grafite/noturno + acento âmbar, tipografia Poppins.
+   Identidade HOOK: preto absoluto + holográfico platinado/prata geométrico,
+   tipografia Poppins. Sem cinza, sem âmbar.
    Mobile-first, acessível (contraste AA), Core Web Vitals em mente.
    ========================================================================== */
 
 :root {
-  --bg: #0E1217;
-  --bg-alt: #131A22;
-  --surface: #182029;
-  --surface-2: #1E2833;
-  --border: #2A3742;
-  --text: #F2F5F8;
-  --text-dim: #A9B6C2;
-  --accent: #F2A007;      /* âmbar — faro do lobo */
-  --accent-2: #FFC24B;
-  --accent-ink: #1A1205;  /* texto sobre o âmbar (contraste alto) */
-  --ok: #46C98B;
+  --bg: #000000;
+  --bg-alt: #050505;
+  --surface: #0A0A0B;
+  --surface-2: #101013;
+  --border: #26262C;
+  --text: #FFFFFF;
+  --text-dim: #B9BEC9;    /* prata platinado */
+  --accent: #D8DDE8;      /* platinado sólido — texto, bordas e detalhes */
+  --accent-2: #F4F6FA;    /* platinado claro — hover e foco */
+  --accent-grad: linear-gradient(115deg, #F4F6FA 0%, #C9D1E0 28%, #8E99AE 50%, #E9EDF5 72%, #AEB8CC 100%); /* holográfico platinado */
+  --accent-grad-2: linear-gradient(115deg, #FFFFFF 0%, #DDE4F0 30%, #A7B1C6 52%, #F2F5FA 74%, #C3CCDE 100%);
+  --accent-ink: #000000;  /* texto sobre o platinado (contraste alto) */
+  --ok: #D8DDE8;
   --radius: 16px;
   --radius-sm: 10px;
   --maxw: 1160px;
-  --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
+  --shadow: 0 18px 40px -18px rgba(0,0,0,.85);
   --ease: cubic-bezier(.22,.61,.36,1);
 }
 
@@ -63,7 +66,7 @@ p { margin: 0 0 1rem; }
 /* Acessibilidade -------------------------------------------------- */
 .skip-link {
   position: absolute; left: 12px; top: -60px;
-  background: var(--accent); color: var(--accent-ink);
+  background: var(--accent-grad); color: var(--accent-ink);
   padding: 10px 16px; border-radius: 8px; font-weight: 600; z-index: 999;
   transition: top .2s var(--ease);
 }
@@ -80,15 +83,15 @@ p { margin: 0 0 1rem; }
   will-change: transform;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn--primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 12px 30px -10px rgba(242,160,7,.6); }
-.btn--primary:hover { background: var(--accent-2); }
+.btn--primary { background: var(--accent-grad); color: var(--accent-ink); box-shadow: 0 12px 30px -10px rgba(205,213,230,.5); }
+.btn--primary:hover { background: var(--accent-grad-2); }
 .btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
 .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Header ---------------------------------------------------------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(14,18,23,.82);
+  background: rgba(0,0,0,.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -99,8 +102,8 @@ p { margin: 0 0 1rem; }
 .nav__list { display: flex; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .nav__list a { padding: 8px 14px; border-radius: 999px; color: var(--text-dim); font-weight: 500; transition: color .2s; }
 .nav__list a:hover { color: var(--text); }
-.nav__cta { background: var(--accent); color: var(--accent-ink) !important; font-weight: 600; }
-.nav__cta:hover { background: var(--accent-2); }
+.nav__cta { background: var(--accent-grad); color: var(--accent-ink) !important; font-weight: 600; }
+.nav__cta:hover { background: var(--accent-grad-2); }
 
 .nav__toggle { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav__toggle span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .25s var(--ease); }
@@ -110,14 +113,27 @@ p { margin: 0 0 1rem; }
   position: relative; overflow: hidden;
   padding: clamp(64px, 12vw, 128px) 0 clamp(48px, 8vw, 96px);
   background:
-    linear-gradient(100deg, rgba(14,18,23,.96) 35%, rgba(14,18,23,.8) 65%, rgba(14,18,23,.55)),
+    linear-gradient(100deg, rgba(0,0,0,.97) 35%, rgba(0,0,0,.85) 65%, rgba(0,0,0,.6)),
     url("assets/img/hero-lobo.jpg") right center / cover no-repeat;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 54%, rgba(216,221,232,.07) 54.3%, transparent 55.2%),
+    linear-gradient(115deg, transparent 68%, rgba(216,221,232,.045) 68.3%, transparent 69.4%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 120px);
 }
 .hero__glow {
   position: absolute; inset: -20% 0 auto -10%;
   width: 70%; height: 520px;
-  background: radial-gradient(closest-side, rgba(242,160,7,.22), transparent 70%);
+  background: radial-gradient(closest-side, rgba(205,213,230,.20), transparent 70%);
   filter: blur(20px); pointer-events: none;
+}
+.hero .accent {
+  background: var(--accent-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
 }
 .hero__inner { position: relative; max-width: 760px; }
 .hero h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 900; margin-bottom: .3em; }
@@ -125,7 +141,7 @@ p { margin: 0 0 1rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 34px; }
 .hero__badges { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin: 0; padding: 0; color: var(--text-dim); font-size: .92rem; }
 .hero__badges li { position: relative; padding-left: 20px; }
-.hero__badges li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.hero__badges li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; background: var(--accent-grad); transform: rotate(45deg); }
 
 /* Stats ----------------------------------------------------------- */
 .stats { background: var(--bg-alt); border-block: 1px solid var(--border); padding: 44px 0 30px; }
@@ -166,7 +182,7 @@ p { margin: 0 0 1rem; }
 }
 .plan--featured { border-color: var(--accent); background: var(--surface-2); box-shadow: var(--shadow); }
 .plan__tag {
-  position: absolute; top: -13px; left: 28px; background: var(--accent); color: var(--accent-ink);
+  position: absolute; top: -13px; left: 28px; background: var(--accent-grad); color: var(--accent-ink);
   font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
   padding: 5px 12px; border-radius: 999px;
 }
@@ -177,8 +193,8 @@ p { margin: 0 0 1rem; }
 .plan__for { color: var(--text-dim); font-size: .95rem; margin-bottom: 1.2rem; }
 .plan__list { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 10px; flex: 1; }
 .plan__list li { position: relative; padding-left: 26px; color: var(--text); font-size: .96rem; }
-.plan__list li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 16px; border-radius: 50%; background: rgba(70,201,139,.18); background-image: none; }
-.plan__list li::after { content: "✓"; position: absolute; left: 3px; top: .05em; color: var(--ok); font-weight: 700; font-size: .85rem; }
+.plan__list li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-grad); background-image: var(--accent-grad); }
+.plan__list li::after { content: "✓"; position: absolute; left: 3px; top: .05em; color: var(--accent-ink); font-weight: 700; font-size: .85rem; }
 .plan__cta { width: 100%; }
 .plans__custom { text-align: center; margin-top: 34px; display: grid; gap: 14px; justify-items: center; }
 .plans__custom p { color: var(--text-dim); margin: 0; font-size: 1.05rem; }
@@ -207,8 +223,9 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
 /* Manifesto / O jeito Lobo ---------------------------------------- */
 .manifesto {
   background:
-    radial-gradient(900px 420px at 85% 20%, rgba(242,160,7,.28), transparent 65%),
-    linear-gradient(135deg, #10151c 0%, #1a1206 55%, #241703 100%);
+    radial-gradient(900px 420px at 85% 20%, rgba(205,213,230,.14), transparent 65%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 140px),
+    linear-gradient(135deg, #000000 0%, #050505 55%, #0A0A0C 100%);
   border-block: 1px solid var(--border);
   padding: clamp(64px, 10vw, 120px) 0;
 }
@@ -231,9 +248,9 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
 .iphone {
   position: relative;
   width: min(370px, 92vw);
-  background: #05070a;
+  background: #000000;
   border-radius: 54px;
-  border: 3px solid #2a3038;
+  border: 3px solid #26262C;
   box-shadow:
     0 30px 60px -18px rgba(0,0,0,.7),
     0 0 0 1px rgba(255,255,255,.04);
@@ -242,7 +259,7 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
 }
 .iphone__island {
   position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-  width: 100px; height: 26px; border-radius: 999px; background: #14181d;
+  width: 100px; height: 26px; border-radius: 999px; background: #000000;
   pointer-events: none;
   box-shadow: 0 0 0 1px rgba(255,255,255,.07);
 }
@@ -281,13 +298,13 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
 }
 .form__field input.is-invalid, .form__field textarea.is-invalid { border-color: #e5484d; }
 .form__promo {
-  background: rgba(242,160,7,.1); color: var(--text);
+  background: rgba(205,213,230,.08); color: var(--text);
   border: 1px dashed var(--accent); border-radius: 12px;
   padding: 14px 16px; font: inherit; font-size: .95rem; text-align: left;
   cursor: pointer; transition: background .2s var(--ease);
 }
-.form__promo:hover { background: rgba(242,160,7,.18); }
-.form__promo[aria-pressed="true"] { background: rgba(242,160,7,.24); border-style: solid; }
+.form__promo:hover { background: rgba(205,213,230,.15); }
+.form__promo[aria-pressed="true"] { background: rgba(205,213,230,.22); border-style: solid; }
 .form__promo-note { color: var(--accent); font-size: .9rem; font-weight: 600; margin: -6px 0 0; }
 .form__radios { border: 0; padding: 0; margin: 0; }
 .form__radios legend { margin-bottom: 8px; }
@@ -316,7 +333,7 @@ a.contact__card:hover { transform: translateY(-4px); border-color: var(--accent)
 .ads-table thead th { background: var(--surface-2); color: var(--accent); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
 .ads-table tbody th { text-align: left; font-weight: 600; color: var(--text); }
 .ads-table tbody tr:last-child th, .ads-table tbody tr:last-child td { border-bottom: 0; }
-.ads-table tbody tr:hover { background: rgba(242,160,7,.05); }
+.ads-table tbody tr:hover { background: rgba(205,213,230,.05); }
 .ads-table td { color: var(--text-dim); font-weight: 600; }
 .table-note { display: grid; gap: 16px; justify-items: center; text-align: center; margin-top: 28px; }
 .table-note p { color: var(--text-dim); margin: 0; }
