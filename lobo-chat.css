@@ -121,3 +121,7 @@ body:has(.lobo-cookies.is-open){padding-bottom:calc(210px + env(safe-area-inset-
  /* Sobe o suficiente para terminar antes do CTA do hero em 844x390. */
  .lobo-cookies{bottom:calc(22px + env(safe-area-inset-bottom));width:min(460px,calc(100vw - 442px))}
 }
+
+/* No fim da conversa o campo some de verdade: o display flex do formulario
+   vencia o atributo hidden e sobrava um campo desabilitado na tela. */
+.lobo-chat__form[hidden]{display:none}

@@ -55,15 +55,18 @@
       e.preventDefault();
       var bad = fields.filter(function (field) { return !validate(field); });
       if (bad.length) { bad[0].focus(); return; }
-      var linhas = [
-        "Olá, Gabriel! Vim pelo site da Lobo e quero um diagnóstico gratuito.",
-        "Nome: " + form.nome.value.trim(),
-        "Objetivo: " + form.busca.value
-      ];
-      if (form.mensagem.value.trim()) linhas.push("O que está travando: " + form.mensagem.value.trim());
-      var text = linhas.join("\n");
       track("form_submit_valid", "form-contato");
-      window.open("https://wa.me/5521979716810?text=" + encodeURIComponent(text), "_blank", "noopener");
+      /* Mesmo fluxo do icone do WhatsApp, sem repetir o que o formulario
+         ja recolheu: faltam so empresa e numero, depois resumo editavel
+         e a mensagem completa para a pessoa confirmar no WhatsApp. */
+      if (window.LOBO_CONTATO) {
+        window.LOBO_CONTATO({ nome: form.nome.value.trim(), objetivo: form.busca.value, contexto: form.mensagem.value.trim() });
+        return;
+      }
+      var linhas = ["Olá, Gabriel! Vim pelo site da Lobo e quero um diagnóstico gratuito.",
+        "Nome: " + form.nome.value.trim(), "Objetivo: " + form.busca.value];
+      if (form.mensagem.value.trim()) linhas.push("O que está travando: " + form.mensagem.value.trim());
+      window.open("https://wa.me/5521979716810?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
     });
   }
 
