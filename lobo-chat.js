@@ -96,10 +96,11 @@
   chat.setAttribute("role", "dialog");
   chat.setAttribute("aria-label", "Assistente virtual da Agência Lobo");
   chat.setAttribute("aria-modal", "true");
+  chat.setAttribute("tabindex", "-1");
   chat.hidden = true;
   chat.innerHTML =
     '<header class="lobo-chat__head"><small>Agência Lobo &amp; Co</small><strong>Assistente da Lobo</strong>' +
-    "<p>Sou a assistente virtual da Lobo, não uma pessoa. Entendo o seu momento em poucas perguntas e te deixo pronta a conversa com o Gabriel.</p>" +
+    "<p>Assistente virtual, não uma pessoa. Poucas perguntas, sem repetir nada.</p>" +
     '<div class="lobo-chat__progress"><span class="lobo-chat__step"></span><span class="lobo-chat__bar" aria-hidden="true"><i></i></span>' +
     '<button type="button" class="lobo-chat__restart">Recomeçar</button></div>' +
     '<button type="button" class="lobo-chat__close" aria-label="Fechar a assistente">×</button></header>' +
@@ -118,7 +119,7 @@
      oficial do site e os planos ja publicados; o resto o Gabriel passa. */
   var INTENTS = {
     site: {
-      label: "Site e demonstração gratuita", objetivo: "Site, começando pela demonstração gratuita",
+      label: "Site e demonstração", objetivo: "Site, começando pela demonstração gratuita",
       reply: "Boa escolha para começar sem risco: a gente monta uma demonstração gratuita do seu site, sem compromisso, e você só decide depois de ver. Se seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo, e você só paga o domínio se ficar com ele.",
       question: "Hoje, como o cliente te encontra?",
       choices: ["Ainda não tenho site", "Tenho site, mas ele não traz cliente", "Quero uma página para vender um serviço"],
@@ -145,6 +146,20 @@
       choices: ["Posto sem estratégia", "Não consigo manter o ritmo", "O perfil não passa confiança"],
       next: ["Quero um diagnóstico gratuito", "Quero marcar uma conversa"]
     },
+    branding: {
+      label: "Branding", objetivo: "Branding e identidade",
+      reply: "Branding aqui não é só logo bonita: é decidir quem a empresa atende, qual problema resolve melhor e como isso aparece igual no site, no Instagram e na conversa de venda. Criar a marca não garante registro no INPI, e isso é dito antes, sem promessa de aprovação.",
+      question: "O que mais incomoda na sua marca hoje?",
+      choices: ["Sou comparado só pelo preço", "Cada canal tem uma cara", "Estou começando do zero"],
+      next: ["Quero um diagnóstico gratuito", "Quero marcar uma conversa"]
+    },
+    google: {
+      label: "Google e SEO", objetivo: "Presença no Google e SEO",
+      reply: "Aparecer no Google começa pela base: site que o Google consegue ler, páginas de serviço claras, informações locais consistentes e caminho curto até o contato. Ninguém sério promete posição nem data, e a gente também não.",
+      question: "Hoje, quem procura o seu serviço no Google te encontra?",
+      choices: ["Não apareço", "Apareço, mas ninguém chama", "Não sei como estou"],
+      next: ["Quero um diagnóstico gratuito", "Quero marcar uma conversa"]
+    },
     planos: {
       label: "Planos e diagnóstico", objetivo: "Entender qual plano faz sentido",
       reply: "Os planos publicados são Básico R$ 1.500/mês, presença e conteúdo; Plus R$ 3.600/mês, com automação de captação e Meta Ads; Premium R$ 7.500/mês, com Google Ads, CRM e páginas. A verba de mídia é separada em todos, e o diagnóstico gratuito existe justamente para não escolher no chute.",
@@ -162,12 +177,12 @@
   };
   var STEPS = ["intencao", "contexto", "negocio", "nome", "proximoPasso", "contato", "resumo"];
 
-  var data, transcript, step, busy, finished, started = false, correcting = "", consentAsked = false;
+  var data, transcript, step, busy, finished, started = false, correcting = "", consentAsked = false, greeted = false, keyboard = false;
   function reset() {
     data = { intencao: "", nome: "", negocio: "", objetivo: "", contexto: "", contato: "", contatoPulou: false, proximoPasso: "", pagina: location.href, consentimento: null };
-    transcript = []; step = "intencao"; busy = false; finished = false; correcting = ""; consentAsked = false;
+    transcript = []; step = "intencao"; busy = false; finished = false; correcting = ""; consentAsked = false; greeted = false;
     messages.innerHTML = "";
-    input.disabled = false; sendButton.disabled = false;
+    input.disabled = false; sendButton.disabled = false; form.hidden = false;
   }
   reset();
 
@@ -189,10 +204,15 @@
     scroll();
     return el;
   }
+  /* Progresso pelo que ja se sabe, com nome de fase: quando o texto livre
+     entrega negocio e nome de uma vez, a barra anda sem o salto estranho
+     de um numero de passo para outro. */
+  var STEP_LABELS = { intencao: "Seu objetivo", contexto: "Seu momento", negocio: "Seu negócio", nome: "Quase lá", proximoPasso: "Próximo passo", contato: "Próximo passo", resumo: "Conferir o resumo" };
   function setProgress() {
-    var i = finished ? STEPS.length : Math.max(0, STEPS.indexOf(step));
-    stepLabel.textContent = finished ? "Conversa pronta" : "Passo " + (i + 1) + " de " + STEPS.length;
-    barFill.style.width = Math.round((finished ? 1 : (i + 1) / STEPS.length) * 100) + "%";
+    var known = [data.intencao, data.contexto, data.negocio, data.nome, data.proximoPasso, data.contato || data.contatoPulou]
+      .filter(function (v) { return Boolean(v); }).length;
+    stepLabel.textContent = finished ? "Conversa pronta" : (STEP_LABELS[step] || "Conversa");
+    barFill.style.width = (finished ? 100 : Math.max(8, Math.round(known / 7 * 100))) + "%";
   }
   function clearChoices() {
     Array.prototype.forEach.call(messages.querySelectorAll(".lobo-chat__choices"), function (b) { b.remove(); });
@@ -227,8 +247,13 @@
       if (after) after();
     }, 340);
   }
+  /* Foco programatico em escolha so para quem navega de teclado: no toque
+     e no mouse o anel forte parecia escolha ja selecionada. Sem teclado, o
+     foco fica no dialogo; campo de texto continua recebendo foco. */
+  document.addEventListener("keydown", function (e) { if (e.key === "Tab") keyboard = true; });
+  document.addEventListener("pointerdown", function () { keyboard = false; });
   function focusChoicesOrInput(box) {
-    var el = box ? box.querySelector("button") : (!input.disabled ? input : chat.querySelector(".lobo-chat__close"));
+    var el = box ? (keyboard ? box.querySelector("button") : chat) : (!input.disabled ? input : chat.querySelector(".lobo-chat__close"));
     if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
   }
 
@@ -254,7 +279,10 @@
     setProgress();
     var p = prefix ? prefix + " " : "";
     if (step === "intencao") {
-      say(p + greeting() + "! Eu sou a assistente virtual da Lobo. Toque no que você procura ou escreva do seu jeito, que eu entendo e não te faço repetir nada.", function () {
+      var abertura = greeted ? "Me conta o que você procura, tocando numa opção ou escrevendo do seu jeito."
+        : greeting() + "! Eu sou a assistente virtual da Lobo. Toque no que você procura ou escreva do seu jeito, que eu entendo e não te faço repetir nada.";
+      greeted = true;
+      say(p + abertura, function () {
         focusChoicesOrInput(choices(Object.keys(INTENTS).map(function (k) { return INTENTS[k].label; }), function (label) {
           var key = Object.keys(INTENTS).filter(function (k) { return INTENTS[k].label === label; })[0];
           setIntent(key, "");
@@ -270,7 +298,7 @@
     } else if (step === "nome") {
       say(p + "E como você se chama? É só para o Gabriel já te responder pelo nome.", function () { focusChoicesOrInput(null); });
     } else if (step === "proximoPasso") {
-      say(p + "Prazer, " + data.nome.split(" ")[0] + ". Qual próximo passo faz mais sentido para você?", function () {
+      say(p + (p ? "" : "Prazer, " + data.nome.split(" ")[0] + ". ") + "Qual próximo passo faz mais sentido para você?", function () {
         focusChoicesOrInput(choices(intent().next, function (label) { data.proximoPasso = label; ask("Fechado."); }));
       });
     } else if (step === "contato") {
@@ -297,16 +325,18 @@
           say("Qual próximo passo você prefere?", function () {
             focusChoicesOrInput(choices(intent().next, function (l) { data.proximoPasso = l; correcting = ""; step = "resumo"; ask("Corrigido."); }));
           });
-        } else {
-          say("Escreve o certo aqui embaixo que eu troco na hora" + (correcting === "contato" ? ", ou escreva \"sem contato\" para tirar" : "") + ".", function () { focusChoicesOrInput(null); });
-        }
+        } else promptCorrection("");
+
       }));
     });
   }
-  function askConsent() {
+  function promptCorrection(prefix) {
+    say((prefix ? prefix + " " : "") + "Escreve o certo aqui embaixo que eu troco na hora" + (correcting === "contato" ? ", ou escreva \"sem contato\" para tirar" : "") + ".", function () { focusChoicesOrInput(null); });
+  }
+  function askConsent(prefix) {
     consentAsked = true;
     step = "resumo"; setProgress();
-    say("Posso salvar esta conversa e enviar o registro ao Gabriel? Se não, nada é salvo e o botão do WhatsApp continua aqui, com o resumo pronto.", function () {
+    say((prefix ? prefix + " " : "") + "Posso salvar esta conversa e enviar o registro ao Gabriel? Se não, nada é salvo e o botão do WhatsApp continua aqui, com o resumo pronto.", function () {
       focusChoicesOrInput(choices(["Pode salvar e enviar", "Prefiro não salvar"], function (label) {
         data.consentimento = label === "Pode salvar e enviar";
         if (data.consentimento) submitLead(); else finish("recusou");
@@ -316,7 +346,7 @@
   function setIntent(key, objetivoLivre, extra) {
     data.intencao = key;
     data.objetivo = INTENTS[key].objetivo || objetivoLivre || "Conversar sobre o meu negócio";
-    ask(extra ? extra + " " + INTENTS[key].reply : INTENTS[key].reply);
+    ask(extra || INTENTS[key].reply);
   }
   function restart() {
     reset();
@@ -332,7 +362,7 @@
   }
   function finish(kind, saved, emailed) {
     finished = true; busy = false; setProgress();
-    input.disabled = true; sendButton.disabled = true;
+    input.disabled = true; sendButton.disabled = true; form.hidden = true;
     var msg;
     if (kind === "sem-contato") msg = "Pronto, e nada ficou guardado aqui. O botão abaixo abre o WhatsApp do Gabriel, 21 97971-6810, com esse resumo já preenchido: é só enviar que ele continua com você, sem você explicar tudo de novo.";
     else if (kind === "recusou") msg = "Sem problema, eu não salvo nem envio a conversa. O botão abaixo abre o WhatsApp do Gabriel, 21 97971-6810, com o resumo já preenchido.";
@@ -377,29 +407,75 @@
   function detectIntent(v) {
     if (/plano|diagnostico|pacote|mensalidade/.test(v)) return "planos";
     if (/automa|\bcrm\b|sistema|chatbot|atendimento automatico|funil/.test(v)) return "automacao";
-    if (/trafego|anuncio|\bads\b|impulsion|patrocinad|google ads|meta ads/.test(v)) return "trafego";
+    if (/trafego|anuncio|\bads\b|impulsion|patrocinad/.test(v)) return "trafego";
+    if (/branding|identidade visual|\blogo\b|logotipo|posicionamento|\bmarca\b|tom de voz/.test(v)) return "branding";
+    if (/\bseo\b|google|busca organica|indexa|nao apareco|aparecer na busca/.test(v)) return "google";
     if (/\bsite\b|landing|loja virtual|e-?commerce|pagina de vendas|demonstra/.test(v)) return "site";
     if (/instagram|conteudo|redes sociais|social media|perfil|post/.test(v)) return "instagram";
     return "";
   }
   /* Lembra o que a pessoa ja disse no texto livre, para nao perguntar de novo. */
   function harvest(value) {
-    var n = value.match(/(?:me chamo|meu nome (?:é|e)|eu sou (?:o|a)?|sou (?:o|a))\s+([A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+){0,2})/i);
-    if (n && !data.nome && !/^(dono|dona|de|do|da)$/i.test(n[1].split(" ")[0])) data.nome = n[1].replace(/\s+(e|da|do|de)$/i, "").trim();
-    var b = value.match(/(?:meu negócio (?:é|e)|meu negocio (?:é|e)|tenho um|tenho uma|somos um|somos uma|trabalho com|minha empresa (?:é|e))\s+([^.,;!?]+)/i);
-    if (b && !data.negocio) data.negocio = b[1].replace(/\s+e\s+(quero|preciso|busco|gostaria).*$/i, "").trim();
+    if (!data.nome) {
+      var n = value.match(/(?:me chamo|meu nome (?:é|e)|aqui (?:é|e) (?:o|a)|aqui quem fala (?:é|e) (?:o|a)?|eu sou (?:o|a)|sou (?:o|a))\s+([A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+){0,2})/i)
+        || value.match(/\bsou\s+([A-ZÀ-Ý][a-zà-ÿ]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ]+){0,2})/);
+      if (n && !/^(dono|dona|de|do|da|socio|sócia|sócio|proprietario|proprietário|proprietaria|proprietária)$/i.test(n[1].split(" ")[0]))
+        data.nome = n[1].replace(/\s+(e|da|do|de|dono|dona)$/i, "").trim();
+    }
+    if (data.negocio) return;
+    var b = value.match(/(?:sou|eu sou|a gente (?:é|e))\s+(?:o|a)?\s*(?:dono|dona|sócio|sócia|socio|socia|proprietário|proprietária|proprietario|proprietaria)\s+(?:de|do|da)\s+(?:uma|um|o|a)?\s*([^.,;!?]+)/i)
+      || value.match(/(?:meu negócio (?:é|e)|meu negocio (?:é|e)|minha empresa (?:é|e)|tenho|temos|somos|trabalho (?:com|numa|num|em)|atuo com|abri|montei)\s+(?:uma|um)?\s*([^.,;!?]+)/i)
+      || value.match(/\b(?:vendo|vendemos|faço|faco|fazemos)\s+([^.,;!?]+)/i);
+    if (!b) return;
+    var negocio = b[1]
+      .replace(/\s+(?:e|que)\s+(?:quero|queria|preciso|precisando|estou precisando|busco|gostaria|me chamo|não|nao|nunca|ninguém|ninguem|vende|precisa|quer).*$/i, "")
+      .replace(/\s+(?:me chamo|meu nome).*$/i, "")
+      .replace(/^(?:uma|um)\s+/i, "").trim();
+    /* So colhe quando sobra um negocio de verdade, nao uma palavra solta
+       de outra frase como "tenho duvida" ou "faco questao". */
+    if (negocio.length >= 3 && !/^(dúvida|duvida|interesse|questão|questao|certeza|pressa|site|instagram|perfil|isso|uma dúvida)/i.test(negocio))
+      data.negocio = negocio;
   }
   function knowledge(v) {
     if (/prazo|quando fica|demora|em quanto tempo/.test(v)) return "O prazo depende do escopo, então eu não vou chutar uma data aqui. O Gabriel confirma com você depois de entender o que precisa entrar.";
-    if (/quanto|preco|valor|custa|investimento|orcamento/.test(v)) {
-      if (/site|demonstra|landing/.test(v) || data.intencao === "site") return "A demonstração do site é gratuita e sem compromisso. Se gostar e seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher.";
+    if (/primeira posicao|primeiro lugar|garantia de|garantem|prometem resultado|quantas vendas/.test(v)) return "A gente não promete primeira posição no Google nem número de venda. Entrega a base encontrável, rápida e clara, e diz o que depende de conteúdo, perfil local e demanda.";
+    if (/\bcase|cases|depoimento|clientes de voces|quem ja contratou|avaliacoes/.test(v)) return "Só publicamos cliente, depoimento e resultado com autorização e prova, então eu não vou inventar nenhum aqui. Enquanto isso, você avalia o processo, a demonstração gratuita e o projeto próprio rotulado, que é este site.";
+    if (/quanto|preco|valor|custa|investimento|orcamento|mensalidade/.test(v)) {
+      var marca = /branding|identidade|\blogo\b|logotipo|\bmarca\b/.test(v);
+      var busca = (/\bseo\b|google|aparecer na busca/.test(v) && !/\bads\b|anuncio|trafego/.test(v));
+      var pagina = /\bsite\b|demonstra|landing/.test(v);
+      if (!marca && !busca && !pagina) {
+        marca = data.intencao === "branding"; busca = data.intencao === "google"; pagina = data.intencao === "site";
+      }
+      var partes = [];
+      if (marca) partes.push("Perfeito, já irei lhe passar. Branding não tem preço publicado aqui: o Gabriel avalia posicionamento, identidade e aplicações e passa o valor exato, sem faixa chutada por mim.");
+      if (busca) partes.push((partes.length ? "" : "Perfeito, já irei lhe passar. ") + "Presença no Google também não tem preço publicado; o SEO básico entra no escopo do site, com títulos, descrições, URLs limpas, sitemap e dados estruturados verdadeiros, e o trabalho contínuo o Gabriel avalia no diagnóstico.");
+      if (pagina) partes.push("A demonstração do site é gratuita e sem compromisso. Se gostar e seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher.");
+      if (partes.length) return partes.join(" ");
       if (/plano|mensal|pacote/.test(v) || data.intencao === "planos") return "Os planos publicados são Básico R$ 1.500/mês, Plus R$ 3.600/mês e Premium R$ 7.500/mês, com a verba de mídia separada.";
       return "Perfeito, já irei lhe passar. Fora do site e dos planos publicados, o Gabriel avalia o escopo e passa o valor exato, sem faixa chutada por mim.";
     }
+    if (/parcel|desconto|forma de pagamento|como (eu )?pago/.test(v)) return "O site, de R$700 a R$1.600, é parcelado em 10x. Outras condições o Gabriel confirma no escopo, sem eu prometer por ele.";
+    if (/dominio/.test(v)) return "Você só paga o domínio depois, se ficar com o site. A demonstração antes disso é gratuita e sem vínculo comercial.";
+    if (/registro|inpi|registrar/.test(v)) return "Criar a identidade não garante registro nem substitui busca e acompanhamento jurídico. Se o registro no INPI for necessário, isso é dito antes e tratado por quem responde por essa parte, sem promessa nossa de aprovação.";
+    if (/branding|identidade visual|\blogo\b|logotipo|posicionamento/.test(v)) return "Branding aqui é a decisão de quem a empresa atende, qual problema resolve melhor e como isso aparece igual no site, no Instagram e na conversa de venda, com mensagem central, tom de voz e direção de identidade aplicada às peças reais.";
+    if ((/\bseo\b|google|busca organica|indexa/.test(v)) && !/\bads\b|anuncio|trafego/.test(v)) return "Presença no Google começa pela base: site que o Google consegue ler, título e descrição próprios por página, páginas de serviço claras, informações locais consistentes entre site e perfil da empresa, e caminho curto até o contato. Publicar hoje não garante aparecer hoje, e ninguém sério promete posição nem data.";
+    if (/demonstra/.test(v)) return "A demonstração do site é gratuita, sem pagamento e sem vínculo comercial: você vê como ficaria e só decide depois. Se não seguir com o trabalho, ela sai do ar.";
     if (/reuniao|ligacao|chamada|falar com (o )?gabriel|humano|pessoa de verdade/.test(v)) return "Pode sim, e é para isso que eu existo: recolho o seu contexto em poucas perguntas e no final você chama o Gabriel no WhatsApp, 21 97971-6810, sem explicar tudo de novo. Se preferir pular, o botão verde do site leva direto para ele.";
+    if (/whatsapp de voces|numero de voces|telefone/.test(v)) return "O WhatsApp do Gabriel é 21 97971-6810, e o botão verde do site leva direto para ele.";
+    if (/instagram de voces|arroba|perfil de voces/.test(v)) return "O Instagram da agência é @agencialobo.co.";
     if (/onde (fica|voces|é|e)|endereco|rio de janeiro/.test(v)) return "A Agência Lobo & Co é do Gabriel, no Rio de Janeiro, e atende negócio local e empresa que vende com processo.";
-    if (/servico|voces fazem|o que voces|como funciona|quem (sao|e a lobo|é a lobo)/.test(v)) return "A Lobo faz sites, automação de marketing, CRM, sistemas, Instagram com conteúdo e gestão, tráfego pago e presença no Google, com a automação como especialidade da casa.";
+    if (/servico|voces fazem|o que voces|como funciona|quem (sao|e a lobo|é a lobo)/.test(v)) return "A Lobo faz sites, automação de marketing, CRM, sistemas, Instagram com conteúdo e gestão, tráfego pago, branding e presença no Google, com a automação como especialidade da casa.";
     return "";
+  }
+  /* Pergunta e pergunta em qualquer passo, tambem no de negocio e no de
+     nome: nunca vira campo. Com interrogacao, ou comecando como pergunta
+     de verdade, sem confundir "quando posto ninguem curte" com duvida. */
+  function looksLikeQuestion(value, v) {
+    if (/\?/.test(value)) return true;
+    if (/^(quanto|quantos|quantas|qual|quais|onde|quem|por que|o que|voces|posso|da pra|e possivel|preciso saber|queria saber|gostaria de saber)\b/.test(v)) return true;
+    if (/^(como (funciona|voces|e|faz|faco|posso|consigo|comeco|comeca)|quando (fica|voces|da|posso|comeca|entrega|termina)|tem (como|case|depoimento|desconto|prazo|preco|garantia)|me (fala|diz|conta|passa))\b/.test(v)) return true;
+    return /\b(quanto custa|qual o preco|qual o valor|qual o prazo|preco do|preco da|valor do|valor da|como funciona|voces fazem|voces tem|tem case|parcelam|orcamento)\b/.test(v);
   }
   function validContact(value) {
     var digits = value.replace(/\D/g, "");
@@ -411,7 +487,11 @@
     clearChoices(); add(value, "user");
     var v = normalize(value);
     if (/^(recomecar|comecar de novo|reiniciar)$/.test(v)) return restart();
+    var known = knowledge(v);
+    var isQuestion = looksLikeQuestion(value, v);
+    var reply = known || "Essa eu não tenho confirmada aqui, e não vou chutar. O Gabriel te responde com certeza na conversa; eu recolho o seu contexto para você não explicar tudo de novo.";
     if (correcting) {
+      if (isQuestion) return promptCorrection(reply);
       var field = correcting; correcting = "";
       if (field === "contato") {
         if (/sem contato|nenhum|tira/.test(v)) { data.contato = ""; data.contatoPulou = true; }
@@ -420,20 +500,21 @@
       } else data[field] = field === "nome" ? value.replace(/^(meu nome (é|e)|me chamo|sou o|sou a|sou)\s+/i, "").trim() : value;
       step = "resumo"; return ask("Corrigido.");
     }
-    /* Pergunta no meio do caminho: responde e volta para a mesma pergunta,
-       sem perder nada do que ja foi dito e sem entrar em loop. */
-    var known = knowledge(v);
-    var isQuestion = known && (/\?/.test(value) || /quanto|preco|valor|custa|prazo|como funciona|voces fazem|servico|onde|reuniao/.test(v));
+    /* Pergunta em qualquer passo, negocio e nome incluidos: responde o que
+       e verdade, ou admite o que nao sabe, e volta para a mesma pergunta
+       sem gravar a duvida como campo e sem repetir a saudacao. */
+    if (isQuestion && step !== "intencao") {
+      if (consentAsked) return askConsent(reply);
+      return ask(reply);
+    }
     harvest(value);
     if (step === "intencao") {
       var key = detectIntent(v);
-      if (isQuestion && !key) return ask(known);
-      if (key) return setIntent(key, "", isQuestion ? known : "");
-      if (isQuestion) return ask(known);
+      if (key) return setIntent(key, "", isQuestion ? reply : "");
+      if (isQuestion) return ask(reply);
       data.intencao = "outra"; data.objetivo = value; data.contexto = "";
       return ask("Anotei com as suas palavras.");
     }
-    if (isQuestion && step !== "negocio" && step !== "nome") return ask(known);
     if (step === "contexto") { data.contexto = value; return ask("Entendi."); }
     if (step === "negocio") { if (!data.negocio) data.negocio = value; return ask("Boa, já imagino o caminho."); }
     if (step === "nome") {
