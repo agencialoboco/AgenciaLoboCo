@@ -1,6 +1,13 @@
 /* Agência Lobo & Co: menu, formulário curto e interações leves. */
 (function () {
   "use strict";
+  /* Eventos só depois do consentimento: o GTM (lobo-chat.js) é quem cria
+     o dataLayer e marca __loboGtmLoaded. Sem aceite, nada é empurrado. */
+  function track(event, ctaId) {
+    if (window.__loboGtmLoaded && window.dataLayer && typeof window.dataLayer.push === "function") {
+      window.dataLayer.push({ event: event, cta_id: ctaId || "", page_path: location.pathname });
+    }
+  }
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = String(new Date().getFullYear());
 
@@ -50,19 +57,26 @@
       var linhas = [
         "Olá, Gabriel! Vim pelo site da Lobo e quero um diagnóstico gratuito.",
         "Nome: " + form.nome.value.trim(),
-        "Estou buscando: " + form.busca.value
+        "Objetivo: " + form.busca.value
       ];
       if (form.mensagem.value.trim()) linhas.push("O que está travando: " + form.mensagem.value.trim());
       var text = linhas.join("\n");
+      track("form_submit_valid", "form-contato");
       window.open("https://wa.me/5521979716810?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   }
 
+  /* Dock mobile único: diagnóstico e chat dividem a mesma barra fixa,
+     em vez de uma terceira camada. Some com cookies ou chat abertos (CSS). */
+  var dock = document.createElement("div");
+  dock.className = "sticky-cta";
+  dock.innerHTML = '<a href="https://wa.me/5521979716810?text=' + encodeURIComponent("Olá! Vim pelo site e quero um diagnóstico gratuito para o meu negócio.") + '" target="_blank" rel="noopener" data-cta="sticky-mobile-whatsapp">Diagnóstico gratuito</a>';
+  document.body.appendChild(dock);
+
   document.querySelectorAll("[data-cta]").forEach(function (el) {
     el.addEventListener("click", function () {
-      if (window.dataLayer && typeof window.dataLayer.push === "function") {
-        window.dataLayer.push({ event: "cta_click", cta_id: el.getAttribute("data-cta") });
-      }
+      var isWa = el.tagName === "A" && (el.getAttribute("href") || "").indexOf("wa.me/") > -1;
+      track(isWa ? "whatsapp_click" : "cta_click", el.getAttribute("data-cta"));
     });
   });
 
