@@ -1356,3 +1356,19 @@ section[id]{scroll-margin-top:84px}
 }
 .footer__giant{line-height:1.18;padding-bottom:6px}
 .footer__giant{line-height:1.42}
+
+/* Rodada 2026-12-10 19:00, design do blog: cards da mesma fileira com a
+   mesma altura e o convite de leitura preso na base, titulos equilibrados
+   e filete holografico platinado que aparece no hover e no foco por
+   teclado. Preto dominante, sem cinza chapado, texto e ordem intactos. */
+.blog-card{position:relative;display:flex;transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.blog-card::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:2px;background:var(--accent-grad);opacity:0;transition:opacity .25s var(--ease)}
+.blog-card:hover,.blog-card:focus-within{transform:translateY(-4px);border-color:rgba(255,255,255,.32)}
+.blog-card:hover::before,.blog-card:focus-within::before{opacity:1}
+.blog-card>a{display:flex;flex-direction:column;width:100%}
+.blog-card__body{display:flex;flex:1;flex-direction:column}
+.blog-card__body h2{text-wrap:balance}
+.blog-card__body p{text-wrap:pretty}
+.blog-card__link{margin-top:auto;padding-top:16px;text-underline-offset:4px}
+.article h1,.article h2{text-wrap:balance}
+.article p,.article li{text-wrap:pretty}
