@@ -891,3 +891,62 @@ h1, h2, h3, .stat__num, .plan__price, .footer__giant { font-family: "Space Grote
 @media (prefers-reduced-motion: reduce) {
   .steps::before, .step::after { animation: none; }
 }
+
+/* ==========================================================================
+   V10 (rodada de design 2026-12-09): Pacotes com arte geometrica.
+   Cada plano ganha uma barra prisma holografica no topo, marcadores em
+   losango na lista e um anel orbital vazado no plano Plus, o destaque.
+   Preto dominante, holografico platinado, sem cinza chapado.
+   ========================================================================== */
+.plan { overflow: visible; }
+.plan::before {
+  content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 3px;
+  background: var(--accent-grad); background-size: 200% auto;
+  animation: holoShift 8s linear infinite; opacity: .55;
+  border-radius: 0 0 3px 3px;
+}
+.plan::after {
+  content: ""; position: absolute; bottom: 20px; right: 20px;
+  width: 11px; height: 11px; transform: rotate(45deg);
+  border: 1.5px solid transparent;
+  background: linear-gradient(#050505, #050505) padding-box, var(--accent-grad) border-box;
+  opacity: .85; pointer-events: none;
+}
+.plan__list li::before {
+  border-radius: 3px; transform: rotate(45deg);
+  width: 13px; height: 13px; left: 2px; top: .42em;
+}
+.plan__list li::after { left: 4px; top: .08em; font-size: .8rem; }
+.plan--featured { z-index: 1; }
+.plan--featured::before { opacity: 1; height: 4px; left: 0; right: 0; border-radius: 0; }
+.plan--featured .plan__price {
+  background: var(--accent-grad); background-size: 200% auto;
+  animation: holoShift 7s linear infinite;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.plan--featured .plan__price span, .plan--featured .plan__price small {
+  -webkit-text-fill-color: var(--text-dim); color: var(--text-dim);
+}
+.plan--featured .plan__ring {
+  position: absolute; top: -46px; right: -46px; width: 132px; height: 132px;
+  border-radius: 50%; pointer-events: none; z-index: -1;
+  border: 1.5px solid rgba(255,255,255,.35);
+  box-shadow: inset 0 0 0 10px rgba(5,5,5,0), inset 0 0 24px rgba(255,255,255,.10), 0 0 24px -6px rgba(255,255,255,.22);
+}
+.plan--featured .plan__ring::before {
+  content: ""; position: absolute; inset: 14px; border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,.28);
+}
+.plan--featured .plan__ring::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px;
+  width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg);
+  background: var(--accent-grad);
+}
+@media (min-width: 900px) {
+  .plan--featured { transform: translateY(-10px); }
+  .plan--featured:hover { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan::before, .plan--featured .plan__price { animation: none; }
+}
