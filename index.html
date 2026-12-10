@@ -33,14 +33,12 @@
   <meta name="twitter:image" content="https://agencialoboco.pages.dev/assets/img/geo-hero.webp" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="assets/img/logo-agencia-lobo-co.jpg" />
-  <link rel="apple-touch-icon" href="assets/img/logo-agencia-lobo-co.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon-hook.svg" />
   <link rel="manifest" href="site.webmanifest" />
 
   <!-- Fontes: Poppins (identidade fixa da marca) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="lobo-chat.css" />
@@ -56,7 +54,6 @@
     "image": "https://agencialoboco.pages.dev/assets/img/geo-hero.webp",
     "logo": "https://agencialoboco.pages.dev/assets/img/logo-agencia-lobo-co.jpg",
     "telephone": "+55-21-97971-6810",
-    "email": "linsjoao792@gmail.com",
     "priceRange": "R$350 a R$7.500",
     "areaServed": "Rio de Janeiro",
     "address": { "@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR" },
@@ -111,24 +108,6 @@
     <!-- ===================== HERO ===================== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__glow" aria-hidden="true"></div>
-      <svg class="hero__geo" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="holoStroke" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#F6F7FB" />
-            <stop offset=".25" stop-color="#DFE7F5" />
-            <stop offset=".45" stop-color="#F3E8F7" />
-            <stop offset=".62" stop-color="#DFF5EE" />
-            <stop offset=".8" stop-color="#FDF3D8" />
-            <stop offset="1" stop-color="#E3EBFB" />
-          </linearGradient>
-        </defs>
-        <circle cx="200" cy="200" r="188" stroke="url(#holoStroke)" stroke-width="1" />
-        <circle cx="200" cy="200" r="132" stroke="url(#holoStroke)" stroke-width="1" stroke-dasharray="3 9" />
-        <rect x="92" y="92" width="216" height="216" stroke="url(#holoStroke)" />
-        <rect x="92" y="92" width="216" height="216" transform="rotate(30 200 200)" stroke="url(#holoStroke)" />
-        <rect x="92" y="92" width="216" height="216" transform="rotate(60 200 200)" stroke="url(#holoStroke)" />
-        <rect x="176" y="176" width="48" height="48" transform="rotate(45 200 200)" fill="url(#holoStroke)" opacity=".85" />
-      </svg>
       <div class="container hero__inner">
         <p class="eyebrow">Agência de marketing digital &middot; Rio de Janeiro</p>
         <h1 id="hero-title">Automação de marketing para não perder <span class="accent">lead no caminho</span>.</h1>
@@ -155,11 +134,6 @@
     <div class="geo-band" aria-hidden="true"></div>
     <!-- ===================== CARRO-CHEFE: AUTOMAÇÃO ===================== -->
     <section class="flagship" id="automacao" aria-labelledby="automacao-title">
-      <svg class="flagship__geo" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
-        <rect x="70" y="70" width="260" height="260" stroke="url(#holoStroke)" stroke-width="1" />
-        <rect x="70" y="70" width="260" height="260" transform="rotate(45 200 200)" stroke="url(#holoStroke)" stroke-width="1" />
-        <circle cx="200" cy="200" r="86" stroke="url(#holoStroke)" stroke-width="1" stroke-dasharray="3 9" />
-      </svg>
       <div class="container flagship__inner">
         <p class="eyebrow">Carro-chefe da matilha</p>
         <h2 id="automacao-title">O Coração da Matilha: <span class="accent">Automação de Alta Performance</span></h2>
@@ -182,6 +156,7 @@
           <div class="stat"><span class="stat__num">4 passos</span><span class="stat__label">diagnóstico, estratégia, execução e otimização, com escopo dito antes</span></div>
           <div class="stat"><span class="stat__num">Aberto</span><span class="stat__label">site de R$700 a R$1.600 em 10x, conforme o escopo escolhido</span></div>
         </div>
+        <div class="diagnostico"><h3>O que você recebe no diagnóstico gratuito</h3><p>Você conta o momento do negócio e mostra os canais que já usa. A devolutiva vem no WhatsApp, em linguagem simples, com três partes: o que hoje trava a venda, o que corrigir primeiro e qual escopo faz sentido, se fizer. Sem compromisso e sem promessa de resultado. O próximo passo, se você quiser seguir, é aprovar um escopo com valor dito antes de começar.</p></div>
         <p class="stats__note">Não exibimos cliente, depoimento ou resultado sem autorização e prova. Quando houver case publicável, ele entra com contexto.</p>
       </div>
     </section>
@@ -198,18 +173,6 @@
         <div class="manifesto__mark">
           <img src="assets/img/geo3d.webp" alt="Arte geométrica holográfica platinada da identidade visual da Lobo sobre fundo preto" width="1536" height="1024" loading="lazy" decoding="async" />
         </div>
-      </div>
-      <div class="container">
-        <figure class="geo-panel">
-          <img src="assets/img/geo-prismas.webp" alt="Composição de pirâmides e cubos de vidro holográfico flutuando em grade geométrica sobre fundo preto" width="1536" height="864" loading="lazy" />
-        </figure>
-      </div>
-    </section>
-
-    <!-- ===================== FRASE DE IMPACTO ===================== -->
-    <section class="statement" aria-label="Posicionamento da agência">
-      <div class="container">
-        <p>Curtida é vaidade.<br /><span class="holo">Venda é estratégia.</span></p>
       </div>
     </section>
 
@@ -293,9 +256,6 @@
           </li>
         </ol>
 
-        <figure class="geo-panel">
-          <img src="assets/img/geo-malha.webp" alt="Malha triangular facetada com brilho holográfico sobre fundo preto" width="1536" height="864" loading="lazy" />
-        </figure>
       </div>
     </section>
 
@@ -305,7 +265,7 @@
         <header class="section__head">
           <p class="eyebrow">Planos mensais</p>
           <h2 id="pacotes-title">Pacotes para cada fase do negócio</h2>
-          <p class="section__sub">Combos completos de gestão. Todo plano começa com um diagnóstico gratuito.</p>
+          <p class="section__sub">A automação é o carro-chefe e entra nos planos Plus e Premium. O Básico é presença e conteúdo, sem automação. Todo plano começa com um diagnóstico gratuito.</p>
         </header>
 
         <div class="plans">
@@ -318,7 +278,6 @@
               <li>Postagens nas redes sociais</li>
               <li>Monitoramento de redes sociais</li>
               <li>Otimização para motores de busca (SEO)</li>
-              <li>Gravação e cobertura de eventos</li>
               <li><strong>21 criativos por mês</strong></li>
             </ul>
           </article>
@@ -353,6 +312,9 @@
           </article>
         </div>
 
+        <div class="plans__notes">
+          <p><strong>Escopo, sem letra miúda.</strong> O Básico publicado inclui gravação e cobertura de eventos. Criação de sites aparece no escopo do Plus e desenvolvimento de sites e blogs no do Premium; o site avulso custa de R$700 a R$1.600 em 10x, conforme o escopo. Como o site dentro de um plano é tratado fica confirmado na proposta, antes de fechar, para não haver surpresa.</p>
+        </div>
         <div class="plans__custom">
           <p>O plano certo depende do gargalo. Conte o momento e a gente diz qual faz sentido, inclusive se nenhum fizer agora.</p>
           <a class="btn btn--primary" href="https://wa.me/5521979716810?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20entender%20qual%20plano%20faz%20sentido%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-cta="planos-whatsapp">Comparar os planos no WhatsApp</a>
@@ -366,7 +328,7 @@
         <header class="section__head">
           <p class="eyebrow">Gestão de anúncios avulsa</p>
           <h2 id="anuncios-title">Tráfego pago por canal</h2>
-          <p class="section__sub">Valores mensais de gestão por plataforma (não inclui a verba de mídia).</p>
+          <p class="section__sub">Google, Instagram e Facebook no centro. Valores mensais de gestão por plataforma, sem a verba de mídia.</p>
         </header>
 
         <div class="table-wrap">
@@ -381,15 +343,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Meta Ads (Face &amp; Insta)</th><td>R$ 600</td><td>R$ 1.200</td><td>R$ 2.500</td></tr>
-              <tr><th scope="row">Google Ads</th><td>R$ 950</td><td>R$ 1.300</td><td>R$ 2.300</td></tr>
-              <tr><th scope="row">TikTok Ads</th><td>R$ 800</td><td>R$ 1.500</td><td>R$ 2.700</td></tr>
-              <tr><th scope="row">Pinterest Ads</th><td>R$ 450</td><td>R$ 1.000</td><td>R$ 2.000</td></tr>
-              <tr><th scope="row">Mercado Livre Ads</th><td>R$ 550</td><td>R$ 1.300</td><td>R$ 2.200</td></tr>
+              <tr><th scope="row">Meta Ads (Face &amp; Insta)</th><td data-label="Básico">R$ 600</td><td data-label="Plus">R$ 1.200</td><td data-label="Premium">R$ 2.500</td></tr>
+              <tr><th scope="row">Google Ads</th><td data-label="Básico">R$ 950</td><td data-label="Plus">R$ 1.300</td><td data-label="Premium">R$ 2.300</td></tr>
             </tbody>
           </table>
         </div>
 
+        <details class="canais-secundarios"><summary>Canais secundários, só quando o público e a oferta justificam</summary>
+        <div class="table-wrap"><table class="ads-table"><caption class="sr-only">Valores mensais de gestão dos canais secundários por nível de plano</caption><thead><tr><th scope="col">Canal</th><th scope="col">Básico</th><th scope="col">Plus</th><th scope="col">Premium</th></tr></thead><tbody>
+        <tr><th scope="row">TikTok Ads</th><td data-label="Básico">R$ 800</td><td data-label="Plus">R$ 1.500</td><td data-label="Premium">R$ 2.700</td></tr><tr><th scope="row">Pinterest Ads</th><td data-label="Básico">R$ 450</td><td data-label="Plus">R$ 1.000</td><td data-label="Premium">R$ 2.000</td></tr><tr><th scope="row">Mercado Livre Ads</th><td data-label="Básico">R$ 550</td><td data-label="Plus">R$ 1.300</td><td data-label="Premium">R$ 2.200</td></tr>
+        </tbody></table></div></details>
         <div class="table-note">
           <p>Só precisa de criativos? Produção de conteúdo (design) a partir de <strong>R$ 350/mês</strong> (10 criativos), R$ 780 (15) ou R$ 3.150 (31).</p>
           <a class="btn btn--ghost" href="https://wa.me/5521979716810?text=Ol%C3%A1!%20Quero%20falar%20sobre%20gest%C3%A3o%20de%20an%C3%BAncios." target="_blank" rel="noopener" data-cta="anuncios-whatsapp">Falar sobre tráfego pago</a>
@@ -403,23 +366,16 @@
         <div class="about__text">
           <p class="eyebrow">Quem somos</p>
           <h2 id="sobre-title">Uma matilha estratégica no digital</h2>
-          <p>A Agência Lobo &amp; Co é do Gabriel Lins, no Rio de Janeiro. O carro-chefe é automação de marketing, com CRM, sites e tráfego pago organizando o caminho do primeiro contato até a venda.</p>
-          <p>A página oficial no LinkedIn e o contato direto no WhatsApp estão aqui para você conferir quem está do outro lado antes de contratar.</p>
+          <p>A Agência Lobo &amp; Co é do Gabriel Lins, no Rio de Janeiro, e existe desde 2018. O carro-chefe é automação de marketing, com CRM, sites e tráfego pago organizando o caminho do primeiro contato até a venda.</p>
+          <p>Quem atende você tem mais de 8 anos de experiência em marketing B2B e B2C, MBA em Publicidade e Propaganda pela Universidade Veiga de Almeida, pós-graduação em Branding e trabalho prático com CRM, mídia paga, SEO, conteúdo e automações com IA. Experiência pessoal do Gabriel não é case da agência, e a gente não mistura as duas coisas.</p>
+          <p>A página oficial no LinkedIn e o contato direto no WhatsApp estão aqui para você conferir quem está do outro lado antes de contratar. Antes de fechar, você também pode ver a demonstração gratuita do seu site e o processo em 4 passos.</p>
           
           <a class="btn btn--primary" href="https://www.linkedin.com/company/ag%C3%AAncia-lobo-co/" target="_blank" rel="noopener" data-cta="sobre-linkedin">Ver a Lobo no LinkedIn</a>
         </div>
-        <div class="about__mark">
-          <img src="assets/img/ondas-holo.webp" alt="Arte de ondas geométricas holográficas platinadas da identidade visual da Lobo" width="1536" height="1024" loading="lazy" decoding="async" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== INSTAGRAM ===================== -->
-    <section class="section section--alt has-geo" id="instagram" aria-labelledby="instagram-title">
-      <div class="container">
-        <header class="section__head"><p class="eyebrow">Na prática</p><h2 id="instagram-title">Acompanhe a matilha no Instagram</h2><p class="section__sub">Conteúdo de marketing e automação no perfil @agencialobo.co. A arte abaixo é da identidade visual da Lobo, não uma captura do feed.</p></header>
-        <figure class="geo-panel"><img src="assets/img/geo-chevrons.webp" alt="Arte geométrica holográfica platinada em chevrons sobre fundo preto" width="2048" height="512" loading="lazy" decoding="async" /></figure>
-        <p class="section__cta"><a class="btn btn--primary" href="https://www.instagram.com/agencialobo.co/" target="_blank" rel="noopener" data-cta="instagram-seguir">Seguir @agencialobo.co</a></p>
+        <figure class="about__photo">
+          <img src="assets/img/gabriel-lins.jpg" alt="Foto de Gabriel Lins, responsável pela Agência Lobo e Co" width="150" height="150" loading="lazy" decoding="async" />
+          <figcaption>Gabriel Lins, quem responde no WhatsApp da Lobo.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -430,14 +386,12 @@
         <form class="form form--single" id="form-contato" novalidate>
           <div class="form__row">
             <div class="form__field"><label for="ct-nome">Nome</label><input type="text" id="ct-nome" name="nome" autocomplete="name" required aria-describedby="erro-ct-nome" /><p class="form__error" id="erro-ct-nome" hidden></p></div>
-            <div class="form__field"><label for="ct-whats">Seu WhatsApp</label><input type="tel" id="ct-whats" name="whatsapp" inputmode="tel" placeholder="(21) 99999-9999" autocomplete="tel" required aria-describedby="erro-ct-whats" /><p class="form__error" id="erro-ct-whats" hidden></p></div>
           </div>
           <div class="form__field"><label for="ct-busca">O que você está buscando</label>
             <select id="ct-busca" name="busca"><option>Automação de marketing</option><option>CRM</option><option>Site</option><option>Tráfego pago</option><option>Conteúdo e Instagram</option><option>Diagnóstico, ainda não sei</option></select></div>
-          <div class="form__field"><label for="ct-msg">O que está travando hoje</label><textarea id="ct-msg" name="mensagem" rows="4" required aria-describedby="erro-ct-msg"></textarea><p class="form__error" id="erro-ct-msg" hidden></p></div>
-          <div class="form__field"><label class="form__check"><input type="checkbox" id="ct-termos" required aria-describedby="erro-ct-termos" /><span>Li a <a href="/privacidade">política de privacidade</a> e os <a href="/termos">termos de uso</a>, e aceito que estas informações sejam usadas para responder este contato.</span></label><p class="form__error" id="erro-ct-termos" hidden></p></div>
+          <div class="form__field"><label for="ct-msg">O que está travando hoje (opcional)</label><textarea id="ct-msg" name="mensagem" rows="3"></textarea></div>
           <button type="submit" class="btn btn--primary form__submit" data-cta="form-contato-enviar">Abrir minha mensagem no WhatsApp</button>
-          <p class="form__hint">Nada é enviado antes de você confirmar no WhatsApp.</p>
+          <p class="form__hint">Nada é enviado nem salvo pelo site antes de você confirmar no WhatsApp. Ao seguir, valem a <a href="/privacidade">política de privacidade</a> e os <a href="/termos">termos de uso</a>.</p>
         </form>
       </div>
     </section>

@@ -31,12 +31,16 @@
     if (window.gtag && getCookie("lobo_consent") === "analytics") window.gtag("event", name);
   }
 
+  var analyticsId = String(cfg.googleAnalyticsId || "").trim();
   var banner = document.createElement("section");
   banner.className = "lobo-cookies";
   banner.setAttribute("aria-label", "Escolha de cookies");
   banner.innerHTML = "<p><strong>Cookies, sem letra miúda.</strong> Usamos cookies necessários para o site e para lembrar esta escolha. Com a sua permissão, podemos usar análise de visitas, como o Google Analytics, se ela estiver configurada. Detalhes na <a href=\"/privacidade\">política de privacidade</a>. Você pode recusar os de análise e continuar navegando.</p><div class=\"lobo-cookies__buttons\"><button type=\"button\" class=\"lobo-cookies__yes\">Aceitar análise</button><button type=\"button\" class=\"lobo-cookies__no\">Só necessários</button></div>";
-  document.body.appendChild(banner);
-  if (!getCookie("lobo_consent")) banner.classList.add("is-open");
+  /* Sem ID de Analytics configurado, nenhum banner: nao pedir consentimento para o que nao existe. */
+  if (/^G-[A-Z0-9]{6,}$/i.test(analyticsId)) {
+    document.body.appendChild(banner);
+    if (!getCookie("lobo_consent")) banner.classList.add("is-open");
+  }
   banner.querySelector(".lobo-cookies__yes").addEventListener("click", function () {
     setCookie("lobo_consent", "analytics", 180); banner.classList.remove("is-open"); loadAnalytics();
   });
@@ -58,7 +62,7 @@
   chat.setAttribute("aria-label", "Atendimento da Agência Lobo");
   chat.setAttribute("aria-modal", "true");
   chat.hidden = true;
-  chat.innerHTML = "<header class=\"lobo-chat__head\"><small>Agência Lobo &amp; Co</small><strong>Atendimento da Lobo</strong><p>Assistente virtual da equipe, para entender o seu momento e te conectar com o Gabriel.</p><button type=\"button\" class=\"lobo-chat__close\" aria-label=\"Fechar atendimento\">×</button></header><div class=\"lobo-chat__messages\" aria-live=\"polite\"></div><form class=\"lobo-chat__form\"><input name=\"mensagem\" autocomplete=\"off\" maxlength=\"800\" placeholder=\"Escreva aqui\" aria-label=\"Sua mensagem\"><button class=\"lobo-chat__send\" type=\"submit\">Enviar</button></form>";
+  chat.innerHTML = "<header class=\"lobo-chat__head\"><small>Agência Lobo &amp; Co</small><strong>Atendimento da Lobo</strong><p>Atendimento virtual da Lobo, para entender o seu momento e te conectar com o Gabriel.</p><button type=\"button\" class=\"lobo-chat__close\" aria-label=\"Fechar atendimento\">×</button></header><div class=\"lobo-chat__messages\" aria-live=\"polite\"></div><form class=\"lobo-chat__form\"><input name=\"mensagem\" autocomplete=\"off\" maxlength=\"800\" placeholder=\"Escreva aqui\" aria-label=\"Sua mensagem\"><button class=\"lobo-chat__send\" type=\"submit\">Enviar</button></form>";
   document.body.appendChild(chat);
   var messages = chat.querySelector(".lobo-chat__messages");
   var form = chat.querySelector("form");
@@ -97,14 +101,15 @@
     });
     messages.appendChild(box);
     messages.scrollTop = messages.scrollHeight;
+    var first = box.querySelector("button");
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+    return true;
   }
   function pendingField() {
     if (!data.nome) return "nome";
     if (!data.negocio) return "negocio";
     if (!data.objetivo) return "objetivo";
-    if (!data.contexto) return "contexto";
     if (!data.contato) return "contato";
-    if (!data.proximoPasso) return "proximoPasso";
     if (data.consentimento === null) return "consentimento";
     return "";
   }
@@ -116,6 +121,7 @@
     awaiting = field;
     if (!field) return;
     var again = Boolean(asked[field]);
+    var hasChoices = false;
     if (field === "nome") {
       if (greeted) add("Como você se chama?");
       else { greeted = true; add(greeting() + "! Que bom te ver por aqui. Eu sou o atendimento virtual da Lobo e vou entender seu momento para te conectar com o Gabriel. Como você se chama?"); }
@@ -123,9 +129,7 @@
       add(again ? "Qual é o seu negócio e o que vocês vendem?" : "Prazer, " + data.nome.split(" ")[0] + ". Qual é o seu negócio e o que vocês vendem?");
     } else if (field === "objetivo") {
       add(again ? "O que você mais quer resolver agora?" : "Entendi. O que você mais quer resolver agora?");
-      choices(["Quero um site", "Instagram e conteúdo", "Tráfego pago", "Automação, CRM ou sistema", "Outra coisa"]);
-    } else if (field === "contexto") {
-      add(again ? "Me conta o que está travando hoje." : "Me conta um pouco do que aconteceu ou do que está travando hoje. Pode falar do seu jeito, eu estou aqui para entender.");
+      hasChoices = choices(["Quero um site", "Instagram e conteúdo", "Tráfego pago", "Automação, CRM ou sistema", "Outra coisa"]);
     } else if (field === "contato") {
       if (!pitchShown) {
         pitchShown = true;
@@ -133,18 +137,18 @@
         else add("Perfeito, já irei lhe passar. Nesse caso o Gabriel avalia o escopo e te passa o valor exato, sem chute.");
       }
       add("Qual é o melhor contato para ele te responder, e-mail ou WhatsApp?");
-    } else if (field === "proximoPasso") {
-      add("Como você prefere seguir?");
-      choices(/site/i.test(data.objetivo) ? ["Quero a demonstração gratuita", "Quero marcar uma reunião", "Quero falar com o Gabriel"] : ["Quero marcar uma reunião", "Quero falar com o Gabriel", "Quero um diagnóstico"]);
     } else if (field === "consentimento") {
-      add("Posso salvar esta conversa e enviar o registro para o Gabriel te atender com o contexto certo?");
-      choices(["Pode salvar e enviar", "Prefiro não salvar"]);
+      add("Último passo: posso salvar esta conversa e enviar o registro ao Gabriel? Se não, nada é salvo e o botão do WhatsApp continua aqui.");
+      hasChoices = choices(["Pode salvar e enviar", "Prefiro não salvar"]);
     }
     asked[field] = true;
-    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    if (!hasChoices) { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }
   }
   function summary() {
-    return ["Olá, Gabriel! Vim pelo atendimento do site da Lobo.", "Nome: " + data.nome, "Negócio: " + data.negocio, "O que quero: " + data.objetivo, "Meu momento: " + data.contexto, "Contato: " + data.contato, "Próximo passo: " + data.proximoPasso].join("\n");
+    var linhas = ["Olá, Gabriel! Vim pelo atendimento do site da Lobo.", "Nome: " + data.nome, "Negócio: " + data.negocio, "O que quero: " + data.objetivo];
+    if (data.contexto) linhas.push("Meu momento: " + data.contexto);
+    linhas.push("Contato: " + data.contato);
+    return linhas.join("\n");
   }
   function actions() {
     var box = document.createElement("div");
@@ -260,6 +264,14 @@
       return;
     }
 
+    if (awaiting === "contato") {
+      var digits = value.replace(/\D/g, "");
+      var okContato = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(value) || (digits.length >= 10 && digits.length <= 13);
+      if (!okContato) {
+        window.setTimeout(function () { add("Esse contato não parece completo. Escreve um e-mail ou um WhatsApp com DDD, por favor."); try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 240);
+        return;
+      }
+    }
     if (awaiting === "nome") data.nome = cleanName(value);
     else if (awaiting === "negocio") data.negocio = value;
     else if (awaiting === "objetivo") data.objetivo = service || value;
@@ -274,13 +286,23 @@
     var value = input.value; input.value = ""; answer(value);
   });
   var lastFocus = null;
+  var inertEls = [];
+  function setInert(on) {
+    if (on) {
+      inertEls = Array.prototype.filter.call(document.querySelectorAll("body > header, body > main, body > footer"), function (el) { return "inert" in el; });
+      inertEls.forEach(function (el) { el.inert = true; });
+    } else {
+      inertEls.forEach(function (el) { el.inert = false; });
+      inertEls = [];
+    }
+  }
   function closeChat() {
-    chat.classList.remove("is-open"); chat.hidden = true; launcher.style.display = "flex";
+    chat.classList.remove("is-open"); chat.hidden = true; launcher.style.display = "flex"; setInert(false);
     (lastFocus || launcher).focus();
   }
   launcher.addEventListener("click", function () {
     lastFocus = document.activeElement;
-    chat.hidden = false; chat.classList.add("is-open"); launcher.style.display = "none"; track("lobo_chat_open");
+    chat.hidden = false; chat.classList.add("is-open"); launcher.style.display = "none"; setInert(true); track("lobo_chat_open");
     if (!started) { started = true; ask(); } else if (!input.disabled) input.focus(); else chat.querySelector(".lobo-chat__close").focus();
   });
   chat.querySelector(".lobo-chat__close").addEventListener("click", closeChat);

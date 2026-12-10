@@ -4,6 +4,5 @@ window.LOBO_CONFIG = {
      Vazio significa que nenhum script do Analytics e carregado. */
   googleAnalyticsId: "",
   leadEndpoint: "/api/lead",
-  whatsapp: "5521979716810",
-  emailPublico: "linsjoao792@gmail.com"
+  whatsapp: "5521979716810"
 };

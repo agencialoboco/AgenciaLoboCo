@@ -8,9 +8,9 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "assets/img/logo-agencia-lobo-co.jpg",
-      "sizes": "1309x510",
-      "type": "image/jpeg",
+      "src": "assets/img/favicon-hook.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

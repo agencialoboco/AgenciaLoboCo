@@ -36,12 +36,6 @@
     function validate(field) {
       var value = field.type === "checkbox" ? "" : field.value.trim();
       if (field.id === "ct-nome") return setError(field, value.length >= 2 ? "" : "Escreva o seu nome.");
-      if (field.id === "ct-whats") {
-        var digits = value.replace(/\D/g, "");
-        return setError(field, digits.length >= 10 && digits.length <= 13 ? "" : "Escreva um WhatsApp válido, com DDD.");
-      }
-      if (field.id === "ct-msg") return setError(field, value.length >= 8 ? "" : "Conte em uma frase o que está travando hoje.");
-      if (field.id === "ct-termos") return setError(field, field.checked ? "" : "Confirme que leu a privacidade e os termos.");
       return true;
     }
     var fields = Array.prototype.slice.call(form.querySelectorAll("[required]"));
@@ -53,13 +47,13 @@
       e.preventDefault();
       var bad = fields.filter(function (field) { return !validate(field); });
       if (bad.length) { bad[0].focus(); return; }
-      var text = [
+      var linhas = [
         "Olá, Gabriel! Vim pelo site da Lobo e quero um diagnóstico gratuito.",
         "Nome: " + form.nome.value.trim(),
-        "Meu WhatsApp: " + form.whatsapp.value.trim(),
-        "Estou buscando: " + form.busca.value,
-        "O que está travando: " + form.mensagem.value.trim()
-      ].join("\n");
+        "Estou buscando: " + form.busca.value
+      ];
+      if (form.mensagem.value.trim()) linhas.push("O que está travando: " + form.mensagem.value.trim());
+      var text = linhas.join("\n");
       window.open("https://wa.me/5521979716810?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   }
