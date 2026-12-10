@@ -15,29 +15,30 @@
     document.cookie = name + "=" + encodeURIComponent(value) + "; Max-Age=" + days * 86400 + "; Path=/; SameSite=Lax" + secure;
   }
   function loadAnalytics() {
-    var id = String(cfg.googleAnalyticsId || "").trim();
-    if (getCookie("lobo_consent") !== "analytics" || !/^G-[A-Z0-9]{6,}$/i.test(id) || window.__loboGaLoaded) return;
-    window.__loboGaLoaded = true;
+    var id = String(cfg.googleTagManagerId || "").trim();
+    if (getCookie("lobo_consent") !== "analytics" || !/^GTM-[A-Z0-9]{6,}$/i.test(id) || window.__loboGtmLoaded) return;
+    window.__loboGtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
     var s = document.createElement("script");
     s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", id, { anonymize_ip: true });
   }
   function track(name) {
-    if (window.gtag && getCookie("lobo_consent") === "analytics") window.gtag("event", name);
+    if (window.__loboGtmLoaded && getCookie("lobo_consent") === "analytics") {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name });
+    }
   }
 
-  var analyticsId = String(cfg.googleAnalyticsId || "").trim();
+  var analyticsId = String(cfg.googleTagManagerId || "").trim();
   var banner = document.createElement("section");
   banner.className = "lobo-cookies";
   banner.setAttribute("aria-label", "Escolha de cookies");
-  banner.innerHTML = "<p><strong>Cookies, sem letra miúda.</strong> Usamos cookies necessários para o site e para lembrar esta escolha. Com a sua permissão, podemos usar análise de visitas, como o Google Analytics, se ela estiver configurada. Detalhes na <a href=\"/privacidade\">política de privacidade</a>. Você pode recusar os de análise e continuar navegando.</p><div class=\"lobo-cookies__buttons\"><button type=\"button\" class=\"lobo-cookies__yes\">Aceitar análise</button><button type=\"button\" class=\"lobo-cookies__no\">Só necessários</button></div>";
-  /* Sem ID de Analytics configurado, nenhum banner: nao pedir consentimento para o que nao existe. */
-  if (/^G-[A-Z0-9]{6,}$/i.test(analyticsId)) {
+  banner.innerHTML = "<p><strong>Cookies, sem letra miúda.</strong> Usamos cookies necessários para o site e para lembrar esta escolha. Só com a sua permissão carregamos o Google Tag Manager, com a análise de visitas do Google Analytics dentro dele. Detalhes na <a href=\"/privacidade\">política de privacidade</a>. Você pode recusar os de análise e continuar navegando.</p><div class=\"lobo-cookies__buttons\"><button type=\"button\" class=\"lobo-cookies__yes\">Aceitar análise</button><button type=\"button\" class=\"lobo-cookies__no\">Só necessários</button></div>";
+  /* Banner so existe com GTM real configurado, e o GTM so carrega apos o aceite. */
+  if (/^GTM-[A-Z0-9]{6,}$/i.test(analyticsId)) {
     document.body.appendChild(banner);
     if (!getCookie("lobo_consent")) banner.classList.add("is-open");
   }
@@ -298,10 +299,12 @@
   }
   function closeChat() {
     chat.classList.remove("is-open"); chat.hidden = true; launcher.style.display = "flex"; setInert(false);
+    if (!getCookie("lobo_consent") && banner.parentNode) banner.classList.add("is-open");
     (lastFocus || launcher).focus();
   }
   launcher.addEventListener("click", function () {
     lastFocus = document.activeElement;
+    banner.classList.remove("is-open");
     chat.hidden = false; chat.classList.add("is-open"); launcher.style.display = "none"; setInert(true); track("lobo_chat_open");
     if (!started) { started = true; ask(); } else if (!input.disabled) input.focus(); else chat.querySelector(".lobo-chat__close").focus();
   });

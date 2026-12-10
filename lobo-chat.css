@@ -44,3 +44,7 @@
 @media(prefers-reduced-motion:reduce){.lobo-chat-launcher{transition:none}}
 
 .lobo-chat__form input:focus-visible,.lobo-chat button:focus-visible,.lobo-chat a:focus-visible,.lobo-cookies button:focus-visible,.lobo-chat-launcher:focus-visible{outline:3px solid #fff;outline-offset:2px}.lobo-chat__choice,.lobo-chat__action,.lobo-cookies button{min-height:44px}.lobo-chat__close{width:44px;height:44px}.lobo-cookies a{color:#fff;font-weight:600}
+
+/* Banner acima do botao do chat, sem sobreposicao */
+.lobo-cookies{bottom:84px}
+@media(max-width:820px){.lobo-cookies{bottom:calc(76px + env(safe-area-inset-bottom))}}
