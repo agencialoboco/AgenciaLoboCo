@@ -47,7 +47,7 @@
   var banner = document.createElement("section");
   banner.className = "lobo-cookies";
   banner.setAttribute("aria-label", "Escolha de cookies");
-  banner.innerHTML = "<p><strong>Cookies, sem letra miúda.</strong> Usamos cookies necessários para o site e para lembrar esta escolha. Só com a sua permissão carregamos o Google Tag Manager, com a análise de visitas do Google Analytics dentro dele. Detalhes na <a href=\"/privacidade\">política de privacidade</a>. Você pode recusar os de análise e continuar navegando.</p><div class=\"lobo-cookies__buttons\"><button type=\"button\" class=\"lobo-cookies__yes\">Aceitar análise</button><button type=\"button\" class=\"lobo-cookies__no\">Só necessários</button></div>";
+  banner.innerHTML = "<p><strong>Cookies, sem letra miúda.</strong> Os necessários fazem o site funcionar. Google Analytics, via Tag Manager, só se você aceitar. Veja a <a href=\"/privacidade\">privacidade</a>.</p><div class=\"lobo-cookies__buttons\"><button type=\"button\" class=\"lobo-cookies__yes\">Aceitar análise</button><button type=\"button\" class=\"lobo-cookies__no\">Só necessários</button></div>";
   /* Banner so existe com GTM real configurado, e o GTM so carrega apos o aceite. */
   if (/^GTM-[A-Z0-9]{6,}$/i.test(analyticsId)) {
     document.body.appendChild(banner);

@@ -72,7 +72,7 @@
   var dock = document.createElement("div");
   dock.className = "sticky-cta";
   dock.innerHTML = '<a href="https://wa.me/5521979716810?text=' + encodeURIComponent("Olá! Vim pelo site e quero um diagnóstico gratuito para o meu negócio.") + '" target="_blank" rel="noopener" data-cta="sticky-mobile-whatsapp">Diagnóstico gratuito</a>';
-  if (!/\/(privacidade|termos)\/?$/.test(location.pathname)) document.body.appendChild(dock);
+  if (!/\/(privacidade|termos)(\.html)?\/?$/.test(location.pathname)) document.body.appendChild(dock);
 
   document.querySelectorAll("[data-cta]").forEach(function (el) {
     el.addEventListener("click", function () {
