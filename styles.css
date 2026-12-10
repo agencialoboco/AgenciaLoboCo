@@ -1312,3 +1312,24 @@ section[id]{scroll-margin-top:84px}
 .demo__phone-line{display:block;height:1px;background:linear-gradient(90deg,#DFE7F5,transparent)}
 .demo__phone-text{font-size:.86rem;color:rgba(255,255,255,.84);line-height:1.65}
 .demo__phone-btn{width:100%;justify-content:center;margin:8px 0}
+
+/* Tela curta 2026-12-10: o hero cabe na altura real da janela, com o CTA
+   acima da dobra e livre do banner de cookies da primeira visita. So a
+   escala muda: respiro de topo menor e titulo preso a altura da janela,
+   identidade, texto e ordem intactos. Medido com a Poppins real, que e
+   mais larga que a fonte de reserva: em 1024x768 o CTA nascia cortado
+   pela dobra, em 1440x900 ficava a 7px do banner e em 390x844 o banner
+   cobria 19px dele. Desktop alto nao muda. */
+@media(min-width:821px) and (max-height:920px){
+ .hero{padding:clamp(16px,2.6vh,24px) 0 42px}
+ .hero h1{font-size:clamp(2.55rem,6.4vh,3.6rem);margin-bottom:13px}
+ .hero__lead{font-size:1.02rem;line-height:1.6}
+ .hero__actions{margin:16px 0 24px}
+ .hero__note{margin:-8px 0 14px}
+}
+@media(max-width:640px){
+ .hero{padding-top:18px}
+ .hero h1{font-size:2.2rem;margin-bottom:12px}
+ .hero__lead{font-size:1rem;line-height:1.62}
+ .hero__actions{margin:20px 0 28px}
+}
