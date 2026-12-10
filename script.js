@@ -67,12 +67,8 @@
     });
   }
 
-  /* Dock mobile único: diagnóstico e chat dividem a mesma barra fixa,
-     em vez de uma terceira camada. Some com cookies ou chat abertos (CSS). */
-  var dock = document.createElement("div");
-  dock.className = "sticky-cta";
-  dock.innerHTML = '<a href="https://wa.me/5521979716810?text=' + encodeURIComponent("Olá! Vim pelo site e quero um diagnóstico gratuito para o meu negócio.") + '" target="_blank" rel="noopener" data-cta="sticky-mobile-whatsapp">Diagnóstico gratuito</a>';
-  if (!/\/(privacidade|termos)(\.html)?\/?$/.test(location.pathname)) document.body.appendChild(dock);
+  /* A barra fixa de contato (WhatsApp e assistente) vive em lobo-chat.js,
+     uma camada so em todas as paginas. */
 
   document.querySelectorAll("[data-cta]").forEach(function (el) {
     el.addEventListener("click", function () {
