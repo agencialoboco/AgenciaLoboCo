@@ -113,13 +113,22 @@
   function actions() {
     var box = document.createElement("div");
     box.className = "lobo-chat__choices";
-    var wa = document.createElement("a");
-    wa.className = "lobo-chat__action";
-    wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(summary());
-    wa.target = "_blank"; wa.rel = "noopener";
-    wa.textContent = "Chamar o Gabriel no WhatsApp";
-    wa.addEventListener("click", function () { track("lobo_chat_whatsapp"); });
-    box.appendChild(wa);
+    var contact = document.createElement("button");
+    contact.type = "button"; contact.className = "lobo-chat__action";
+    contact.textContent = "Entre em contato";
+    contact.addEventListener("click", function () {
+      contact.remove();
+      add("O WhatsApp do Gabriel é 21 97971-6810. Aperta no botão abaixo que eu te levo direto para ele, com o resumo da nossa conversa já preenchido.");
+      var next = document.createElement("div"); next.className = "lobo-chat__choices";
+      var wa = document.createElement("a");
+      wa.className = "lobo-chat__action";
+      wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(summary());
+      wa.target = "_blank"; wa.rel = "noopener";
+      wa.textContent = "21 97971-6810 · Ir para o WhatsApp";
+      wa.addEventListener("click", function () { track("lobo_chat_whatsapp"); });
+      next.appendChild(wa); messages.appendChild(next); messages.scrollTop = messages.scrollHeight;
+    });
+    box.appendChild(contact);
     messages.appendChild(box);
     messages.scrollTop = messages.scrollHeight;
   }
@@ -147,10 +156,31 @@
       .then(function (r) { finish(Boolean(r.ok && r.j.salvo), Boolean(r.ok && r.j.emailEnviado)); })
       .catch(function () { finish(false, false); });
   }
+
+  function knowledge(value) {
+    var v = value.toLowerCase();
+    var pergunta = /\?|quanto|preço|preco|valor|custa|como funciona|serviço|servico|vocês fazem|voces fazem|demonstra|grátis|gratis|reunião|reuniao|prazo|instagram|tráfego|trafego|anúncio|anuncio|automa|crm|sistema|seo|google|quem são|quem sao|lobo/.test(v);
+    if (!pergunta) return "";
+    if (/prazo|quando fica|demora/.test(v)) return "O prazo depende do escopo, então eu não vou chutar uma data aqui. O Gabriel confirma com você depois de entender o que precisa entrar.";
+    if (/demonstra|grátis|gratis|site/.test(v) && /quanto|preço|preco|valor|custa|demonstra|grátis|gratis|como funciona|site/.test(v)) return "Funciona assim: a gente monta uma demonstração gratuita do seu site, sem compromisso, para você ver como ficaria com a cara do negócio. Se gostar, marca uma reunião e personaliza tudo. Seguindo com o site, fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo. Você só paga o domínio depois, se ficar com ele.";
+    if (/quanto|preço|preco|valor|custa/.test(v)) return "Perfeito, já irei lhe passar. Para o que passa de site, o Gabriel avalia o escopo e passa o valor exato, sem faixa chutada.";
+    if (/reunião|reuniao/.test(v)) return "Pode marcar sim. Eu recolho seu contexto aqui, você chama o Gabriel no WhatsApp no final e vocês combinam a reunião direto, sem você precisar explicar tudo de novo.";
+    if (/automa|crm|sistema/.test(v)) return "Automação é a especialidade da casa. A Lobo organiza atendimento, CRM, sistemas e rotinas para nenhuma conversa importante ficar perdida, sempre com humano no comando onde a decisão pede gente.";
+    if (/tráfego|trafego|anúncio|anuncio|google|meta/.test(v)) return "A Lobo faz tráfego pago no Google, no Instagram e no Facebook, ligado à oferta, à página e ao atendimento. Anúncio sozinho não resolve; o caminho inteiro precisa converter.";
+    if (/instagram|conteúdo|conteudo/.test(v)) return "A Lobo cuida de Instagram com conteúdo e gestão, com identidade, pauta e chamada para conversa. A ideia não é postar por postar, é fazer a pessoa certa entender, confiar e chamar.";
+    if (/seo/.test(v)) return "Também trabalhamos presença no Google e SEO, para o negócio ser encontrado por quem já está procurando, com site e conteúdo falando a mesma língua.";
+    return "A Agência Lobo & Co é do Gabriel, no Rio de Janeiro. A gente faz sites, automação de marketing, CRM, sistemas, Instagram com conteúdo e gestão, tráfego pago no Google, no Instagram e no Facebook, e presença no Google. Eu te ajudo a escolher o próximo passo sem empurrar pacote que não faz sentido.";
+  }
   function answer(value) {
     value = String(value || "").trim();
     if (!value || finished) return;
     add(value, "user");
+    var resposta = step < 6 ? knowledge(value) : "";
+    var opcaoConhecida = /^(quero um site|instagram e conteúdo|tráfego pago|automação, crm ou sistema|outra coisa|quero a demonstração gratuita|quero marcar uma reunião|quero falar com o gabriel|quero um diagnóstico)$/i.test(value);
+    if (resposta && !opcaoConhecida && (/\?|quanto|preço|preco|valor|custa|como funciona|vocês fazem|voces fazem|prazo|quem são|quem sao/.test(value.toLowerCase()) || step < 2)) {
+      window.setTimeout(function () { add(resposta); window.setTimeout(ask, 350); }, 260);
+      return;
+    }
     if (step === 0) data.nome = value;
     else if (step === 1) data.negocio = value;
     else if (step === 2) data.objetivo = value;
