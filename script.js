@@ -71,7 +71,7 @@
   var dock = document.createElement("div");
   dock.className = "sticky-cta";
   dock.innerHTML = '<a href="https://wa.me/5521979716810?text=' + encodeURIComponent("Olá! Vim pelo site e quero um diagnóstico gratuito para o meu negócio.") + '" target="_blank" rel="noopener" data-cta="sticky-mobile-whatsapp">Diagnóstico gratuito</a>';
-  document.body.appendChild(dock);
+  if (!/\/(privacidade|termos)\/?$/.test(location.pathname)) document.body.appendChild(dock);
 
   document.querySelectorAll("[data-cta]").forEach(function (el) {
     el.addEventListener("click", function () {
@@ -87,16 +87,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
-  if ("IntersectionObserver" in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll(".section__head, .card, .step, .plan, .pillar, .stat, .form, .manifesto__inner").forEach(function (el) {
-      el.classList.add("reveal"); io.observe(el);
-    });
-  }
+  /* Sem reveal: conteudo nunca nasce invisivel, com ou sem JS. */
   if (window.matchMedia("(pointer: fine)").matches && !reduced) {
     document.querySelectorAll(".card").forEach(function (el) {
       el.addEventListener("pointermove", function (ev) {

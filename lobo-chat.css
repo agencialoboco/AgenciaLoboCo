@@ -48,3 +48,10 @@
 /* Banner acima do botao do chat, sem sobreposicao */
 .lobo-cookies{bottom:84px}
 @media(max-width:820px){.lobo-cookies{bottom:calc(76px + env(safe-area-inset-bottom))}}
+
+/* V14 mobiles: sem forma decorativa cortada no cabecalho, cookies opacos */
+.lobo-chat__head:after{display:none}
+.lobo-cookies{background:#050508}
+@media(max-width:820px){.lobo-chat__head{padding-right:70px}}
+.lobo-chat-launcher{min-height:48px}
+@media(max-width:820px){.lobo-chat{max-width:430px}}

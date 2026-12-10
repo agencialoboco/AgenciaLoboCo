@@ -14,9 +14,20 @@
     var secure = location.protocol === "https:" ? "; Secure" : "";
     document.cookie = name + "=" + encodeURIComponent(value) + "; Max-Age=" + days * 86400 + "; Path=/; SameSite=Lax" + secure;
   }
+  /* Consentimento em cookie e localStorage: se um for limpo pelo
+     navegador, o outro lembra a escolha e o banner nao volta. */
+  function getConsent() {
+    var v = getCookie("lobo_consent");
+    if (v) return v;
+    try { return localStorage.getItem("lobo_consent") || ""; } catch (e) { return ""; }
+  }
+  function setConsent(v) {
+    setCookie("lobo_consent", v, 180);
+    try { localStorage.setItem("lobo_consent", v); } catch (e) {}
+  }
   function loadAnalytics() {
     var id = String(cfg.googleTagManagerId || "").trim();
-    if (getCookie("lobo_consent") !== "analytics" || !/^GTM-[A-Z0-9]{6,}$/i.test(id) || window.__loboGtmLoaded) return;
+    if (getConsent() !== "analytics" || !/^GTM-[A-Z0-9]{6,}$/i.test(id) || window.__loboGtmLoaded) return;
     window.__loboGtmLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
@@ -26,7 +37,7 @@
     document.head.appendChild(s);
   }
   function track(name) {
-    if (window.__loboGtmLoaded && getCookie("lobo_consent") === "analytics") {
+    if (window.__loboGtmLoaded && getConsent() === "analytics") {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: name });
     }
@@ -40,13 +51,13 @@
   /* Banner so existe com GTM real configurado, e o GTM so carrega apos o aceite. */
   if (/^GTM-[A-Z0-9]{6,}$/i.test(analyticsId)) {
     document.body.appendChild(banner);
-    if (!getCookie("lobo_consent")) banner.classList.add("is-open");
+    if (!getConsent()) banner.classList.add("is-open");
   }
   banner.querySelector(".lobo-cookies__yes").addEventListener("click", function () {
-    setCookie("lobo_consent", "analytics", 180); banner.classList.remove("is-open"); loadAnalytics();
+    setConsent("analytics"); banner.classList.remove("is-open"); loadAnalytics();
   });
   banner.querySelector(".lobo-cookies__no").addEventListener("click", function () {
-    setCookie("lobo_consent", "necessary", 180); banner.classList.remove("is-open");
+    setConsent("necessary"); banner.classList.remove("is-open");
   });
   loadAnalytics();
 
@@ -77,6 +88,7 @@
   var pitchShown = false;
   var started = false;
   var finished = false;
+  var busy = false;
 
   function greeting() {
     var h = new Date().getHours();
@@ -117,29 +129,31 @@
   function clearChoices() {
     Array.prototype.forEach.call(messages.querySelectorAll(".lobo-chat__choices"), function (box) { box.remove(); });
   }
-  function ask() {
+  function ask(prefix) {
+    busy = false;
+    function say(t) { add(prefix ? prefix + " " + t : t); prefix = ""; }
     var field = pendingField();
     awaiting = field;
     if (!field) return;
     var again = Boolean(asked[field]);
     var hasChoices = false;
     if (field === "nome") {
-      if (greeted) add("Como você se chama?");
-      else { greeted = true; add(greeting() + "! Que bom te ver por aqui. Eu sou o atendimento virtual da Lobo e vou entender seu momento para te conectar com o Gabriel. Como você se chama?"); }
+      if (greeted) say("Como você se chama?");
+      else { greeted = true; say(greeting() + "! Que bom te ver por aqui. Eu sou o atendimento virtual da Lobo e vou entender seu momento para te conectar com o Gabriel. Como você se chama?"); }
     } else if (field === "negocio") {
-      add(again ? "Qual é o seu negócio e o que vocês vendem?" : "Prazer, " + data.nome.split(" ")[0] + ". Qual é o seu negócio e o que vocês vendem?");
+      say(again ? "Qual é o seu negócio e o que vocês vendem?" : "Prazer, " + data.nome.split(" ")[0] + ". Qual é o seu negócio e o que vocês vendem?");
     } else if (field === "objetivo") {
-      add(again ? "O que você mais quer resolver agora?" : "Entendi. O que você mais quer resolver agora?");
+      say(again ? "O que você mais quer resolver agora?" : "Entendi. O que você mais quer resolver agora?");
       hasChoices = choices(["Quero um site", "Instagram e conteúdo", "Tráfego pago", "Automação, CRM ou sistema", "Outra coisa"]);
     } else if (field === "contato") {
       if (!pitchShown) {
         pitchShown = true;
-        if (/^site$/i.test(data.objetivo) || /site/i.test(data.objetivo)) add("Para site, a gente pode montar primeiro uma demonstração gratuita, sem compromisso, para você ver como ficaria. Se seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher.");
-        else add("Perfeito, já irei lhe passar. Nesse caso o Gabriel avalia o escopo e te passa o valor exato, sem chute.");
+        if (/^site$/i.test(data.objetivo) || /site/i.test(data.objetivo)) say("Para site, a gente pode montar primeiro uma demonstração gratuita, sem compromisso, para você ver como ficaria. Se seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher.");
+        else say("Perfeito, já irei lhe passar. Nesse caso o Gabriel avalia o escopo e te passa o valor exato, sem chute.");
       }
-      add("Qual é o melhor contato para ele te responder, e-mail ou WhatsApp?");
+      say("Qual é o melhor contato para ele te responder, e-mail ou WhatsApp?");
     } else if (field === "consentimento") {
-      add("Último passo: posso salvar esta conversa e enviar o registro ao Gabriel? Se não, nada é salvo e o botão do WhatsApp continua aqui.");
+      say("Último passo: posso salvar esta conversa e enviar o registro ao Gabriel? Se não, nada é salvo e o botão do WhatsApp continua aqui.");
       hasChoices = choices(["Pode salvar e enviar", "Prefiro não salvar"]);
     }
     asked[field] = true;
@@ -174,7 +188,7 @@
     messages.scrollTop = messages.scrollHeight;
   }
   function finish(saved, emailed) {
-    finished = true;
+    busy = false; finished = true;
     input.disabled = true; sendButton.disabled = true;
     if (saved && emailed) add("Pronto. Salvei a conversa e enviei o registro por e-mail para o Gabriel. Agora é só chamar ele no WhatsApp com tudo já preenchido, que ele termina o atendimento com você.");
     else if (saved) add("Pronto. Salvei a conversa para o Gabriel. Agora é só chamar ele no WhatsApp com tudo já preenchido, que ele termina o atendimento com você.");
@@ -192,7 +206,7 @@
     fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sessao: session, dados: data, conversa: transcript, cookiesAnalytics: getCookie("lobo_consent") === "analytics", website: "" })
+      body: JSON.stringify({ sessao: session, dados: data, conversa: transcript, cookiesAnalytics: getConsent() === "analytics", website: "" })
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) { finish(Boolean(r.ok && r.j.salvo), Boolean(r.ok && r.j.emailEnviado)); })
       .catch(function () { finish(false, false); });
@@ -236,7 +250,8 @@
   }
   function answer(value) {
     value = String(value || "").trim();
-    if (!value || finished) return;
+    if (!value || finished || busy) return;
+    busy = true;
     add(value, "user");
     clearChoices();
     var v = normalize(value);
@@ -247,7 +262,7 @@
     if (awaiting === "consentimento") {
       data.consentimento = /^(pode|sim)\b/.test(v) && !/nao/.test(v);
       if (data.consentimento) { submitLead(); return; }
-      finished = true; input.disabled = true; sendButton.disabled = true;
+      busy = false; finished = true; input.disabled = true; sendButton.disabled = true;
       add("Sem problema, eu não salvo nem envio a conversa. Se quiser, chama o Gabriel no WhatsApp com o resumo já preenchido e ele continua com você por lá.");
       actions(); return;
     }
@@ -256,12 +271,12 @@
     var isQuestion = !knownNext && awaiting !== "proximoPasso" && (/quanto|preco|valor|custa|como funciona|voces fazem|prazo|quem sao|quais servicos|o que voces/.test(v) || (/\?/.test(value) && Boolean(service)));
     if (isQuestion) {
       var resposta = knowledge(value, service);
-      window.setTimeout(function () { add(resposta); window.setTimeout(ask, 300); }, 240);
+      window.setTimeout(function () { ask(resposta); }, 240);
       return;
     }
     var intentOnly = Boolean(service) && (/^(eu\s+)?(quero|preciso|busco|procuro|gostaria|tenho interesse|me ajuda)\b/.test(v) || /^(site|trafego|instagram|automa|crm|sistema|seo)\b/.test(v)) && v.split(/\s+/).length <= 8;
     if (intentOnly && (awaiting === "nome" || awaiting === "negocio")) {
-      window.setTimeout(function () { add(serviceReply(service)); window.setTimeout(ask, 300); }, 240);
+      window.setTimeout(function () { ask(serviceReply(service)); }, 240);
       return;
     }
 
@@ -269,7 +284,7 @@
       var digits = value.replace(/\D/g, "");
       var okContato = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(value) || (digits.length >= 10 && digits.length <= 13);
       if (!okContato) {
-        window.setTimeout(function () { add("Esse contato não parece completo. Escreve um e-mail ou um WhatsApp com DDD, por favor."); try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 240);
+        window.setTimeout(function () { busy = false; add("Esse contato não parece completo. Escreve um e-mail ou um WhatsApp com DDD, por favor."); try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 240);
         return;
       }
     }
@@ -284,6 +299,7 @@
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (busy) return;
     var value = input.value; input.value = ""; answer(value);
   });
   var lastFocus = null;
@@ -299,7 +315,7 @@
   }
   function closeChat() {
     chat.classList.remove("is-open"); chat.hidden = true; launcher.style.display = "flex"; setInert(false);
-    if (!getCookie("lobo_consent") && banner.parentNode) banner.classList.add("is-open");
+    if (!getConsent() && banner.parentNode) banner.classList.add("is-open");
     (lastFocus || launcher).focus();
   }
   launcher.addEventListener("click", function () {
