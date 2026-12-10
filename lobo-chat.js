@@ -34,7 +34,7 @@
   var banner = document.createElement("section");
   banner.className = "lobo-cookies";
   banner.setAttribute("aria-label", "Escolha de cookies");
-  banner.innerHTML = "<p><strong>Cookies, sem letra miúda.</strong> Usamos cookies necessários para o site e para lembrar esta escolha. Com a sua permissão, também usamos o Google Analytics para entender visitas e melhorar o atendimento. Você pode recusar os de análise e continuar navegando.</p><div class=\"lobo-cookies__buttons\"><button type=\"button\" class=\"lobo-cookies__yes\">Aceitar análise</button><button type=\"button\" class=\"lobo-cookies__no\">Só necessários</button></div>";
+  banner.innerHTML = "<p><strong>Cookies, sem letra miúda.</strong> Usamos cookies necessários para o site e para lembrar esta escolha. Com a sua permissão, podemos usar análise de visitas, como o Google Analytics, se ela estiver configurada. Detalhes na <a href=\"/privacidade\">política de privacidade</a>. Você pode recusar os de análise e continuar navegando.</p><div class=\"lobo-cookies__buttons\"><button type=\"button\" class=\"lobo-cookies__yes\">Aceitar análise</button><button type=\"button\" class=\"lobo-cookies__no\">Só necessários</button></div>";
   document.body.appendChild(banner);
   if (!getCookie("lobo_consent")) banner.classList.add("is-open");
   banner.querySelector(".lobo-cookies__yes").addEventListener("click", function () {
@@ -56,6 +56,8 @@
   chat.className = "lobo-chat";
   chat.setAttribute("role", "dialog");
   chat.setAttribute("aria-label", "Atendimento da Agência Lobo");
+  chat.setAttribute("aria-modal", "true");
+  chat.hidden = true;
   chat.innerHTML = "<header class=\"lobo-chat__head\"><small>Agência Lobo &amp; Co</small><strong>Atendimento da Lobo</strong><p>Assistente virtual da equipe, para entender o seu momento e te conectar com o Gabriel.</p><button type=\"button\" class=\"lobo-chat__close\" aria-label=\"Fechar atendimento\">×</button></header><div class=\"lobo-chat__messages\" aria-live=\"polite\"></div><form class=\"lobo-chat__form\"><input name=\"mensagem\" autocomplete=\"off\" maxlength=\"800\" placeholder=\"Escreva aqui\" aria-label=\"Sua mensagem\"><button class=\"lobo-chat__send\" type=\"submit\">Enviar</button></form>";
   document.body.appendChild(chat);
   var messages = chat.querySelector(".lobo-chat__messages");
@@ -271,11 +273,24 @@
     e.preventDefault();
     var value = input.value; input.value = ""; answer(value);
   });
+  var lastFocus = null;
+  function closeChat() {
+    chat.classList.remove("is-open"); chat.hidden = true; launcher.style.display = "flex";
+    (lastFocus || launcher).focus();
+  }
   launcher.addEventListener("click", function () {
-    chat.classList.add("is-open"); launcher.style.display = "none"; track("lobo_chat_open");
-    if (!started) { started = true; ask(); } else input.focus();
+    lastFocus = document.activeElement;
+    chat.hidden = false; chat.classList.add("is-open"); launcher.style.display = "none"; track("lobo_chat_open");
+    if (!started) { started = true; ask(); } else if (!input.disabled) input.focus(); else chat.querySelector(".lobo-chat__close").focus();
   });
-  chat.querySelector(".lobo-chat__close").addEventListener("click", function () {
-    chat.classList.remove("is-open"); launcher.style.display = "flex";
+  chat.querySelector(".lobo-chat__close").addEventListener("click", closeChat);
+  chat.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); closeChat(); return; }
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.filter.call(chat.querySelectorAll("button, input, a[href]"), function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 })();

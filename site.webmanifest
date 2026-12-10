@@ -1,12 +1,17 @@
 {
   "name": "Agência Lobo & Co",
   "short_name": "Lobo & Co",
-  "description": "Agência de marketing digital: tráfego pago, SEO, sites e conteúdo.",
+  "description": "Automação de marketing, CRM, sites e tráfego pago no Rio de Janeiro.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0E1217",
-  "theme_color": "#0E1217",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
-    { "src": "assets/img/favicon.png", "sizes": "512x560", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "assets/img/logo-agencia-lobo-co.jpg",
+      "sizes": "1309x510",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
   ]
 }
