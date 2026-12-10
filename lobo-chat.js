@@ -62,9 +62,12 @@
   var form = chat.querySelector("form");
   var input = form.querySelector("input");
   var sendButton = form.querySelector("button");
-  var data = { nome: "", negocio: "", objetivo: "", contexto: "", contato: "", proximoPasso: "", pagina: location.href, consentimento: false };
+  var data = { nome: "", negocio: "", objetivo: "", contexto: "", contato: "", proximoPasso: "", pagina: location.href, consentimento: null };
   var transcript = [];
-  var step = 0;
+  var awaiting = "";
+  var greeted = false;
+  var asked = {};
+  var pitchShown = false;
   var started = false;
   var finished = false;
 
@@ -93,19 +96,50 @@
     messages.appendChild(box);
     messages.scrollTop = messages.scrollHeight;
   }
+  function pendingField() {
+    if (!data.nome) return "nome";
+    if (!data.negocio) return "negocio";
+    if (!data.objetivo) return "objetivo";
+    if (!data.contexto) return "contexto";
+    if (!data.contato) return "contato";
+    if (!data.proximoPasso) return "proximoPasso";
+    if (data.consentimento === null) return "consentimento";
+    return "";
+  }
+  function clearChoices() {
+    Array.prototype.forEach.call(messages.querySelectorAll(".lobo-chat__choices"), function (box) { box.remove(); });
+  }
   function ask() {
-    if (step === 0) add(greeting() + "! Que bom te ver por aqui. Eu sou o atendimento virtual da Lobo e vou entender seu momento para te conectar com o Gabriel. Como você se chama?");
-    if (step === 1) add("Prazer, " + data.nome.split(" ")[0] + ". Qual é o seu negócio e o que vocês vendem?");
-    if (step === 2) { add("Entendi. O que você mais quer resolver agora?"); choices(["Quero um site", "Instagram e conteúdo", "Tráfego pago", "Automação, CRM ou sistema", "Outra coisa"]); }
-    if (step === 3) add("Me conta um pouco do que aconteceu ou do que está travando hoje. Pode falar do seu jeito, eu estou aqui para entender.");
-    if (step === 4) {
-      if (/site/i.test(data.objetivo)) add("Para site, a gente pode montar primeiro uma demonstração gratuita, sem compromisso, para você ver como ficaria. Se seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher.");
-      else add("Perfeito, já irei lhe passar. Nesse caso o Gabriel avalia o escopo e te passa o valor exato, sem chute.");
+    var field = pendingField();
+    awaiting = field;
+    if (!field) return;
+    var again = Boolean(asked[field]);
+    if (field === "nome") {
+      if (greeted) add("Como você se chama?");
+      else { greeted = true; add(greeting() + "! Que bom te ver por aqui. Eu sou o atendimento virtual da Lobo e vou entender seu momento para te conectar com o Gabriel. Como você se chama?"); }
+    } else if (field === "negocio") {
+      add(again ? "Qual é o seu negócio e o que vocês vendem?" : "Prazer, " + data.nome.split(" ")[0] + ". Qual é o seu negócio e o que vocês vendem?");
+    } else if (field === "objetivo") {
+      add(again ? "O que você mais quer resolver agora?" : "Entendi. O que você mais quer resolver agora?");
+      choices(["Quero um site", "Instagram e conteúdo", "Tráfego pago", "Automação, CRM ou sistema", "Outra coisa"]);
+    } else if (field === "contexto") {
+      add(again ? "Me conta o que está travando hoje." : "Me conta um pouco do que aconteceu ou do que está travando hoje. Pode falar do seu jeito, eu estou aqui para entender.");
+    } else if (field === "contato") {
+      if (!pitchShown) {
+        pitchShown = true;
+        if (/^site$/i.test(data.objetivo) || /site/i.test(data.objetivo)) add("Para site, a gente pode montar primeiro uma demonstração gratuita, sem compromisso, para você ver como ficaria. Se seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher.");
+        else add("Perfeito, já irei lhe passar. Nesse caso o Gabriel avalia o escopo e te passa o valor exato, sem chute.");
+      }
       add("Qual é o melhor contato para ele te responder, e-mail ou WhatsApp?");
+    } else if (field === "proximoPasso") {
+      add("Como você prefere seguir?");
+      choices(/site/i.test(data.objetivo) ? ["Quero a demonstração gratuita", "Quero marcar uma reunião", "Quero falar com o Gabriel"] : ["Quero marcar uma reunião", "Quero falar com o Gabriel", "Quero um diagnóstico"]);
+    } else if (field === "consentimento") {
+      add("Posso salvar esta conversa e enviar o registro para o Gabriel te atender com o contexto certo?");
+      choices(["Pode salvar e enviar", "Prefiro não salvar"]);
     }
-    if (step === 5) { add("Como você prefere seguir?"); choices(/site/i.test(data.objetivo) ? ["Quero a demonstração gratuita", "Quero marcar uma reunião", "Quero falar com o Gabriel"] : ["Quero marcar uma reunião", "Quero falar com o Gabriel", "Quero um diagnóstico"]); }
-    if (step === 6) { add("Posso salvar esta conversa e enviar o registro para o Gabriel te atender com o contexto certo?"); choices(["Pode salvar e enviar", "Prefiro não salvar"]); }
-    input.focus();
+    asked[field] = true;
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
   }
   function summary() {
     return ["Olá, Gabriel! Vim pelo atendimento do site da Lobo.", "Nome: " + data.nome, "Negócio: " + data.negocio, "O que quero: " + data.objetivo, "Meu momento: " + data.contexto, "Contato: " + data.contato, "Próximo passo: " + data.proximoPasso].join("\n");
@@ -157,45 +191,81 @@
       .catch(function () { finish(false, false); });
   }
 
-  function knowledge(value) {
-    var v = value.toLowerCase();
-    var pergunta = /\?|quanto|preço|preco|valor|custa|como funciona|serviço|servico|vocês fazem|voces fazem|demonstra|grátis|gratis|reunião|reuniao|prazo|instagram|tráfego|trafego|anúncio|anuncio|automa|crm|sistema|seo|google|quem são|quem sao|lobo/.test(v);
-    if (!pergunta) return "";
+  function normalize(value) {
+    var v = String(value || "").toLowerCase();
+    return v.normalize ? v.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : v;
+  }
+  function detectService(v) {
+    if (/trafego|anuncio|\bads\b|impulsion|patrocinad/.test(v)) return "Tráfego pago";
+    if (/automa|\bcrm\b|sistema|chatbot|atendimento automatico/.test(v)) return "Automação, CRM ou sistema";
+    if (/\bsite\b|landing|loja virtual|e-?commerce|pagina de vendas/.test(v)) return "Site";
+    if (/instagram|conteudo|redes sociais|social media/.test(v)) return "Instagram e conteúdo";
+    if (/\bseo\b|aparecer no google|presenca no google|busca do google/.test(v)) return "SEO e presença no Google";
+    return "";
+  }
+  function serviceReply(service) {
+    if (service === "Tráfego pago") return "Perfeito, anotei tráfego pago. A Lobo faz Google, Instagram e Facebook ligados à oferta, à página e ao atendimento, para o caminho inteiro converter.";
+    if (service === "Site") return "Perfeito, anotei site. A gente pode começar por uma demonstração gratuita, sem compromisso, para você ver como ficaria com a cara do negócio.";
+    if (service === "Automação, CRM ou sistema") return "Perfeito, anotei automação. É a especialidade da casa, com atendimento, CRM e rotinas organizadas para nenhuma conversa importante ficar perdida.";
+    if (service === "Instagram e conteúdo") return "Perfeito, anotei Instagram e conteúdo. A ideia não é postar por postar, é fazer a pessoa certa entender, confiar e chamar.";
+    if (service === "SEO e presença no Google") return "Perfeito, anotei presença no Google. Site e conteúdo falando a mesma língua para quem já está procurando te encontrar.";
+    return "";
+  }
+  function knowledge(value, service) {
+    var v = normalize(value);
     if (/prazo|quando fica|demora/.test(v)) return "O prazo depende do escopo, então eu não vou chutar uma data aqui. O Gabriel confirma com você depois de entender o que precisa entrar.";
-    if (/demonstra|grátis|gratis|site/.test(v) && /quanto|preço|preco|valor|custa|demonstra|grátis|gratis|como funciona|site/.test(v)) return "Funciona assim: a gente monta uma demonstração gratuita do seu site, sem compromisso, para você ver como ficaria com a cara do negócio. Se gostar, marca uma reunião e personaliza tudo. Seguindo com o site, fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo. Você só paga o domínio depois, se ficar com ele.";
-    if (/quanto|preço|preco|valor|custa/.test(v)) return "Perfeito, já irei lhe passar. Para o que passa de site, o Gabriel avalia o escopo e passa o valor exato, sem faixa chutada.";
-    if (/reunião|reuniao/.test(v)) return "Pode marcar sim. Eu recolho seu contexto aqui, você chama o Gabriel no WhatsApp no final e vocês combinam a reunião direto, sem você precisar explicar tudo de novo.";
-    if (/automa|crm|sistema/.test(v)) return "Automação é a especialidade da casa. A Lobo organiza atendimento, CRM, sistemas e rotinas para nenhuma conversa importante ficar perdida, sempre com humano no comando onde a decisão pede gente.";
-    if (/tráfego|trafego|anúncio|anuncio|google|meta/.test(v)) return "A Lobo faz tráfego pago no Google, no Instagram e no Facebook, ligado à oferta, à página e ao atendimento. Anúncio sozinho não resolve; o caminho inteiro precisa converter.";
-    if (/instagram|conteúdo|conteudo/.test(v)) return "A Lobo cuida de Instagram com conteúdo e gestão, com identidade, pauta e chamada para conversa. A ideia não é postar por postar, é fazer a pessoa certa entender, confiar e chamar.";
-    if (/seo/.test(v)) return "Também trabalhamos presença no Google e SEO, para o negócio ser encontrado por quem já está procurando, com site e conteúdo falando a mesma língua.";
-    return "A Agência Lobo & Co é do Gabriel, no Rio de Janeiro. A gente faz sites, automação de marketing, CRM, sistemas, Instagram com conteúdo e gestão, tráfego pago no Google, no Instagram e no Facebook, e presença no Google. Eu te ajudo a escolher o próximo passo sem empurrar pacote que não faz sentido.";
+    if (/quanto|preco|valor|custa|investimento|demonstra|gratis|gratuita/.test(v)) {
+      var site = service === "Site" || (!service && (/site|demonstra/.test(v) || /site/i.test(data.objetivo)));
+      pitchShown = true;
+      if (site) return "A demonstração do site é gratuita e sem compromisso. Se gostar e seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher. Você só paga o domínio depois, se ficar com ele.";
+      return "Perfeito, já irei lhe passar. Para o que passa de site, o Gabriel avalia o escopo e passa o valor exato, sem faixa chutada.";
+    }
+    if (/reuniao/.test(v)) return "Pode marcar sim. Eu recolho seu contexto aqui e no final você chama o Gabriel no WhatsApp, sem precisar explicar tudo de novo.";
+    if (service) return serviceReply(service);
+    return "A Agência Lobo & Co é do Gabriel, no Rio de Janeiro. A gente faz sites, automação de marketing, CRM, sistemas, Instagram com conteúdo e gestão, tráfego pago e presença no Google.";
+  }
+  function cleanName(value) {
+    return value.replace(/^(meu nome (é|e)|me chamo|eu sou|sou o|sou a|sou)\s+/i, "").replace(/[.!]+$/, "").trim();
   }
   function answer(value) {
     value = String(value || "").trim();
     if (!value || finished) return;
     add(value, "user");
-    var resposta = step < 6 ? knowledge(value) : "";
-    var opcaoConhecida = /^(quero um site|instagram e conteúdo|tráfego pago|automação, crm ou sistema|outra coisa|quero a demonstração gratuita|quero marcar uma reunião|quero falar com o gabriel|quero um diagnóstico)$/i.test(value);
-    if (resposta && !opcaoConhecida && (/\?|quanto|preço|preco|valor|custa|como funciona|vocês fazem|voces fazem|prazo|quem são|quem sao/.test(value.toLowerCase()) || step < 2)) {
-      window.setTimeout(function () { add(resposta); window.setTimeout(ask, 350); }, 260);
-      return;
-    }
-    if (step === 0) data.nome = value;
-    else if (step === 1) data.negocio = value;
-    else if (step === 2) data.objetivo = value;
-    else if (step === 3) data.contexto = value;
-    else if (step === 4) data.contato = value;
-    else if (step === 5) data.proximoPasso = value;
-    else if (step === 6) {
-      data.consentimento = /^pode/i.test(value);
+    clearChoices();
+    var v = normalize(value);
+    var service = detectService(v);
+    if (/^quero um site$/.test(v)) service = "Site";
+    if (service && !data.objetivo) data.objetivo = service;
+
+    if (awaiting === "consentimento") {
+      data.consentimento = /^(pode|sim)\b/.test(v) && !/nao/.test(v);
       if (data.consentimento) { submitLead(); return; }
       finished = true; input.disabled = true; sendButton.disabled = true;
       add("Sem problema, eu não salvo nem envio a conversa. Se quiser, chama o Gabriel no WhatsApp com o resumo já preenchido e ele continua com você por lá.");
       actions(); return;
     }
-    step += 1;
-    window.setTimeout(ask, 260);
+
+    var knownNext = /^(quero a demonstracao gratuita|quero marcar uma reuniao|quero falar com o gabriel|quero um diagnostico)$/.test(v);
+    var isQuestion = !knownNext && awaiting !== "proximoPasso" && (/quanto|preco|valor|custa|como funciona|voces fazem|prazo|quem sao|quais servicos|o que voces/.test(v) || (/\?/.test(value) && Boolean(service)));
+    if (isQuestion) {
+      var resposta = knowledge(value, service);
+      window.setTimeout(function () { add(resposta); window.setTimeout(ask, 300); }, 240);
+      return;
+    }
+    var intentOnly = Boolean(service) && (/^(eu\s+)?(quero|preciso|busco|procuro|gostaria|tenho interesse|me ajuda)\b/.test(v) || /^(site|trafego|instagram|automa|crm|sistema|seo)\b/.test(v)) && v.split(/\s+/).length <= 8;
+    if (intentOnly && (awaiting === "nome" || awaiting === "negocio")) {
+      window.setTimeout(function () { add(serviceReply(service)); window.setTimeout(ask, 300); }, 240);
+      return;
+    }
+
+    if (awaiting === "nome") data.nome = cleanName(value);
+    else if (awaiting === "negocio") data.negocio = value;
+    else if (awaiting === "objetivo") data.objetivo = service || value;
+    else if (awaiting === "contexto") data.contexto = value;
+    else if (awaiting === "contato") data.contato = value;
+    else if (awaiting === "proximoPasso") data.proximoPasso = value;
+    else if (!data.nome) data.nome = cleanName(value);
+    window.setTimeout(ask, 240);
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
