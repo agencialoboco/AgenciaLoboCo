@@ -181,3 +181,22 @@ p{margin:0}
   .card,.obj{padding:24px 20px}
   .divisor{height:44px}
 }
+
+/* Teste mobile completo 2026-12-10: as 8 landings nao tinham conferencia
+   visual. A logo encolhia com o CTA (75px em 320px), CTA do topo tinha
+   37px e links do rodape 36px. Logo oficial em tamanho fixo e inteiro,
+   todo alvo de toque com 44px ou mais, hero enxuto no celular pequeno
+   para o botao nao ficar tao abaixo da dobra. */
+.topo>a:first-child{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px}
+.topo__cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.rodape nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}
+.rodape nav{gap:2px 24px}
+@media(max-width:520px){
+ .topo{align-items:center;padding:14px 20px;gap:12px}
+ .logo{width:104px}
+ .hero{padding:14px 20px 52px}
+ .hero h1{font-size:2rem;line-height:1.2}
+ .eyebrow{margin-bottom:14px}
+ .lead{margin:18px 0 22px;line-height:1.75}
+ .pontos{margin-top:26px;padding-top:18px}
+}
