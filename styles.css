@@ -1485,3 +1485,16 @@ h3{font-weight:600;line-height:1.3}
  .blog-hero h1{max-width:620px;text-shadow:0 2px 22px rgba(0,0,0,.9)}
  .blog-hero__lead{max-width:540px;text-shadow:0 2px 18px rgba(0,0,0,.95)}
 }
+
+/* Rodada 2026-12-11 10:00, design interno HOOK v6: o bloco de proximo
+   passo dos artigos e servicos era preto chapado com borda, sem o
+   holografico das partes internas da v6. Em tela larga, fita geometrica
+   platinada existente a direita, fundida no preto puro, texto Poppins
+   contido a esquerda com respiro e sombra escura. Ate 1023px nada muda,
+   sem texto sobre imagem no mobile; home aprovada intacta. */
+@media(min-width:1024px){
+ .article__cta{position:relative;overflow:hidden;padding:40px}
+ .article__cta::after{content:"";position:absolute;right:-30px;bottom:-24px;width:340px;height:240px;background:url("assets/img/hook-fita.webp") right bottom/contain no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+ .article__cta>*{position:relative;z-index:1}
+ .article__cta h2,.article__cta p{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.95)}
+}
