@@ -111,6 +111,7 @@
           <li><a href="/automacao-de-marketing">Automação</a></li>
           <li><a href="/#servicos">Serviços</a></li>
           <li><a href="/#pacotes">Pacotes</a></li>
+          <li><a href="/indicacao">Indicação</a></li>
           <li><a href="/blog">Blog</a></li>
           <li><a href="/#contato" class="nav__cta">Diagnóstico</a></li>
         </ul>
@@ -396,6 +397,7 @@
         <a href="/branding">Branding</a>
         <a href="/conteudo-para-instagram">Conteúdo</a>
         <a href="/demonstracao-conceitual">Demonstração conceitual</a>
+        <a href="/indicacao">Indicação</a>
         <a href="/blog">Blog</a>
         <a href="/privacidade">Privacidade</a>
         <a href="/termos">Termos</a>
@@ -416,5 +418,13 @@
   <script src="script.js" defer></script>
   <script src="lobo-config.js" defer></script>
   <script src="lobo-chat.js" defer></script>
+
+<div id="lobo-indicacao" role="dialog" aria-labelledby="lobo-indicacao-titulo" hidden style="position:fixed;left:16px;bottom:16px;z-index:60;max-width:330px;width:calc(100vw - 32px);background:#000;color:#fff;border:1px solid #cfd8ff;border-radius:18px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:Poppins,sans-serif">
+<button type="button" id="lobo-indicacao-fechar" aria-label="Fechar" style="position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button>
+<p style="margin:0 28px 8px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase">Programa de indicação</p>
+<h2 id="lobo-indicacao-titulo" style="margin:0 0 10px;font-size:24px;line-height:1.25">Indique. Fechou? 50% é seu.</h2>
+<p style="margin:0 0 16px;line-height:1.6">Site de R$700 fechado, você recebe R$350. Com contrato.</p>
+<a href="/indicacao" style="display:inline-block;background:#fff;color:#000;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none">Ver como funciona</a></div>
+<script>(function(){try{if(sessionStorage.getItem('loboIndicacao'))return;}catch(e){}var el=document.getElementById('lobo-indicacao');setTimeout(function(){el.hidden=false;try{sessionStorage.setItem('loboIndicacao','1')}catch(e){}},12000);document.getElementById('lobo-indicacao-fechar').addEventListener('click',function(){el.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')el.hidden=true});})();</script>
 </body>
 </html>
