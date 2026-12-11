@@ -24,14 +24,10 @@
     var secure = location.protocol === "https:" ? "; Secure" : "";
     document.cookie = name + "=" + encodeURIComponent(value) + "; Max-Age=" + days * 86400 + "; Path=/; SameSite=Lax" + secure;
   }
-  function getConsent() {
-    var v = getCookie("lobo_consent");
-    if (v) return v;
-    try { return localStorage.getItem("lobo_consent") || ""; } catch (e) { return ""; }
-  }
+  function getConsent() { return getCookie("lobo_consent"); }
   function setConsent(v) {
     setCookie("lobo_consent", v, 180);
-    try { localStorage.setItem("lobo_consent", v); } catch (e) {}
+    try { localStorage.removeItem("lobo_consent"); } catch (e) {}
   }
   function loadAnalytics() {
     var id = String(cfg.googleTagManagerId || "").trim();
@@ -66,7 +62,15 @@
     setConsent("analytics"); banner.classList.remove("is-open"); loadAnalytics();
   });
   banner.querySelector(".lobo-cookies__no").addEventListener("click", function () {
+    var estavaCarregado = window.__loboGtmLoaded;
     setConsent("necessary"); banner.classList.remove("is-open");
+    if (estavaCarregado) location.reload();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lobo-cookies]"), function (b) {
+    b.addEventListener("click", function () {
+      banner.classList.add("is-open");
+      banner.querySelector(".lobo-cookies__no").focus();
+    });
   });
   loadAnalytics();
 
@@ -86,7 +90,7 @@
   waLink.innerHTML = '<span class="lobo-whatsapp__icon">' + WA_ICON + "</span><span>WhatsApp</span>";
   /* O href fica como reserva sem JavaScript. Com JavaScript o icone nao
      abre um WhatsApp vazio: abre a assistente ja no fluxo de contato. */
-  waLink.addEventListener("click", function (e) { e.preventDefault(); track("whatsapp_contato_open", "whatsapp-fixo"); openChat("contato"); });
+  waLink.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); track("whatsapp_contato_open", "whatsapp-fixo"); openChat("contato"); });
 
   var launcher = document.createElement("button");
   launcher.type = "button";
@@ -336,7 +340,12 @@
     } else if (step === "negocio") {
       say(p + (mode === "contato" ? "Qual é a sua empresa e o que ela vende?" : "Qual é o seu negócio e o que vocês vendem? Pode escrever curto, do seu jeito."), function () { focusChoicesOrInput(null); });
     } else if (step === "numero") {
-      say(p + "Qual é o seu número de WhatsApp, com DDD? É para o Gabriel responder para você, por exemplo (21) 99999-0000.", function () { focusChoicesOrInput(null); });
+      say(p + "Qual é o seu número de WhatsApp, com DDD? É para o Gabriel responder para você, por exemplo (21) 99999-0000. Se preferir, pode pular.", function () {
+        focusChoicesOrInput(choices(["Prefiro não informar agora"], function () {
+          data.numero = "Não informado";
+          ask("Sem problema. Só para ser transparente: se você enviar a mensagem pelo seu WhatsApp, o Gabriel verá o número de origem por lá.");
+        }));
+      });
     } else if (step === "necessidade") {
       say(p + "O que você precisa? Toque num serviço ou escreva com as suas palavras.", function () {
         focusChoicesOrInput(serviceChoices(function (key) {
@@ -473,7 +482,7 @@
     var d = String(value || "").replace(/\D/g, "");
     if (d.length > 11 && d.slice(0, 2) === "55") d = d.slice(2);
     if ((d.length === 11 || d.length === 12) && d[0] === "0") d = d.slice(1);
-    if (!/^[1-9][1-9]/.test(d)) return "";
+    if ("11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99".split(" ").indexOf(d.slice(0, 2)) < 0) return "";
     if (d.length === 11 && d[2] === "9") return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
     if (d.length === 10 && /[2-9]/.test(d[2])) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
     return "";
@@ -481,11 +490,11 @@
   /* Lembra o que a pessoa ja disse no texto livre, para nao perguntar de novo. */
   function harvest(value) {
     if (!data.nome) {
-      var n = value.match(/(?:me chamo|meu nome (?:é|e)|aqui (?:é|e) (?:o|a)|aqui quem fala (?:é|e) (?:o|a)?|eu sou (?:o|a)|sou (?:o|a))\s+([A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+){0,2})/i)
-        || value.match(/\bsou\s+([A-ZÀ-Ý][a-zà-ÿ]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ]+){0,2})/);
+      var n = value.match(/(?:me chamo|meu nome (?:é|e)|aqui (?:é|e) (?:o|a)|aqui quem fala (?:é|e) (?:o|a)?|eu sou (?:o|a)|sou (?:o|a))\s+([A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+){0,5})/i)
+        || value.match(/\bsou\s+([A-ZÀ-Ý][a-zà-ÿ]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ]+){0,5})/);
       /* "sou a unica pessoa no atendimento" nao e nome de ninguem. */
       if (n && !/^(dono|dona|de|do|da|socio|sócia|sócio|proprietario|proprietário|proprietaria|proprietária|única|unica|único|unico|pessoa|responsável|responsavel|primeira|primeiro|mesma|mesmo|nova|novo|quem|que|mais|gerente|atendente|vendedora|vendedor)$/i.test(n[1].split(" ")[0]))
-        data.nome = n[1].replace(/\s+(e|da|do|de|dono|dona)$/i, "").trim();
+        data.nome = n[1].replace(/\s+(?:e|que)\s+(?:quero|queria|preciso|busco|gostaria|tenho|trabalho|sou|vendo).*$/i, "").replace(/\s+(?:quero|preciso|busco|gostaria).*$/i, "").replace(/\s+(e|da|do|de|dono|dona)$/i, "").trim();
     }
     if (!data.numero) {
       var tel = value.match(/(?:\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}/);
@@ -531,8 +540,9 @@
       if (busca) partes.push((partes.length ? "" : "Perfeito, já irei lhe passar. ") + "Presença no Google também não tem preço publicado; o SEO básico entra no escopo do site, com títulos, descrições, URLs limpas, sitemap e dados estruturados verdadeiros, e o trabalho contínuo o Gabriel avalia no diagnóstico.");
       if (pagina) partes.push("A demonstração do site é gratuita e sem compromisso. Se gostar e seguir, o site fica entre R$700 e R$1.600, parcelado em 10x, conforme o escopo que você escolher.");
       if (partes.length) return partes.join(" ");
+      if (/automa|\bcrm\b|trafego|anuncio|instagram|conteudo|sistema|chatbot/.test(v) && !/plano|mensal|pacote/.test(v)) return "Perfeito, já irei lhe passar. O Gabriel avalia o escopo e passa o valor exato, sem faixa chutada por mim.";
       if (/plano|mensal|pacote/.test(v) || data.intencao === "planos") return "Os planos publicados são Básico R$ 1.500/mês, Plus R$ 3.600/mês e Premium R$ 7.500/mês, com a verba de mídia separada.";
-      return "O que tem preço publicado é isto: demonstração do site gratuita e, se seguir, site entre R$700 e R$1.600 em 10x; planos Básico R$ 1.500/mês, Plus R$ 3.600/mês e Premium R$ 7.500/mês, com a verba de mídia separada. Qualquer outro escopo, perfeito, já irei lhe passar: o Gabriel avalia e passa o valor exato, sem faixa chutada por mim.";
+      return "Aqui na conversa eu confirmo estes valores: demonstração do site gratuita e, se seguir, site entre R$700 e R$1.600 em 10x; planos Básico R$ 1.500/mês, Plus R$ 3.600/mês e Premium R$ 7.500/mês, com a verba de mídia separada. Qualquer outro escopo, perfeito, já irei lhe passar: o Gabriel avalia e passa o valor exato, sem faixa chutada por mim.";
     }
     if (/parcel|desconto|forma de pagamento|como (eu )?pago/.test(v)) return "O site, de R$700 a R$1.600, é parcelado em 10x. Outras condições o Gabriel confirma no escopo, sem eu prometer por ele.";
     if (/dominio/.test(v)) return "Você só paga o domínio depois, se ficar com o site. A demonstração antes disso é gratuita e sem vínculo comercial.";
@@ -555,6 +565,8 @@
     if (/^(quanto|quantos|quantas|qual|quais|onde|quem|por que|o que|voces|posso|da pra|e possivel|preciso saber|queria saber|gostaria de saber)\b/.test(v)) return true;
     if (/^(como (funciona|voces|e|faz|faco|posso|consigo|comeco|comeca)|quando (fica|voces|da|posso|comeca|entrega|termina)|tem (como|case|depoimento|desconto|prazo|preco|garantia)|me (fala|diz|conta|passa))\b/.test(v)) return true;
     if (/\bduvidas?\b/.test(v)) return true;
+    if (/^(e\s+)?(o\s+)?(preco|valor|prazo|custo|orcamento)[?!. ]*$/.test(v)) return true;
+    if (/\b(custa quanto|sai quanto|fica quanto|quanto sai)\b/.test(v)) return true;
     return /\b(quanto custa|qual o preco|qual o valor|qual o prazo|preco do|preco da|precos|valores|valor do|valor da|como funciona|voces fazem|voces tem|tem case|parcelam|orcamento)\b/.test(v);
   }
   function cleanName(value) {
@@ -568,10 +580,12 @@
     clearChoices(); add(value, "user");
     var v = normalize(value);
     if (/^(recomecar|comecar de novo|reiniciar)$/.test(v)) return restart();
+    if (!correcting && /^(oi|ola|opa|bom dia|boa tarde|boa noite|e ai|tudo bem)[?!. ]*$/.test(v)) return ask(greeting() + "! Que bom te ver por aqui.");
     var known = knowledge(v);
     var isQuestion = looksLikeQuestion(value, v);
     var reply = known || "Essa eu não tenho confirmada aqui, e não vou chutar. O Gabriel te responde com certeza na conversa; eu recolho o seu contexto para você não explicar tudo de novo.";
     if (correcting) {
+      if (/^(cancelar|voltar|deixa|esquece)[!. ]*$/.test(v)) { correcting = ""; step = "resumo"; return ask("Sem problema, ficou como estava."); }
       if (isQuestion) return promptCorrection(reply);
       if (correcting === "numero") {
         var tel = normalizePhone(value);
@@ -589,6 +603,7 @@
        sem gravar a duvida como campo e sem repetir a saudacao. */
     if (isQuestion && step !== "intencao" && step !== "numero") return ask(reply);
     if (step === "consentimento") {
+      if (/nao tem problema|sem problema|pode sim|com certeza/.test(v)) { data.consentimento = true; return ask(); }
       if (/\b(nao|nunca|prefiro nao)\b/.test(v)) return declineConsent();
       if (/autorizo|pode|sim|ok|claro|manda/.test(v)) { data.consentimento = true; return ask(); }
       return ask("Só para não montar nada sem você querer.");
@@ -617,8 +632,12 @@
       return ask("Boa, já imagino o caminho.");
     }
     if (step === "numero") {
+      if (/\b(nao quero|prefiro nao|nao vou passar|nao informo|sem numero|pular)\b/.test(v)) {
+        data.numero = "Não informado";
+        return ask("Sem problema. Só para ser transparente: se você enviar pelo seu WhatsApp, o Gabriel verá o número de origem por lá.");
+      }
       var numero = normalizePhone(value) || data.numero;
-      if (!numero) return say(isQuestion ? reply + " " + PHONE_ERROR : PHONE_ERROR, function () { focusChoicesOrInput(null); });
+      if (!numero) return ask(isQuestion ? reply + " " + PHONE_ERROR : PHONE_ERROR);
       data.numero = numero; return ask("Anotado.");
     }
     if (step === "necessidade") {
@@ -677,6 +696,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('a[href*="wa.me/"]'), function (a) {
     if (a === waLink) return;
     a.addEventListener("click", function (e) {
+      if (a.hasAttribute("data-wa-direto") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       var text = "";
       try { text = new URL(a.href).searchParams.get("text") || ""; } catch (err) {}

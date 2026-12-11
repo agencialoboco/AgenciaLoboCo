@@ -42,7 +42,7 @@
     }
     function validate(field) {
       var value = field.type === "checkbox" ? "" : field.value.trim();
-      if (field.id === "ct-nome") return setError(field, value.length >= 2 ? "" : "Escreva o seu nome.");
+      if (field.id === "ct-nome") return setError(field, (value.match(/[A-Za-zÀ-ÿ]/g) || []).length >= 2 ? "" : "Escreva o seu nome.");
       if (field.id === "ct-busca") return setError(field, value ? "" : "Escolha um objetivo para a mensagem sair certa.");
       return true;
     }

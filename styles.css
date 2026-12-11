@@ -1372,3 +1372,59 @@ section[id]{scroll-margin-top:84px}
 .blog-card__link{margin-top:auto;padding-top:16px;text-underline-offset:4px}
 .article h1,.article h2{text-wrap:balance}
 .article p,.article li{text-wrap:pretty}
+
+/* Cliente exigente 2026-12-10, HOOK definitivo v6 no site inteiro.
+   Reclamacao: holografico sumia depois do hero, titulo pesado demais
+   (900 sem o peso carregado), secoes centradas genericas, carro-chefe
+   vazio e cristal fora da identidade. Preto puro dominante, elemento
+   geometrico 3D platinado vivo mandando no espaco, Poppins SemiBold
+   heroi com respiro, destaque holografico em italico, editorial a
+   esquerda. Sem cinza chapado, logo intacta, texto sobre elemento
+   claro sempre com sombra escura. */
+:root{--hook-grad:linear-gradient(92deg,#8fd8ff 0%,#c9b8ff 45%,#f3c6f1 75%,#a8ecd9 100%)}
+h1,h2{font-weight:600;letter-spacing:-.018em;line-height:1.16}
+h3{font-weight:600;line-height:1.3}
+.hero h1{font-weight:600;line-height:1.14}
+.accent,.hero .accent{background:var(--hook-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.eyebrow{color:#cdbffc}
+.hero__art{filter:drop-shadow(0 0 42px rgba(160,170,255,.22))}
+@media(min-width:1100px){.hero__art{right:-30px;width:min(700px,52vw)}}
+.hero__lead{text-shadow:0 2px 18px rgba(0,0,0,.92),0 1px 4px rgba(0,0,0,.9)}
+.hero h1,.hero__note,.hero__badges{text-shadow:0 2px 22px rgba(0,0,0,.85)}
+.section__head{max-width:760px;margin-left:0;margin-right:auto;text-align:left}
+.section__head .eyebrow{justify-content:flex-start}
+.section__head h2{text-wrap:balance}
+.flagship{padding:clamp(80px,10vw,130px) 0;background:#000}
+.flagship__inner{max-width:640px;z-index:2}
+.flagship h2{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.18;text-wrap:balance}
+.flagship__art{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:min(640px,52vw);margin:0;z-index:0;pointer-events:none;filter:drop-shadow(0 0 46px rgba(160,170,255,.25))}
+.flagship__art img{width:100%;height:auto;display:block}
+.flagship__desc,.flagship__bullets{text-shadow:0 2px 18px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.9)}
+.card,.pillar,.step,.prova__card{position:relative;background:radial-gradient(120% 90% at 85% 0%,rgba(170,180,255,.10),rgba(255,255,255,.018) 55%)}
+.card::after,.pillar::after{content:"";position:absolute;top:0;left:18px;right:18px;height:2px;background:var(--hook-grad);opacity:.75;border-radius:2px}
+.card h3 a{text-decoration:none}
+.card h3 a:hover,.card h3 a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.step__num{color:#d9ccff}
+.plan--featured{border-color:rgba(201,184,255,.65);box-shadow:0 0 0 1px rgba(201,184,255,.25),0 24px 70px rgba(140,150,255,.14)}
+.plan--featured .plan__price{background:var(--hook-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about__art img{background:#000}
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:0;right:0;bottom:-30px;height:240px;background:url("assets/img/hook-fita.webp") center bottom/contain no-repeat;opacity:.5;pointer-events:none}
+.contact .container{position:relative;z-index:1}
+.form{background:rgba(0,0,0,.88)}
+.blog-hero h1,.article h1{font-weight:600;line-height:1.16}
+@media(max-width:900px){
+ .flagship__art{opacity:.38;right:-150px;width:92vw}
+ .flagship__inner{max-width:100%}
+ .hero__art{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){.hero .accent{animation:none!important}}
+.hero__note{max-width:560px}.hero__badges{max-width:600px}
+@media(min-width:1100px){.hero__art{right:-70px;width:min(620px,46vw)}}
+@media(min-width:821px) and (max-width:1099px){.hero__art{right:-140px;width:52vw;opacity:.8}}
+/* A arte antiga girava 90s e a animacao apagava o translateY, tirando o
+   elemento do centro. Elemento 3D parado, no lugar desenhado. */
+.hero__art{animation:none;transform:translateY(-50%);mix-blend-mode:normal}
+.flagship__desc,.flagship__bullets{max-width:520px}
+@media(min-width:901px){.flagship__art{right:-90px;width:min(580px,46vw)}}
+.hero__art,.flagship__art{filter:none}
