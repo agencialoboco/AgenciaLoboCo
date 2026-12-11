@@ -111,6 +111,7 @@
   chat.innerHTML =
     '<header class="lobo-chat__head"><small>Agência Lobo &amp; Co</small><strong>Assistente da Lobo</strong>' +
     "<p>Assistente virtual, não uma pessoa. Poucas perguntas, sem repetir nada.</p>" +
+    '<a class="lobo-chat__direto" data-wa-direto href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Olá, Gabriel! Vim pelo site da Lobo e quero falar direto com você.") + '" target="_blank" rel="noopener">Prefere pular? Falar direto com o Gabriel no WhatsApp</a>' +
     '<div class="lobo-chat__progress"><span class="lobo-chat__step"></span><span class="lobo-chat__bar" aria-hidden="true"><i></i></span>' +
     '<button type="button" class="lobo-chat__restart">Recomeçar</button></div>' +
     '<button type="button" class="lobo-chat__close" aria-label="Fechar a assistente">×</button></header>' +
@@ -124,6 +125,7 @@
   var sendButton = form.querySelector("button");
   var stepLabel = chat.querySelector(".lobo-chat__step");
   var barFill = chat.querySelector(".lobo-chat__bar i");
+  chat.querySelector(".lobo-chat__direto").addEventListener("click", function () { track("whatsapp_click", "assistente-direto-gabriel"); });
 
   /* Conhecimento verdadeiro da Lobo, um caminho por intencao. Preco so o
      oficial do site e os planos ja publicados; o resto o Gabriel passa. */

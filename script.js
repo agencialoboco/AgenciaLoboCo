@@ -60,12 +60,12 @@
          ja recolheu: faltam so empresa e numero, depois resumo editavel
          e a mensagem completa para a pessoa confirmar no WhatsApp. */
       if (window.LOBO_CONTATO) {
-        window.LOBO_CONTATO({ nome: form.nome.value.trim(), objetivo: form.busca.value, contexto: form.mensagem.value.trim() });
+        window.LOBO_CONTATO({ nome: document.getElementById("ct-nome").value.trim(), objetivo: document.getElementById("ct-busca").value, contexto: document.getElementById("ct-msg").value.trim() });
         return;
       }
       var linhas = ["Olá, Gabriel! Vim pelo site da Lobo e quero um diagnóstico gratuito.",
-        "Nome: " + form.nome.value.trim(), "Objetivo: " + form.busca.value];
-      if (form.mensagem.value.trim()) linhas.push("O que está travando: " + form.mensagem.value.trim());
+        "Nome: " + document.getElementById("ct-nome").value.trim(), "Objetivo: " + document.getElementById("ct-busca").value];
+      if (document.getElementById("ct-msg").value.trim()) linhas.push("O que está travando: " + document.getElementById("ct-msg").value.trim());
       window.open("https://wa.me/5521979716810?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
     });
   }
@@ -75,7 +75,10 @@
 
   document.querySelectorAll("[data-cta]").forEach(function (el) {
     el.addEventListener("click", function () {
-      var isWa = el.tagName === "A" && (el.getAttribute("href") || "").indexOf("wa.me/") > -1;
+      /* whatsapp_click so quando o clique abre o WhatsApp de verdade.
+         Botao interceptado pela assistente e cta_click; ela registra a
+         abertura e o clique final ou direto. */
+      var isWa = el.tagName === "A" && (el.getAttribute("href") || "").indexOf("wa.me/") > -1 && el.hasAttribute("data-wa-direto");
       track(isWa ? "whatsapp_click" : "cta_click", el.getAttribute("data-cta"));
     });
   });

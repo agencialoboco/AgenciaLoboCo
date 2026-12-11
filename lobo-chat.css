@@ -135,3 +135,6 @@ body:has(.lobo-cookies.is-open){padding-bottom:calc(210px + env(safe-area-inset-
  .lobo-whatsapp{padding:5px 10px 5px 5px;gap:6px}
  .lobo-chat-launcher{padding:10px 6px;gap:7px}
 }
+
+/* Escape humano visivel desde a primeira tela da assistente. */
+.lobo-chat__direto{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;color:#fff;font:600 12px Poppins,sans-serif;text-decoration:underline;text-underline-offset:4px}
