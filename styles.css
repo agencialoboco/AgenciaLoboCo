@@ -1498,3 +1498,15 @@ h3{font-weight:600;line-height:1.3}
  .article__cta>*{position:relative;z-index:1}
  .article__cta h2,.article__cta p{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.95)}
 }
+
+/* Rodada 2026-12-11 22:00, design interno HOOK v6: os titulos do corpo
+   dos artigos, servicos e da indicacao eram texto branco solto no preto.
+   Cada um ganha um losango geometrico holografico platinado contido a
+   esquerda, no preto puro, com respiro e sem texto sobre imagem. O CTA
+   interno e a home aprovada ficam intactos. */
+.article__wrap>h2{position:relative;padding-left:30px}
+.article__wrap>h2::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:11px;background:var(--accent-grad);transform:rotate(45deg);box-shadow:0 0 14px rgba(216,221,232,.35)}
+@media(max-width:820px){
+ .article__wrap>h2{padding-left:26px}
+ .article__wrap>h2::before{width:9px;height:9px}
+}
