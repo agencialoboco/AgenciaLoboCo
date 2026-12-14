@@ -3,7 +3,7 @@
 import { json, clean, origemRecusada, lerJson, limitePorIp, buscar, urlPublica } from "../../lib/comum.js";
 import { perguntarIA } from "../../lib/ia.js";
 
-const UA = "Mozilla/5.0 (compatible; LoboAnaliseBot/1.0; +https://agencialoboco.pages.dev/analise-seo-geo)";
+const UA = "Mozilla/5.0 (compatible; LoboAnaliseBot/1.0; +https://agencialoboco.com.br/analise-seo-geo)";
 const MAX_HTML = 2_500_000;
 
 const decodificar = (s) =>
