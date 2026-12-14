@@ -540,7 +540,7 @@
       data.negocio = negocio;
   }
   function knowledge(v) {
-    if (/\bvoce\b[^?]{0,20}\b(humana|humano|pessoa|robo|ia|inteligencia artificial)\b|^(humana|humano|robo)\b/.test(v)) return "Não, eu não sou humana. Sou a assistente virtual da Lobo, um roteiro de perguntas feito para recolher o seu contexto sem inventar nada. Quem continua com você no WhatsApp é o Gabriel, pessoa de verdade.";
+    if (/\bvoce\b[^?]{0,20}\b(humana|humano|pessoa|robo|ia|inteligencia artificial)\b|^(humana|humano|robo)\b/.test(v)) return "Não, eu não sou humana. Sou a assistente virtual da Lobo, com inteligência artificial para tirar dúvidas de marketing, sem inventar preço, prazo ou resultado. Quem continua com você no WhatsApp é o Gabriel, pessoa de verdade.";
     if (/prazo|quando fica|demora|em quanto tempo/.test(v)) return "O prazo depende do escopo, então eu não vou chutar uma data aqui. O Gabriel confirma com você depois de entender o que precisa entrar.";
     if (/primeira posicao|primeiro lugar|garantia de|garantem|prometem resultado|quantas vendas/.test(v)) return "A gente não promete primeira posição no Google nem número de venda. Entrega a base encontrável, rápida e clara, e diz o que depende de conteúdo, perfil local e demanda.";
     if (/\bcase|cases|depoimento|clientes de voces|quem ja contratou|avaliacoes/.test(v)) return "Só publicamos cliente, depoimento e resultado com autorização e prova, então eu não vou inventar nenhum aqui. Enquanto isso, você avalia o processo, a demonstração gratuita e o projeto próprio rotulado, que é este site.";
@@ -595,7 +595,18 @@
      roteiro atual, sem travar o fluxo de lead. */
   function askAI(value, fallback) {
     busy = true;
-    var done = function (texto) { busy = false; ask(texto || fallback); };
+    /* Indicador de digitacao enquanto a IA pensa, para a tela nao parecer travada. */
+    var pensando = document.createElement("div");
+    pensando.className = "lobo-chat__typing lobo-chat__typing--ia";
+    pensando.setAttribute("role", "status");
+    pensando.innerHTML = "<i></i><i></i><i></i><span class=\"lobo-chat__sr\">Pensando na resposta</span>";
+    messages.appendChild(pensando); scroll();
+    var done = function (texto) {
+      if (pensando.parentNode) pensando.remove();
+      busy = false;
+      /* ask() ja mostra a digitacao curta; a resposta entra e o roteiro segue. */
+      ask(texto || fallback);
+    };
     if (!window.fetch) return done("");
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = window.setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);

@@ -15,3 +15,28 @@
 .ferr-nota-grande{font-size:3rem;font-weight:700;line-height:1}
 .ferr-lista{padding-left:1.2rem}.ferr-lista li{margin:8px 0}
 @media(max-width:640px){.ferr-bloco,.ferr-resultado{padding:18px}.ferr-op span{padding:9px 13px}}
+/* Upgrade das ferramentas: medidor, progresso e listas com sinal */
+.ferr-medidor{position:relative;width:168px;margin:8px 0 14px}
+.ferr-medidor svg{width:168px;height:168px;transform:rotate(-90deg)}
+.ferr-medidor circle{fill:none;stroke-width:10}
+.ferr-medidor__trilho{stroke:rgba(207,216,255,.14)}
+.ferr-medidor__arco{stroke:var(--nota,#DFE7F5);stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.22,.61,.36,1)}
+.ferr-medidor--boa{--nota:#A8F0CF}.ferr-medidor--media{--nota:#F6DE9A}.ferr-medidor--fraca{--nota:#F5A3A3}
+.ferr-medidor__num{position:absolute;inset:0 0 34px;display:flex;align-items:center;justify-content:center;gap:2px}
+.ferr-medidor__num strong{font-size:2.9rem;font-weight:700;line-height:1;color:var(--nota)}
+.ferr-medidor__num span{opacity:.7;margin-top:14px}
+.ferr-medidor__rotulo{text-align:center;margin:4px 0 0;font-weight:600;color:var(--nota)}
+.ferr-progresso p{margin:12px 0 0;opacity:.9}
+.ferr-progresso__barra{display:block;height:6px;border-radius:99px;background:rgba(207,216,255,.14);overflow:hidden}
+.ferr-progresso__barra i{display:block;height:100%;width:40%;border-radius:inherit;background:linear-gradient(100deg,#e8ecf7,#b9c6e8 45%,#e6d9f2);animation:ferr-barra 1.4s ease-in-out infinite}
+@keyframes ferr-barra{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.ferr-lista--falha li::marker{content:"✕  ";color:#F5A3A3}
+.ferr-lista--ok li::marker{content:"✓  ";color:#A8F0CF}
+.ferr-resumo-ia{border-left:3px solid #DFE7F5;padding:4px 0 4px 16px;margin:18px 0}
+.ferr-detalhes{margin:18px 0;border:1px solid rgba(207,216,255,.2);border-radius:14px;padding:12px 16px}
+.ferr-detalhes summary{cursor:pointer;font-weight:600}
+.ferr-acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ferr-acoes .ferr-cta{margin-top:8px}
+.ferr-input:focus{border-color:#DFE7F5;outline:none;box-shadow:0 0 0 3px rgba(223,231,245,.18)}
+button.ferr-cta:disabled{opacity:.6;cursor:progress}
+@media (prefers-reduced-motion:reduce){.ferr-progresso__barra i{animation:none;width:100%}.ferr-medidor__arco{transition:none}}

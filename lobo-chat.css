@@ -141,3 +141,10 @@ body:has(.lobo-cookies.is-open){padding-bottom:calc(210px + env(safe-area-inset-
 
 .lobo-chat__sugestoes{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}
 .lobo-chat__sugestoes button{background:#000;color:#fff;border:1px solid rgba(207,216,255,.45);border-radius:999px;padding:6px 10px;font:inherit;font-size:.78rem;cursor:pointer}
+
+/* Upgrade: digitacao da IA e texto so para leitor de tela */
+.lobo-chat__typing--ia{opacity:.95}
+.lobo-chat__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lobo-chat__msg{animation:lobo-msg-in .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lobo-msg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lobo-chat__msg{animation:none}}
