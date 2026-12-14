@@ -1,0 +1,23 @@
+name: Espelhar o site publicado no GitHub
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/espelhar-agora"]
+permissions:
+  contents: write
+jobs:
+  espelhar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/scripts/espelhar.sh
+      - name: Salvar no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git rm -q --cached .github/espelhar-agora 2>/dev/null || true
+          rm -f .github/espelhar-agora
+          git add -A
+          git commit -m "Espelho: traz para o GitHub a versao que estava no ar" || echo "nada mudou"
+          git push
