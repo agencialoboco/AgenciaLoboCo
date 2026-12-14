@@ -101,13 +101,11 @@
       /* Mesmo fluxo do icone do WhatsApp, sem repetir o que o formulario
          ja recolheu: faltam so empresa e numero, depois resumo editavel
          e a mensagem completa para a pessoa confirmar no WhatsApp. */
-      if (window.LOBO_CONTATO) {
-        window.LOBO_CONTATO({ nome: document.getElementById("ct-nome").value.trim(), objetivo: document.getElementById("ct-busca").value, contexto: document.getElementById("ct-msg").value.trim() });
-        return;
-      }
       var linhas = ["Olá, Gabriel! Vim pelo site da Lobo e quero um diagnóstico gratuito.",
         "Nome: " + document.getElementById("ct-nome").value.trim(), "Objetivo: " + document.getElementById("ct-busca").value];
       if (document.getElementById("ct-msg").value.trim()) linhas.push("O que está travando: " + document.getElementById("ct-msg").value.trim());
+      if (window.LOBO_ORIGEM_TEXTO && window.LOBO_ORIGEM_TEXTO()) linhas.push(window.LOBO_ORIGEM_TEXTO());
+      track("generate_lead", "form-contato");
       window.open("https://wa.me/5521979716810?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
     });
   }
@@ -120,8 +118,9 @@
       /* whatsapp_click so quando o clique abre o WhatsApp de verdade.
          Botao interceptado pela assistente e cta_click; ela registra a
          abertura e o clique final ou direto. */
-      var isWa = el.tagName === "A" && (el.getAttribute("href") || "").indexOf("wa.me/") > -1 && el.hasAttribute("data-wa-direto");
-      track(isWa ? "whatsapp_click" : "cta_click", el.getAttribute("data-cta"));
+      /* Clique de WhatsApp e contado pelo lobo-chat.js (generate_lead e whatsapp_click). */
+      if (el.tagName === "A" && (el.getAttribute("href") || "").indexOf("wa.me/") > -1) return;
+      track("cta_click", el.getAttribute("data-cta"));
     });
   });
 

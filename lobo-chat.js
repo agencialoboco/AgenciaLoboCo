@@ -29,23 +29,74 @@
     setCookie("lobo_consent", v, 180);
     try { localStorage.removeItem("lobo_consent"); } catch (e) {}
   }
+  /* Modo de consentimento v2 do Google: o GTM carrega sempre, mas com
+     anuncio e analise NEGADOS por padrao. Sem aceite, nenhum cookie de
+     analise ou anuncio e gravado; o Google so recebe sinais sem cookie,
+     que permitem estimar conversoes. Com o aceite, o consentimento vira
+     "granted" e a medicao completa liga. */
+  function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
+  function consentState(v) {
+    var ok = v === "analytics" ? "granted" : "denied";
+    return { ad_storage: ok, analytics_storage: ok, ad_user_data: ok, ad_personalization: ok };
+  }
   function loadAnalytics() {
     var id = String(cfg.googleTagManagerId || "").trim();
-    if (getConsent() !== "analytics" || !/^GTM-[A-Z0-9]{6,}$/i.test(id) || window.__loboGtmLoaded) return;
+    if (!/^GTM-[A-Z0-9]{6,}$/i.test(id) || window.__loboGtmLoaded) return;
     window.__loboGtmLoaded = true;
     window.dataLayer = window.dataLayer || [];
+    var padrao = consentState(getConsent());
+    padrao.wait_for_update = 500;
+    gtag("consent", "default", padrao);
+    gtag("set", "ads_data_redaction", getConsent() !== "analytics");
+    gtag("set", "url_passthrough", true);
     window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
     document.head.appendChild(s);
   }
-  function track(name, ctaId) {
-    if (window.__loboGtmLoaded && getConsent() === "analytics") {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: name, cta_id: ctaId || "", page_path: location.pathname });
-    }
+  function updateConsent() {
+    gtag("consent", "update", consentState(getConsent()));
+    gtag("set", "ads_data_redaction", getConsent() !== "analytics");
   }
+  function track(name, ctaId) {
+    /* Evento sempre vai para o dataLayer; as tags do GTM respeitam o consentimento. */
+    if (!window.__loboGtmLoaded) return;
+    window.dataLayer = window.dataLayer || [];
+    var o = origem();
+    window.dataLayer.push({ event: name, cta_id: ctaId || "", page_path: location.pathname,
+      lead_origem: o.rotulo || "direto", utm_campaign: o.utm_campaign || "", utm_term: o.utm_term || "" });
+  }
+
+  /* Origem do visitante: guardada so nesta aba (sessionStorage), sem cookie.
+     Serve para a mensagem do WhatsApp dizer de qual anuncio a pessoa veio. */
+  function origem() {
+    var salvo = {};
+    try { salvo = JSON.parse(sessionStorage.getItem("lobo_origem") || "{}") || {}; } catch (e) {}
+    return salvo;
+  }
+  (function capturarOrigem() {
+    try {
+      if (sessionStorage.getItem("lobo_origem")) return;
+      var q = new URLSearchParams(location.search), o = {};
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) { if (q.get(k)) o[k] = q.get(k).slice(0, 80); });
+      var pagoGoogle = q.get("gclid") || q.get("gbraid") || q.get("wbraid") || (/google/i.test(o.utm_source || "") && /cpc|ppc|paid|ads/i.test(o.utm_medium || ""));
+      var pagoMeta = q.get("fbclid") && /cpc|paid|ads/i.test(o.utm_medium || "") || /facebook|instagram|meta/i.test(o.utm_source || "") && /cpc|paid|ads/i.test(o.utm_medium || "");
+      o.rotulo = pagoGoogle ? "Google Ads" : pagoMeta ? "Meta Ads" : o.utm_source ? o.utm_source : (document.referrer && !/agencialoboco/.test(document.referrer) ? "site: " + new URL(document.referrer).hostname : "");
+      o.entrada = location.pathname;
+      sessionStorage.setItem("lobo_origem", JSON.stringify(o));
+    } catch (e) {}
+  })();
+  function origemTexto() {
+    var o = origem();
+    if (!o.rotulo) return "";
+    var partes = [o.rotulo];
+    if (o.utm_campaign) partes.push("campanha " + o.utm_campaign);
+    if (o.utm_term) partes.push("busca \"" + o.utm_term + "\"");
+    if (o.entrada) partes.push("página " + o.entrada);
+    return "Origem: " + partes.join(", ");
+  }
+  window.LOBO_ORIGEM_TEXTO = origemTexto;
 
   /* Cookies: banner compacto acima da barra de contato, nunca sobre ela.
      O detalhe completo continua na politica de privacidade. */
@@ -59,12 +110,10 @@
     if (!getConsent()) banner.classList.add("is-open");
   }
   banner.querySelector(".lobo-cookies__yes").addEventListener("click", function () {
-    setConsent("analytics"); banner.classList.remove("is-open"); loadAnalytics();
+    setConsent("analytics"); banner.classList.remove("is-open"); updateConsent();
   });
   banner.querySelector(".lobo-cookies__no").addEventListener("click", function () {
-    var estavaCarregado = window.__loboGtmLoaded;
-    setConsent("necessary"); banner.classList.remove("is-open");
-    if (estavaCarregado) location.reload();
+    setConsent("necessary"); banner.classList.remove("is-open"); updateConsent();
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-lobo-cookies]"), function (b) {
     b.addEventListener("click", function () {
@@ -85,12 +134,18 @@
   waLink.target = "_blank";
   waLink.rel = "noopener";
   waLink.setAttribute("data-cta", "whatsapp-fixo");
-  waLink.setAttribute("aria-label", "Falar com o Gabriel no WhatsApp, informando nome, empresa, número e necessidade");
-  waLink.setAttribute("aria-haspopup", "dialog");
-  waLink.innerHTML = '<span class="lobo-whatsapp__icon">' + WA_ICON + "</span><span>WhatsApp</span>";
+  waLink.setAttribute("aria-label", "Falar com o Gabriel no WhatsApp, 21 97971-6810");
+    waLink.innerHTML = '<span class="lobo-whatsapp__icon">' + WA_ICON + "</span><span>WhatsApp</span>";
   /* O href fica como reserva sem JavaScript. Com JavaScript o icone nao
      abre um WhatsApp vazio: abre a assistente ja no fluxo de contato. */
-  waLink.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); track("whatsapp_contato_open", "whatsapp-fixo"); openChat("contato"); });
+  waLink.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    {
+      /* Abre o WhatsApp direto, com a origem do anuncio. */
+      try { var u = new URL(waLink.href), ori = origemTexto(); if (ori && (u.searchParams.get("text") || "").indexOf("Origem:") < 0) { u.searchParams.set("text", u.searchParams.get("text") + "\n\n" + ori); waLink.href = u.toString(); } } catch (err) {}
+      track("generate_lead", "whatsapp-fixo"); track("whatsapp_click", "whatsapp-fixo");
+    }
+  });
 
   var launcher = document.createElement("button");
   launcher.type = "button";
@@ -446,6 +501,7 @@
     if (data.contexto) l.push("Meu momento: " + data.contexto);
     if (data.proximoPasso) l.push("Próximo passo: " + data.proximoPasso);
     l.push("Página de origem: " + data.pagina);
+    if (origemTexto()) l.push(origemTexto());
     return l.join("\n");
   }
   function finish() {
@@ -460,7 +516,7 @@
       wa.target = "_blank"; wa.rel = "noopener";
       wa.setAttribute("data-cta", "assistente-whatsapp");
       wa.innerHTML = '<span class="lobo-whatsapp__icon">' + WA_ICON + "</span><span>Enviar para o Gabriel no WhatsApp</span>";
-      wa.addEventListener("click", function () { track("whatsapp_click", "assistente-whatsapp"); });
+      wa.addEventListener("click", function () { track("generate_lead", "assistente-whatsapp"); track("whatsapp_click", "assistente-whatsapp"); });
       var again = document.createElement("button");
       again.type = "button"; again.className = "lobo-chat__choice"; again.textContent = "Começar outra conversa";
       again.addEventListener("click", restart);
@@ -747,6 +803,22 @@
       text = text.replace(/^Olá[!,.]?\s*/i, "").trim();
       track("whatsapp_contato_open", a.getAttribute("data-cta") || "whatsapp-pagina");
       openChat("contato", text ? { objetivo: text } : null);
+    });
+  });
+  /* Paginas de campanha (anuncio pago): o botao abre o WhatsApp DIRETO,
+     sem perguntas antes. Cada pergunta a mais derruba conversao de quem
+     veio do anuncio. A origem do anuncio entra no fim da mensagem. */
+  var ehCampanha = true; /* Todo o site: WhatsApp direto, sem perguntas antes. */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href*="wa.me/"]'), function (a) {
+    if (ehCampanha && a !== waLink) a.setAttribute("data-wa-direto", "");
+    if (!a.hasAttribute("data-wa-direto")) return;
+    a.addEventListener("click", function () {
+      try {
+        var u = new URL(a.href), txt = u.searchParams.get("text") || "", ori = origemTexto();
+        if (ori && txt.indexOf("Origem:") < 0) { u.searchParams.set("text", (txt ? txt + "\n\n" : "") + ori); a.href = u.toString(); }
+      } catch (e) {}
+      track("generate_lead", a.getAttribute("data-cta") || "whatsapp-direto");
+      track("whatsapp_click", a.getAttribute("data-cta") || "whatsapp-direto");
     });
   });
   window.LOBO_CONTATO = function (prefill) { openChat("contato", prefill); };
