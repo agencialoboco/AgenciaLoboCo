@@ -110,13 +110,14 @@
   chat.hidden = true;
   chat.innerHTML =
     '<header class="lobo-chat__head"><small>Agência Lobo &amp; Co</small><strong>Assistente da Lobo</strong>' +
-    "<p>Assistente virtual, não uma pessoa. Poucas perguntas, sem repetir nada.</p>" +
+    "<p>Assistente virtual, não uma pessoa. Pergunte suas dúvidas de marketing no campo abaixo, uma por vez.</p>" +
     '<a class="lobo-chat__direto" data-wa-direto href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Olá, Gabriel! Vim pelo site da Lobo e quero falar direto com você.") + '" target="_blank" rel="noopener">Prefere pular? Falar direto com o Gabriel no WhatsApp</a>' +
     '<div class="lobo-chat__progress"><span class="lobo-chat__step"></span><span class="lobo-chat__bar" aria-hidden="true"><i></i></span>' +
     '<button type="button" class="lobo-chat__restart">Recomeçar</button></div>' +
     '<button type="button" class="lobo-chat__close" aria-label="Fechar a assistente">×</button></header>' +
     '<div class="lobo-chat__messages" aria-live="polite" aria-label="Conversa"></div>' +
-    '<form class="lobo-chat__form"><input name="mensagem" autocomplete="off" maxlength="800" placeholder="Escreva do seu jeito" aria-label="Sua mensagem">' +
+    '<div class="lobo-chat__sugestoes" aria-label="Perguntas sugeridas"></div>' +
+    '<form class="lobo-chat__form"><input name="mensagem" autocomplete="off" maxlength="800" placeholder="Pergunte qualquer dúvida de marketing" aria-label="Sua mensagem">' +
     '<button class="lobo-chat__send" type="submit">Enviar</button></form>';
   document.body.appendChild(chat);
   var messages = chat.querySelector(".lobo-chat__messages");
@@ -125,7 +126,19 @@
   var sendButton = form.querySelector("button");
   var stepLabel = chat.querySelector(".lobo-chat__step");
   var barFill = chat.querySelector(".lobo-chat__bar i");
-  chat.querySelector(".lobo-chat__direto").addEventListener("click", function () { track("whatsapp_click", "assistente-direto-gabriel"); });
+  var direto = chat.querySelector(".lobo-chat__direto");
+  direto.addEventListener("click", function () { track("whatsapp_click", "assistente-direto-gabriel"); });
+  var historico = [];
+  function atualizaWhats() {
+    var resumo = historico.slice(-6).map(function (h) { return (h.quem === "user" ? "Eu: " : "Lobo: ") + h.texto; }).join("\n");
+    direto.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Olá, Gabriel! Conversei com a assistente do site da Lobo." + (resumo ? "\n\nResumo:\n" + resumo.slice(0, 1200) : "") + "\n\nQuero continuar com você.");
+    direto.textContent = "Falar com o Gabriel no WhatsApp, com o resumo";
+  }
+  ["O que é GEO?", "Preciso de site ou só Instagram?", "Como funciona a automação?", "Quanto custa um site?"].forEach(function (q) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = q;
+    b.addEventListener("click", function () { answer(q); });
+    chat.querySelector(".lobo-chat__sugestoes").appendChild(b);
+  });
 
   /* Conhecimento verdadeiro da Lobo, um caminho por intencao. Preco so o
      oficial do site e os planos ja publicados; o resto o Gabriel passa. */
@@ -212,6 +225,7 @@
     el.textContent = text;
     messages.appendChild(el);
     transcript.push({ quem: who === "user" ? "visitante" : "lobo", texto: text, em: new Date().toISOString() });
+    historico.push({ quem: who || "lobo", texto: String(text).slice(0, 300) }); historico = historico.slice(-10); atualizaWhats();
     scroll();
     return el;
   }
@@ -576,6 +590,21 @@
   }
   function validName(value) { return (value.match(/[A-Za-zÀ-ÿ]/g) || []).length >= 2; }
   var PHONE_ERROR = "Esse número não parece completo. Escreve o seu WhatsApp com DDD, por exemplo (21) 99999-0000. Nada do que você já disse se perde.";
+  /* IA opcional so para duvida que as regras nao conhecem. Telefone e
+     e-mail sao removidos tambem no servidor; qualquer falha volta ao
+     roteiro atual, sem travar o fluxo de lead. */
+  function askAI(value, fallback) {
+    busy = true;
+    var done = function (texto) { busy = false; ask(texto || fallback); };
+    if (!window.fetch) return done("");
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = window.setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch("/api/ia", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pergunta: String(value).slice(0, 500), historico: historico.slice(-6) }), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) { window.clearTimeout(timer); done(r && r.resposta); })
+      .catch(function () { window.clearTimeout(timer); done(""); });
+  }
   function answer(value) {
     value = String(value || "").trim();
     if (!value || finished || busy) return;
@@ -603,6 +632,7 @@
     /* Pergunta em qualquer passo, empresa e nome incluidos: responde o que
        e verdade, ou admite o que nao sabe, e volta para a mesma pergunta
        sem gravar a duvida como campo e sem repetir a saudacao. */
+    if (isQuestion && !known && step !== "numero" && step !== "consentimento") return askAI(value, reply);
     if (isQuestion && step !== "intencao" && step !== "numero") return ask(reply);
     if (step === "consentimento") {
       if (/nao tem problema|sem problema|pode sim|com certeza/.test(v)) { data.consentimento = true; return ask(); }

@@ -1,0 +1,17 @@
+.ferr-wrap{max-width:860px}
+.ferr-bloco{border:1px solid rgba(207,216,255,.28);border-radius:18px;padding:22px;margin:0 0 18px;background:#050505}
+.ferr-bloco legend{font-weight:600;padding:0 8px}
+.ferr-bloco label{display:block;font-weight:500;margin:10px 0 6px}
+.ferr-ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ferr-op{margin:0!important;cursor:pointer}
+.ferr-op input{position:absolute;opacity:0}
+.ferr-op span{display:inline-block;padding:10px 16px;border:1px solid rgba(207,216,255,.4);border-radius:999px;transition:.2s}
+.ferr-op input:checked+span{background:linear-gradient(100deg,#e8ecf7,#b9c6e8 45%,#e6d9f2);color:#000;font-weight:600}
+.ferr-op input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.ferr-input{width:100%;box-sizing:border-box;background:#000;color:#fff;border:1px solid rgba(207,216,255,.45);border-radius:12px;padding:13px 14px;font:inherit;margin-bottom:8px}
+.ferr-resultado{border:1px solid rgba(207,216,255,.4);border-radius:18px;padding:26px;margin:26px 0;background:linear-gradient(160deg,#0a0a0a,#000)}
+.ferr-cta{display:inline-block;margin-top:16px;border:0;cursor:pointer;font:inherit}
+.ferr-nota{font-size:.9rem;opacity:.82}
+.ferr-nota-grande{font-size:3rem;font-weight:700;line-height:1}
+.ferr-lista{padding-left:1.2rem}.ferr-lista li{margin:8px 0}
+@media(max-width:640px){.ferr-bloco,.ferr-resultado{padding:18px}.ferr-op span{padding:9px 13px}}
