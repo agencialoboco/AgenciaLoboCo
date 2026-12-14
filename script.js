@@ -27,9 +27,51 @@
       toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
       if (open) { var first = menu.querySelector("a"); if (first) first.focus(); }
     });
-    menu.addEventListener("click", function (e) { if (e.target.tagName === "A") closeMenu(false); });
+    menu.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) closeMenu(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(true); });
   }
+
+
+  /* Submenus "Ferramentas gratis" e "Aprenda": clique abre e fecha, Esc e clique fora fecham.
+     No computador tambem abrem ao passar o mouse; no celular ficam dentro do menu. */
+  var grupos = Array.prototype.slice.call(document.querySelectorAll(".nav__grupo"));
+  function fecharGrupos(exceto) {
+    grupos.forEach(function (g) {
+      if (g === exceto) return;
+      g.classList.remove("is-open");
+      var b = g.querySelector(".nav__grupo-btn"); if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  grupos.forEach(function (g) {
+    var b = g.querySelector(".nav__grupo-btn");
+    if (!b) return;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var aberto = !g.classList.contains("is-open");
+      fecharGrupos(g);
+      g.classList.toggle("is-open", aberto);
+      b.setAttribute("aria-expanded", String(aberto));
+    });
+    if (window.matchMedia("(hover: hover) and (min-width: 821px)").matches) {
+      var timer;
+      g.addEventListener("mouseenter", function () { clearTimeout(timer); fecharGrupos(g); g.classList.add("is-open"); b.setAttribute("aria-expanded", "true"); });
+      g.addEventListener("mouseleave", function () { timer = setTimeout(function () { g.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); }, 180); });
+    }
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest(".nav__grupo")) fecharGrupos(null); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var aberto = grupos.filter(function (g) { return g.classList.contains("is-open"); })[0];
+    if (aberto) { fecharGrupos(null); var b = aberto.querySelector(".nav__grupo-btn"); if (b) b.focus(); }
+  });
+  /* Marca no menu a pagina atual. */
+  Array.prototype.forEach.call(document.querySelectorAll(".nav__list a[href]"), function (a) {
+    var h = a.getAttribute("href");
+    if (h.charAt(0) === "/" && h.indexOf("#") < 0 && h.length > 1 && location.pathname.replace(/\.html$/, "") === h) {
+      a.setAttribute("aria-current", "page");
+      var g = a.closest(".nav__grupo"); if (g) g.classList.add("is-atual");
+    }
+  });
 
   var form = document.getElementById("form-contato");
   if (form) {
