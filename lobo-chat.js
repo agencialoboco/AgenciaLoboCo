@@ -77,8 +77,10 @@
   }
   (function capturarOrigem() {
     try {
-      if (sessionStorage.getItem("lobo_origem")) return;
       var q = new URLSearchParams(location.search), o = {};
+      /* Visita com etiqueta de anuncio sempre atualiza a origem; sem etiqueta, mantem a primeira. */
+      var temEtiqueta = ["gclid", "gbraid", "wbraid", "fbclid", "utm_source"].some(function (k) { return q.get(k); });
+      if (sessionStorage.getItem("lobo_origem") && !temEtiqueta) return;
       ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) { if (q.get(k)) o[k] = q.get(k).slice(0, 80); });
       var pagoGoogle = q.get("gclid") || q.get("gbraid") || q.get("wbraid") || (/google/i.test(o.utm_source || "") && /cpc|ppc|paid|ads/i.test(o.utm_medium || ""));
       var pagoMeta = q.get("fbclid") && /cpc|paid|ads/i.test(o.utm_medium || "") || /facebook|instagram|meta/i.test(o.utm_source || "") && /cpc|paid|ads/i.test(o.utm_medium || "");
