@@ -1,0 +1,24 @@
+/* Paginas de mentoria */
+.mentoria__trilha{font-size:.88rem;opacity:.8;margin:0 0 14px}
+.mentoria__trilha a{color:inherit}
+.mentoria__acao{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+.mentoria__btn-sec{border:1px solid rgba(223,231,245,.45);color:#fff;background:transparent}
+.mentoria__btn-sec:hover{border-color:#fff}
+.mentoria__programa,.mentoria__passos{padding-left:1.3rem}
+.mentoria__programa li,.mentoria__passos li{margin:10px 0;padding-left:4px}
+.mentoria__programa li::marker,.mentoria__passos li::marker{font-weight:700;color:#DFE7F5}
+.mentoria__formatos,.mentoria__grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0}
+.mentoria__grade--mini .card a{color:#DFE7F5}
+.mentoria__formatos .card h3,.mentoria__grade .card h3{margin-top:0}
+.mentoria__card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+.mentoria__card p{opacity:.85;font-size:.95rem;margin:0}
+.mentoria__tag{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;color:#000;background:linear-gradient(100deg,#e8ecf7,#b9c6e8 45%,#e6d9f2)}
+.mentoria__mais{margin-top:auto;padding-top:10px;font-weight:600;color:#DFE7F5}
+.mentoria__card:hover .mentoria__mais{text-decoration:underline}
+.mentoria__nota{font-size:.92rem;opacity:.85}
+.mentoria__marcas{font-size:.8rem;opacity:.65;margin-top:28px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.mentoria__hub .article__lead{max-width:62ch}
+/* Faixa de anuncio na home */
+.mentorias-faixa{margin:0 auto;padding:22px 24px;border:1px solid rgba(223,231,245,.3);border-radius:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,rgba(232,236,247,.07),rgba(230,217,242,.05) 50%,rgba(223,245,238,.06))}
+.mentorias-faixa p{margin:0;max-width:62ch}
+.mentorias-faixa strong{display:block;font-size:1.15rem;margin-bottom:4px}

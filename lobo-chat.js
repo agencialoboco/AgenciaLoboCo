@@ -134,7 +134,7 @@
     direto.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Olá, Gabriel! Conversei com a assistente do site da Lobo." + (resumo ? "\n\nResumo:\n" + resumo.slice(0, 1200) : "") + "\n\nQuero continuar com você.");
     direto.textContent = "Falar com o Gabriel no WhatsApp, com o resumo";
   }
-  ["O que é GEO?", "Preciso de site ou só Instagram?", "Como funciona a automação?", "Quanto custa um site?"].forEach(function (q) {
+  ["O que é GEO?", "Vocês têm mentoria de IA?", "Como funciona a automação?", "Quanto custa um site?"].forEach(function (q) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = q;
     b.addEventListener("click", function () { answer(q); });
     chat.querySelector(".lobo-chat__sugestoes").appendChild(b);
@@ -541,6 +541,7 @@
   }
   function knowledge(v) {
     if (/\bvoce\b[^?]{0,20}\b(humana|humano|pessoa|robo|ia|inteligencia artificial)\b|^(humana|humano|robo)\b/.test(v)) return "Não, eu não sou humana. Sou a assistente virtual da Lobo, com inteligência artificial para tirar dúvidas de marketing, sem inventar preço, prazo ou resultado. Quem continua com você no WhatsApp é o Gabriel, pessoa de verdade.";
+    if (/mentori|curso|aula|aprender|ensina|treinamento|capacita/.test(v)) return "Tem sim! A Lobo faz mentorias online, individuais, em grupo ou para equipes: Claude, Codex e programação com IA, IA open source, automação com IA, marketing digital, tráfego pago e Instagram. Todas estão em agencialoboco.pages.dev/mentorias, e o valor o Gabriel passa conforme o formato.";
     if (/prazo|quando fica|demora|em quanto tempo/.test(v)) return "O prazo depende do escopo, então eu não vou chutar uma data aqui. O Gabriel confirma com você depois de entender o que precisa entrar.";
     if (/primeira posicao|primeiro lugar|garantia de|garantem|prometem resultado|quantas vendas/.test(v)) return "A gente não promete primeira posição no Google nem número de venda. Entrega a base encontrável, rápida e clara, e diz o que depende de conteúdo, perfil local e demanda.";
     if (/\bcase|cases|depoimento|clientes de voces|quem ja contratou|avaliacoes/.test(v)) return "Só publicamos cliente, depoimento e resultado com autorização e prova, então eu não vou inventar nenhum aqui. Enquanto isso, você avalia o processo, a demonstração gratuita e o projeto próprio rotulado, que é este site.";

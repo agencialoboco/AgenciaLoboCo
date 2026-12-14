@@ -1,0 +1,84 @@
+/* Curso de Claude Code */
+.curso{--c-borda:rgba(207,216,255,.2);--c-fundo:#07080b}
+.curso__hero{position:relative;padding:56px 0 30px;overflow:hidden}
+.curso__hero::before{content:"";position:absolute;inset:-30% -10% auto 35%;height:520px;background:radial-gradient(closest-side,rgba(198,210,255,.16),transparent 70%),radial-gradient(closest-side at 70% 60%,rgba(240,214,250,.12),transparent 70%);pointer-events:none;filter:blur(10px)}
+.curso__hero h1{font-size:clamp(2.1rem,5.4vw,3.9rem);line-height:1.05;margin:10px 0 16px;max-width:16ch}
+.curso__grad{background:linear-gradient(100deg,#fff 0%,#dfe7f5 25%,#f3e8f7 50%,#dff5ee 75%,#fdf3d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.curso__selo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.9rem;opacity:.9;margin:0 0 6px}
+.curso__nivel{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;color:#000}
+.curso__nivel--bas{background:#bff2d9}.curso__nivel--int{background:#f6e2a6}.curso__nivel--ava{background:#e6cdf7}
+.curso__terminal{margin:34px 0 0;max-width:640px;border:1px solid var(--c-borda);border-radius:16px;background:#050608;box-shadow:0 30px 80px -40px rgba(198,210,255,.45);overflow:hidden}
+.curso__terminal-topo{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--c-borda);font-size:.78rem;opacity:.8}
+.curso__terminal-topo i{width:10px;height:10px;border-radius:50%;background:#3a3d48}
+.curso__terminal-topo span{margin-left:8px}
+.curso__terminal pre{margin:0;padding:18px 18px 20px;font:500 .9rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;color:#e9edf7}
+.t-dim{opacity:.55}.t-ok{color:#a8f0cf}
+.t-cursor{display:inline-block;width:.6em;height:1.05em;vertical-align:-2px;background:#dfe7f5;animation:curso-pisca 1s steps(1) infinite}
+@keyframes curso-pisca{50%{opacity:0}}
+.curso__barra{height:6px;border-radius:99px;background:rgba(207,216,255,.12);overflow:hidden;margin:14px 0 6px}
+.curso__barra i{display:block;height:100%;width:var(--progresso,0%);background:linear-gradient(90deg,#bff2d9,#dfe7f5,#e6cdf7);border-radius:inherit;transition:width .6s ease}
+.curso__barra--grande{max-width:640px;margin-top:26px}
+.curso__progresso-txt{font-size:.85rem;opacity:.75;margin:0}
+.curso__modulo{margin:46px 0}
+.curso__modulo-topo{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.curso__modulo-topo h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.6rem);max-width:40ch}
+.curso__cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.curso__card{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;min-height:190px}
+.curso__card h3{margin:0;font-size:1.08rem}
+.curso__card p{margin:0;opacity:.82;font-size:.93rem}
+.curso__num{font:700 2rem/1 ui-monospace,Menlo,monospace;background:linear-gradient(100deg,#fff,#b9c6e8);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.85}
+.curso__check{display:none;margin-top:auto;font-size:.82rem;font-weight:600;color:#a8f0cf}
+.curso__card.is-feita .curso__check{display:block}
+.curso__card.is-feita{border-color:rgba(168,240,207,.4)}
+.curso__mentoria{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:34px 0;padding:22px 24px;border:1px solid var(--c-borda);border-radius:20px;background:linear-gradient(120deg,rgba(232,236,247,.06),rgba(230,217,242,.05) 50%,rgba(223,245,238,.05))}
+.curso__mentoria p{margin:0;max-width:60ch}
+.curso__mentoria--grande{padding:32px}
+.curso__mentoria--grande h2{margin:0 0 8px}
+.curso__destaque{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:26px 0 8px;padding:18px 22px;border-radius:18px;border:1px solid rgba(191,242,217,.35);text-decoration:none;color:inherit;background:linear-gradient(120deg,rgba(191,242,217,.08),rgba(230,205,247,.06))}
+.curso__destaque strong{font-size:1.08rem}
+.curso__destaque span:last-child{opacity:.85}
+.curso__destaque:hover{border-color:rgba(191,242,217,.7)}
+/* Pagina de aula */
+.curso__layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;padding-top:34px;padding-bottom:20px}
+.curso__indice{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:18px;border:1px solid var(--c-borda);border-radius:18px;background:var(--c-fundo);font-size:.9rem}
+.curso__indice-topo{display:block;font-weight:600;color:#dfe7f5;text-decoration:none;margin-bottom:6px}
+.curso__nivel-rotulo{margin:16px 0 6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.curso__lista{margin:0;padding-left:1.4rem}
+.curso__lista li{margin:7px 0;line-height:1.35}
+.curso__lista a{color:inherit;text-decoration:none;opacity:.8}
+.curso__lista a:hover{opacity:1;text-decoration:underline}
+.curso__lista li.is-atual a{opacity:1;font-weight:700;color:#fff}
+.curso__lista li.is-feita::marker{color:#a8f0cf}
+.curso__lista li.is-feita a::after{content:" ✓";color:#a8f0cf}
+.curso__aula{min-width:0;max-width:760px}
+.curso__aula h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.12;margin:8px 0 14px}
+.curso__aula h2{margin-top:2.1em}
+.curso__codigo{margin:16px 0 20px;border:1px solid var(--c-borda);border-radius:14px;background:#050608;overflow:hidden}
+.curso__codigo-topo{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 14px;border-bottom:1px solid var(--c-borda);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.curso__copiar{font:600 .78rem/1 inherit;font-family:inherit;color:#000;background:#dfe7f5;border:0;border-radius:8px;padding:7px 11px;cursor:pointer;text-transform:none;letter-spacing:0}
+.curso__copiar:hover{background:#fff}
+.curso__codigo pre{margin:0;padding:14px 16px;overflow-x:auto}
+.curso__codigo code{font:500 .9rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e9edf7;white-space:pre}
+.curso__aviso{margin:20px 0;padding:14px 18px;border-radius:14px;border-left:4px solid}
+.curso__aviso p{margin:4px 0 0}
+.curso__aviso--dica{border-color:#bff2d9;background:rgba(191,242,217,.06)}
+.curso__aviso--alerta{border-color:#f6d58a;background:rgba(246,213,138,.06)}
+.curso__aviso strong{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.curso__exercicio{margin:34px 0 10px;padding:22px 24px;border-radius:18px;border:1px dashed rgba(207,216,255,.4);background:rgba(223,231,245,.03)}
+.curso__exercicio h2{margin-top:0}
+.curso__feito{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;font-weight:600}
+.curso__feito input{width:20px;height:20px;accent-color:#a8f0cf}
+.curso__fonte{font-size:.9rem;opacity:.85}
+.curso__navegacao{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0}
+.curso__navegacao a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--c-borda);border-radius:16px;text-decoration:none;color:inherit;transition:border-color .2s}
+.curso__navegacao a:hover{border-color:rgba(223,231,245,.6)}
+.curso__navegacao span{font-size:.8rem;opacity:.7}
+.curso__nav-prox{text-align:right;grid-column:2}
+@media (max-width:900px){
+  .curso__layout{grid-template-columns:1fr;gap:20px}
+  .curso__indice{position:static;max-height:none}
+  .curso__indice .curso__lista,.curso__indice .curso__nivel-rotulo{display:none}
+  .curso__indice.is-aberto .curso__lista,.curso__indice.is-aberto .curso__nivel-rotulo{display:block}
+  .curso__navegacao{grid-template-columns:1fr}.curso__nav-prox{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){.t-cursor{animation:none}.curso__barra i{transition:none}}

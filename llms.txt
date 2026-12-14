@@ -14,3 +14,16 @@ Ferramentas gratuitas:
 - Avaliação guiada do Instagram: https://agencialoboco.pages.dev/avaliacao-instagram
 - Simulador de mídia Google e Meta: https://agencialoboco.pages.dev/simulador-de-midia
 - Central do empresário, rotina, comparador e calculadoras: https://agencialoboco.pages.dev/central-do-empresario
+
+Mentorias online (individual, em grupo ou para equipes; valor passado pelo Gabriel):
+- Todas as mentorias: https://agencialoboco.pages.dev/mentorias
+- Claude: https://agencialoboco.pages.dev/mentoria-claude
+- Claude Code: https://agencialoboco.pages.dev/mentoria-claude-code
+- Codex e programação com IA: https://agencialoboco.pages.dev/mentoria-codex
+- IA open source e IA local: https://agencialoboco.pages.dev/mentoria-ia-open-source
+- Automação com IA: https://agencialoboco.pages.dev/mentoria-automacao-com-ia
+- Marketing digital: https://agencialoboco.pages.dev/mentoria-marketing-digital
+- Tráfego pago: https://agencialoboco.pages.dev/mentoria-trafego-pago
+- Instagram: https://agencialoboco.pages.dev/mentoria-instagram
+
+Curso gratuito de Claude Code do básico ao avançado, 12 aulas em português: https://agencialoboco.pages.dev/curso-claude-code
