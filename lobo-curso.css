@@ -44,8 +44,8 @@
 .curso__indice-topo{display:block;font-weight:600;color:#dfe7f5;text-decoration:none;margin-bottom:6px}
 .curso__nivel-rotulo{margin:16px 0 6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
 .curso__lista{margin:0;padding-left:1.4rem}
-.curso__lista li{margin:7px 0;line-height:1.35}
-.curso__lista a{color:inherit;text-decoration:none;opacity:.8}
+.curso__lista li{margin:2px 0;line-height:1.35}
+.curso__lista a{display:inline-flex;align-items:center;min-height:36px;padding:4px 0;color:inherit;text-decoration:none;opacity:.8}
 .curso__lista a:hover{opacity:1;text-decoration:underline}
 .curso__lista li.is-atual a{opacity:1;font-weight:700;color:#fff}
 .curso__lista li.is-feita::marker{color:#a8f0cf}
@@ -55,7 +55,7 @@
 .curso__aula h2{margin-top:2.1em}
 .curso__codigo{margin:16px 0 20px;border:1px solid var(--c-borda);border-radius:14px;background:#050608;overflow:hidden}
 .curso__codigo-topo{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 14px;border-bottom:1px solid var(--c-borda);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
-.curso__copiar{font:600 .78rem/1 inherit;font-family:inherit;color:#000;background:#dfe7f5;border:0;border-radius:8px;padding:7px 11px;cursor:pointer;text-transform:none;letter-spacing:0}
+.curso__copiar{font:600 .78rem/1 inherit;font-family:inherit;color:#000;background:#dfe7f5;border:0;border-radius:8px;min-height:44px;padding:10px 16px;cursor:pointer;text-transform:none;letter-spacing:0}
 .curso__copiar:hover{background:#fff}
 .curso__codigo pre{margin:0;padding:14px 16px;overflow-x:auto}
 .curso__codigo code{font:500 .9rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e9edf7;white-space:pre}
@@ -66,7 +66,7 @@
 .curso__aviso strong{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
 .curso__exercicio{margin:34px 0 10px;padding:22px 24px;border-radius:18px;border:1px dashed rgba(207,216,255,.4);background:rgba(223,231,245,.03)}
 .curso__exercicio h2{margin-top:0}
-.curso__feito{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;font-weight:600}
+.curso__feito{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;cursor:pointer;font-weight:600}
 .curso__feito input{width:20px;height:20px;accent-color:#a8f0cf}
 .curso__fonte{font-size:.9rem;opacity:.85}
 .curso__navegacao{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0}
