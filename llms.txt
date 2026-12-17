@@ -28,6 +28,11 @@ Ferramentas gratuitas:
 Limites verdadeiros das ferramentas: o analisador SEO e GEO é heurístico, olha 1 página pública e não é nota do Google. A avaliação do Instagram é guiada pelas respostas, sem leitura automática do perfil e sem métricas reais. O plano de marketing gera uma estratégia inicial na tela, sem kit, PDF, preço ou prazo.
 
 Blog: https://agencialoboco.com.br/blog
+- Janeiro já tem core update: frescor vira tarefa: https://agencialoboco.com.br/artigo-core-update-janeiro-2027-frescor
+- GA4 agora mostra impressões e cliques da IA do Google: https://agencialoboco.com.br/artigo-ga4-relatorio-ia-generativa
+- Seu rank tracker ficou cego além da posição 30: https://agencialoboco.com.br/artigo-rank-tracker-posicao-30-google
+- Objetivo de lead qualificado custou 21% menos no teste da Meta: https://agencialoboco.com.br/artigo-meta-leads-qualificados-crm
+- Bing diz que suas respostas de IA priorizam quem ranqueia bem: https://agencialoboco.com.br/artigo-bing-respostas-ia-fontes-ranking
 - Anúncios nas respostas de IA do Google chegam ao Brasil: https://agencialoboco.com.br/artigo-anuncios-respostas-ia-google-brasil
 - ChatGPT cita páginas de ajuda: arrume o FAQ antes do blog: https://agencialoboco.com.br/artigo-chatgpt-paginas-ajuda-semrush
 - Lead barato não é lead bom: o Google apontou o caminho: https://agencialoboco.com.br/artigo-google-ads-qualidade-lead-crm
