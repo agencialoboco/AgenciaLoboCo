@@ -57,3 +57,20 @@ Mentorias online (individual, em grupo ou para equipes; valor passado pelo Gabri
 - Instagram: https://agencialoboco.com.br/mentoria-instagram
 
 Curso gratuito de Claude Code do básico ao avançado, 12 aulas em português: https://agencialoboco.com.br/curso-claude-code
+- Aula 1, O que é o Claude Code e como instalar: https://agencialoboco.com.br/aula-claude-code-o-que-e
+- Aula 2, Primeira sessão e comandos essenciais: https://agencialoboco.com.br/aula-claude-code-primeira-sessao
+- Aula 3, Pedidos que funcionam e Git sem medo: https://agencialoboco.com.br/aula-claude-code-pedidos-e-git
+- Aula 4, CLAUDE.md: a memória do seu projeto: https://agencialoboco.com.br/aula-claude-code-claude-md
+- Aula 5, Modos de permissão e modo de plano: https://agencialoboco.com.br/aula-claude-code-permissoes-e-plano
+- Aula 6, Contexto, sessões e como não se perder: https://agencialoboco.com.br/aula-claude-code-contexto
+- Aula 7, Skills: procedimentos que o Claude reaproveita: https://agencialoboco.com.br/aula-claude-code-skills
+- Aula 8, Hooks e regras de bloqueio: o que tem que acontecer sempre: https://agencialoboco.com.br/aula-claude-code-hooks
+- Aula 9, MCP: ligando o Claude Code às suas ferramentas: https://agencialoboco.com.br/aula-claude-code-mcp
+- Aula 10, Subagentes e trabalho em paralelo: https://agencialoboco.com.br/aula-claude-code-subagentes
+- Aula 11, Automação: modo headless e GitHub Actions: https://agencialoboco.com.br/aula-claude-code-automacao
+- Aula 12, Projeto final: um site publicado do zero: https://agencialoboco.com.br/aula-claude-code-projeto-final
+
+Outras páginas:
+- Demonstração conceitual, sem fingir cliente: https://agencialoboco.com.br/demonstracao-conceitual
+- Política de privacidade: https://agencialoboco.com.br/privacidade
+- Termos de uso: https://agencialoboco.com.br/termos
