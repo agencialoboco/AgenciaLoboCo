@@ -22,3 +22,6 @@
 .mentorias-faixa{margin:0 auto;padding:22px 24px;border:1px solid rgba(223,231,245,.3);border-radius:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,rgba(232,236,247,.07),rgba(230,217,242,.05) 50%,rgba(223,245,238,.06))}
 .mentorias-faixa p{margin:0;max-width:62ch}
 .mentorias-faixa strong{display:block;font-size:1.15rem;margin-bottom:4px}
+/* Areas de toque das mentorias: trilha e links dos cards */
+.mentoria__trilha a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}
+.mentoria__grade--mini .card a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
