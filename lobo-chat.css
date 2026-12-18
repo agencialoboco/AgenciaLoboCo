@@ -140,7 +140,7 @@ body:has(.lobo-cookies.is-open){padding-bottom:calc(210px + env(safe-area-inset-
 .lobo-chat__direto{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;color:#fff;font:600 12px Poppins,sans-serif;text-decoration:underline;text-underline-offset:4px}
 
 .lobo-chat__sugestoes{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}
-.lobo-chat__sugestoes button{background:#000;color:#fff;border:1px solid rgba(207,216,255,.45);border-radius:999px;padding:6px 10px;font:inherit;font-size:.78rem;cursor:pointer}
+.lobo-chat__sugestoes button{display:inline-flex;align-items:center;min-height:44px;background:#000;color:#fff;border:1px solid rgba(207,216,255,.45);border-radius:999px;padding:10px 14px;font:inherit;font-size:.78rem;cursor:pointer}
 
 /* Upgrade: digitacao da IA e texto so para leitor de tela */
 .lobo-chat__typing--ia{opacity:.95}
