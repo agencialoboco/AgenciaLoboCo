@@ -1635,3 +1635,5 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 .form__whats-direto:hover { background: rgba(37, 211, 102, .16); }
 /* Area de toque dos artigos: link de volta ao blog com 44px */
 .article__back a{display:inline-flex;align-items:center;min-height:44px}
+/* Area de toque dos artigos: links finais do Continue lendo com 44px */
+.article__related p a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
