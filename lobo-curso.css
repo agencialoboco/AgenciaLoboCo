@@ -45,7 +45,7 @@
 .curso__nivel-rotulo{margin:16px 0 6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
 .curso__lista{margin:0;padding-left:1.4rem}
 .curso__lista li{margin:2px 0;line-height:1.35}
-.curso__lista a{display:inline-flex;align-items:center;min-height:36px;padding:4px 0;color:inherit;text-decoration:none;opacity:.8}
+.curso__lista a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;color:inherit;text-decoration:none;opacity:.8}
 .curso__lista a:hover{opacity:1;text-decoration:underline}
 .curso__lista li.is-atual a{opacity:1;font-weight:700;color:#fff}
 .curso__lista li.is-feita::marker{color:#a8f0cf}
