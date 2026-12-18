@@ -82,3 +82,5 @@
   .curso__navegacao{grid-template-columns:1fr}.curso__nav-prox{grid-column:1}
 }
 @media (prefers-reduced-motion:reduce){.t-cursor{animation:none}.curso__barra i{transition:none}}
+/* Area de toque do curso: topo do indice das aulas */
+.curso__indice-topo{display:flex;align-items:center;min-height:44px}
