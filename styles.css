@@ -1637,3 +1637,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 .article__back a{display:inline-flex;align-items:center;min-height:44px}
 /* Area de toque dos artigos: links finais do Continue lendo com 44px */
 .article__related p a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Area de toque das fontes: links da lista de fontes com 44px */
+.fontes li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
