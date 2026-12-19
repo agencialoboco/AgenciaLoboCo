@@ -1,3 +1,8 @@
+- Google publicou guia do Google-Agent: o seu site precisa deixar o agente trabalhar: https://agencialoboco.com.br/artigo-google-agent-site-preparado
+- ChatGPT mudou a ajuda sobre produtos: a frase que separava resultado de parceria saiu do texto: https://agencialoboco.com.br/artigo-chatgpt-produtos-parcerias-openai
+- SearchInject: o Google filtra a página que tenta manipular a resposta de IA por dentro: https://agencialoboco.com.br/artigo-searchinject-google-manipulacao-ia
+- Agente do Gemini já liga para empresas locais: o seu atendimento está pronto para atender um robô: https://agencialoboco.com.br/artigo-gemini-agente-liga-empresas-locais
+- Em 15.286 grupos de anúncios, o texto escrito por pessoa superou o da IA no AI Max: https://agencialoboco.com.br/artigo-texto-humano-ai-max-adalysis
 # Agência Lobo & Co
 
 Agência de marketing digital do Gabriel, no Rio de Janeiro. Serviços reais: sites, automação de marketing, CRM, sistemas, Instagram com conteúdo e gestão, tráfego pago, branding e presença no Google, com SEO e GEO.
