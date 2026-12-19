@@ -1646,3 +1646,5 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Area de toque de acessibilidade: link de pular para o conteudo com 44px */
 .skip-link{display:inline-flex;align-items:center;min-height:44px}
+/* Areas de toque: links de quem responde e da fonte oficial */
+.quem__links a,.fonte a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
