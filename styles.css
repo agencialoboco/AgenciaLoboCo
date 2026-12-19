@@ -1643,3 +1643,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Area de toque do blog: convite de leitura dos cards com 44px */
 .blog-card__link{display:inline-flex;align-items:center;min-height:44px}
+
+/* Area de toque de acessibilidade: link de pular para o conteudo com 44px */
+.skip-link{display:inline-flex;align-items:center;min-height:44px}
