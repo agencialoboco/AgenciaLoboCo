@@ -1,3 +1,8 @@
+- ChatGPT for Marketing chegou: campanha por conversa, verba só com aprovação humana: https://agencialoboco.com.br/artigo-chatgpt-for-marketing-aprovacao-humana
+- Gemini Helium chegou mais barato no teste do Google: teste na sua tarefa antes de trocar: https://agencialoboco.com.br/artigo-gemini-helium-testar-antes-de-trocar
+- GPT-Live-1.2 ouve, fala e vê a tela ao mesmo tempo: prepare o seu atendimento: https://agencialoboco.com.br/artigo-gpt-live-voz-video-atendimento
+- Search Console agora mostra cliques de IA: como ler o relatório sem contar duas vezes: https://agencialoboco.com.br/artigo-search-console-metricas-ia-sem-contar-duas-vezes
+- Google diz que otimizar para a busca com IA ainda é SEO: o que você pode pular: https://agencialoboco.com.br/artigo-google-otimizar-ia-ainda-e-seo
 - Google publicou guia do Google-Agent: o seu site precisa deixar o agente trabalhar: https://agencialoboco.com.br/artigo-google-agent-site-preparado
 - ChatGPT mudou a ajuda sobre produtos: a frase que separava resultado de parceria saiu do texto: https://agencialoboco.com.br/artigo-chatgpt-produtos-parcerias-openai
 - SearchInject: o Google filtra a página que tenta manipular a resposta de IA por dentro: https://agencialoboco.com.br/artigo-searchinject-google-manipulacao-ia
