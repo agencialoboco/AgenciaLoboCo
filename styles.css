@@ -1648,3 +1648,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 .skip-link{display:inline-flex;align-items:center;min-height:44px}
 /* Areas de toque: links de quem responde e da fonte oficial */
 .quem__links a,.fonte a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Area de toque da prova: links do card de demonstracao com 44px */
+.prova__card a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
