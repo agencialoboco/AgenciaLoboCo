@@ -46,3 +46,5 @@ button.ferr-cta:disabled{opacity:.6;cursor:progress}
 
 /* Area de toque das ferramentas: links da lista de ferramentas com 44px */
 .ferr-lista li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+/* Area de toque das ferramentas: links das notas com 44px */
+.ferr-nota a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
