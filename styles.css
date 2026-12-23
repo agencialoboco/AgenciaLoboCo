@@ -1654,3 +1654,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Area de toque da home: convites do Ver todos os artigos com 44px */
 .services__more a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Design dos artigos: hover e foco dos links do texto com sublinhado platinado */
+.article p a:hover,.article li a:hover,.article p a:focus-visible,.article li a:focus-visible{text-decoration-color:var(--accent-2);text-decoration-thickness:2px;text-underline-offset:5px}
