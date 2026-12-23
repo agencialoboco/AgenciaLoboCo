@@ -1651,3 +1651,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Area de toque da prova: links do card de demonstracao com 44px */
 .prova__card a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Area de toque da home: convites do Ver todos os artigos com 44px */
+.services__more a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
