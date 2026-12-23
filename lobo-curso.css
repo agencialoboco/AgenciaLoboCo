@@ -87,3 +87,6 @@
 
 /* Area de toque do curso: link da fonte oficial no fim da aula com 44px */
 .curso__fonte a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Area de toque do curso: links dentro dos avisos das aulas com 44px */
+.curso__aviso a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
