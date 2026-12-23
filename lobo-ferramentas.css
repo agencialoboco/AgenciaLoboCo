@@ -43,3 +43,6 @@ button.ferr-cta:disabled{opacity:.6;cursor:progress}
 /* Areas de toque das ferramentas: opcoes e detalhes */
 .ferr-op span{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
 .ferr-detalhes summary{display:flex;align-items:center;min-height:44px}
+
+/* Area de toque das ferramentas: links da lista de ferramentas com 44px */
+.ferr-lista li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
