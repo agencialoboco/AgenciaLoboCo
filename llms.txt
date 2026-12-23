@@ -1,3 +1,8 @@
+- Intentional Discovery: o Google testa anúncio dentro da própria resposta de IA: https://agencialoboco.com.br/artigo-intentional-discovery-anuncio-dentro-resposta
+- Search Console tem um servidor MCP que o Google ainda não anunciou: o que fazer com isso: https://agencialoboco.com.br/artigo-search-console-mcp-servidor-nao-anunciado
+- Meta quer guardar dado do cliente por 90 dias para casar mais eventos: confira antes de ligar: https://agencialoboco.com.br/artigo-meta-cookie-90-dias-corresponder-eventos
+- ChatGPT Ads aperta a política: sem anúncio em tema sensível e sem link para o Instagram: https://agencialoboco.com.br/artigo-chatgpt-ads-politica-temas-sensiveis
+- Campanha Smart virou Performance Max para quem começa: o que a pequena empresa confere: https://agencialoboco.com.br/artigo-smart-campaigns-performance-max-novas
 - ChatGPT for Marketing chegou: campanha por conversa, verba só com aprovação humana: https://agencialoboco.com.br/artigo-chatgpt-for-marketing-aprovacao-humana
 - Gemini Helium chegou mais barato no teste do Google: teste na sua tarefa antes de trocar: https://agencialoboco.com.br/artigo-gemini-helium-testar-antes-de-trocar
 - GPT-Live-1.2 ouve, fala e vê a tela ao mesmo tempo: prepare o seu atendimento: https://agencialoboco.com.br/artigo-gpt-live-voz-video-atendimento
