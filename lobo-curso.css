@@ -93,3 +93,6 @@
 
 /* Design do curso: foco por teclado dos cards de navegacao entre aulas */
 .curso__navegacao a:focus-visible{border-color:rgba(223,231,245,.85);outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
+
+/* Design do curso: foco por teclado do botao de copiar */
+.curso__copiar:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
