@@ -1660,3 +1660,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Area de toque da home: links do aviso do formulario com 44px */
 .form__hint a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Area de toque dos artigos: links do texto corrido com 44px */
+.article p a,.article li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
