@@ -48,3 +48,6 @@ button.ferr-cta:disabled{opacity:.6;cursor:progress}
 .ferr-lista li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
 /* Area de toque das ferramentas: links das notas com 44px */
 .ferr-nota a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Design das ferramentas: foco por teclado do botao principal */
+.ferr-cta:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
