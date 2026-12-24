@@ -1666,3 +1666,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design do rodape: foco por teclado dos links de navegacao e sociais com sublinhado platinado */
 .footer__nav a:focus-visible,.footer__social a:focus-visible{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent-2);text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* Design da navegacao: foco por teclado do botao de grupo do menu com sublinhado platinado */
+.nav__grupo-btn:focus-visible{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent-2);text-decoration-thickness:2px;text-underline-offset:5px}
