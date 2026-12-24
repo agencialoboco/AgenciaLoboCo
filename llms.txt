@@ -1,3 +1,8 @@
+- Gemini agora pode pausar campanha e mudar o orçamento diário do Google Ads: quem confirma antes de valer: https://agencialoboco.com.br/artigo-gemini-muda-orcamento-google-ads-confirmacao
+- Muse, o agente da Meta, chegou ao Brasil comprando com parceiros: a sua loja aparece para ele?: https://agencialoboco.com.br/artigo-muse-meta-compras-brasil-catalogo
+- A IA que gasta a sua verba não deve julgar o próprio resultado, diz a própria Meta: como conferir por fora: https://agencialoboco.com.br/artigo-meta-ia-anuncios-nao-julga-resultado
+- Google passou a pedir login depois do resultado 30: por que a sua posição 40 virou um número cego: https://agencialoboco.com.br/artigo-google-30-resultados-busca-deslogada
+- Shopify agora mostra, produto por produto, quem olhou e não comprou: a rotina de 15 minutos para achar o gargalo: https://agencialoboco.com.br/artigo-shopify-sessoes-produto-nao-vende
 - IA nas empresas brasileiras entrou pelo atendimento: o que a pesquisa da Locaweb pede para você conferir: https://agencialoboco.com.br/artigo-ia-empresas-brasil-atendimento-locaweb
 - Google Ads não bloqueou agente de IA: a regra de janeiro pede autorização no DV360, no Ad Manager e no SA360: https://agencialoboco.com.br/artigo-google-agentes-ia-dv360-autorizacao
 - Ferramenta de tradução com IA do Google Ads ganhou idiomas: campanha traduzida ainda pede revisão de quem fala a língua: https://agencialoboco.com.br/artigo-google-ads-traducao-ia-campanhas
