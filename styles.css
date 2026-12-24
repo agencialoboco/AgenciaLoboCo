@@ -1663,3 +1663,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Area de toque dos artigos: links do texto corrido com 44px */
 .article p a,.article li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
+
+/* Design do rodape: foco por teclado dos links de navegacao e sociais com sublinhado platinado */
+.footer__nav a:focus-visible,.footer__social a:focus-visible{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent-2);text-decoration-thickness:2px;text-underline-offset:5px}
