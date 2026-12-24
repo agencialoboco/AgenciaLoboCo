@@ -25,3 +25,6 @@
 /* Areas de toque das mentorias: trilha e links dos cards */
 .mentoria__trilha a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}
 .mentoria__grade--mini .card a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+
+/* Design das mentorias: foco por teclado dos cards de mentoria */
+.mentoria__card:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-color:rgba(223,231,245,.85)}
