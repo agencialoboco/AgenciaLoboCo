@@ -106,3 +106,6 @@
 
 /* Design do curso: foco por teclado dos links de fonte das aulas */
 .curso__fonte a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design do curso: foco por teclado dos links dentro dos avisos das aulas */
+.curso__aviso a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
