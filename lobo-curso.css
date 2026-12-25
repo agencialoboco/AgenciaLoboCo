@@ -101,3 +101,6 @@
 
 .curso__feito input:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
 
+/* Design do curso: foco por teclado dos links do índice de aulas */
+.curso__lista a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
