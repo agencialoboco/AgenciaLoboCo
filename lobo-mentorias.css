@@ -37,3 +37,6 @@
 
 /* Design das mentorias: foco por teclado dos links dos cards mini */
 .mentoria__grade--mini .card a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design das mentorias: foco por teclado dos links da faixa de mentorias na home */
+.mentorias-faixa a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
