@@ -57,3 +57,6 @@ button.ferr-cta:disabled{opacity:.6;cursor:progress}
 
 /* Design das ferramentas: foco por teclado dos links da lista de ferramentas */
 .ferr-lista li a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design das ferramentas: foco por teclado dos links das notas */
+.ferr-nota a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
