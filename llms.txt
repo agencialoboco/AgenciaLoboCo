@@ -1,3 +1,8 @@
+- Google apagou o post que admitia menos cliques vindos das respostas de IA: o que conferir na sua empresa: https://agencialoboco.com.br/artigo-google-apagou-post-cliques-ia
+- Relatório de links do Search Console mostra só uma amostra: como usar sem tirar conclusão errada: https://agencialoboco.com.br/artigo-search-console-relatorio-links-amostra
+- Google Analytics ligou o Trends ao Ask Advisor: pergunte pela demanda antes de culpar o seu site: https://agencialoboco.com.br/artigo-ga4-trends-ask-advisor-demanda
+- Muse da Meta vai compartilhar interesses com Facebook e Instagram: o que a sua empresa precisa saber antes de 2027: https://agencialoboco.com.br/artigo-muse-meta-interesses-perfis-redes
+- Robô que entra no seu site porque um cliente pediu à IA pode ignorar o robots.txt: decida com calma: https://agencialoboco.com.br/artigo-robots-fetcher-pedido-usuario-ia
 - Relatório de visibilidade em IA muda a cada rodada: como ler o seu sem ser enganado pelo número: https://agencialoboco.com.br/artigo-relatorio-visibilidade-ia-muda-cada-rodada
 - Merchant Center liga o aumento automático de imagem em 14 de janeiro: decida antes, e não confie só nele: https://agencialoboco.com.br/artigo-merchant-center-upscaling-automatico-janeiro
 - Mueller avisou: página que um prompt só já escreve tem pouco motivo para entrar no índice: https://agencialoboco.com.br/artigo-pagina-um-prompt-so-indexacao
