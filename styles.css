@@ -1673,3 +1673,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design da navegacao: foco por teclado do botao do menu mobile com contorno platinado */
 .nav__toggle:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:6px}
+
+/* Design do formulario: foco por teclado do botao direto de WhatsApp com contorno platinado */
+.form__whats-direto:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
