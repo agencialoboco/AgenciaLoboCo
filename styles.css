@@ -1676,3 +1676,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design do formulario: foco por teclado do botao direto de WhatsApp com contorno platinado */
 .form__whats-direto:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
+
+/* Design do cabecalho: foco por teclado do link da marca com contorno platinado */
+.brand:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:6px}
