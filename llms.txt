@@ -1,3 +1,8 @@
+- Site da empresa em domínio de plataforma emprestada: John Mueller explicou por que o Google fica mais cauteloso: https://agencialoboco.com.br/artigo-dominio-proprio-github-google-cautela
+- Google Ads começou a mostrar leads de chamada qualificados por IA: antes de comemorar, confira a gravação e o CRM: https://agencialoboco.com.br/artigo-google-ads-leads-chamada-qualificados-ia
+- Modo IA do Google testa a cidade da loja na foto do produto: empresa local do Rio precisa deixar endereço e estoque coerentes: https://agencialoboco.com.br/artigo-modo-ia-google-cidade-produto-loja
+- Teto de canal no Performance Max é percentual do orçamento configurado, e não do gasto real: por isso 1% pode virar 27% do custo: https://agencialoboco.com.br/artigo-performance-max-teto-canal-orcamento-configurado
+- Google confirmou roubo de código de dois modelos Gemini em ambiente de teste: a decisão prática é sobre credencial e dado, e não sobre pânico: https://agencialoboco.com.br/artigo-google-gemini-codigo-roubado-ambiente-teste
 - Páginas de empresa do LinkedIn perderam força no Google: confira a busca pelo nome da sua empresa: https://agencialoboco.com.br/artigo-linkedin-pagina-empresa-caiu-google
 - Google Ads ganhou lance automático por grupo de anúncios: teste em um grupo antes de mexer na campanha inteira: https://agencialoboco.com.br/artigo-google-ads-lance-automatico-grupo-anuncios
 - Nome da empresa no ChatGPT só troca uma vez a cada 60 dias: escolha antes de confirmar: https://agencialoboco.com.br/artigo-chatgpt-nome-empresa-troca-60-dias
