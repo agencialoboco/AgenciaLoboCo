@@ -1688,3 +1688,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design dos botoes: foco por teclado dos botoes principais e secundarios com contorno platinado */
 .btn:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
+
+/* Design do blog: foco por teclado do convite de leitura dos cards com sublinhado platinado */
+.blog-card__link:focus-visible{color:var(--text);text-decoration-color:var(--accent-2);text-decoration-thickness:2px;text-underline-offset:5px}
