@@ -1679,3 +1679,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design do cabecalho: foco por teclado do link da marca com contorno platinado */
 .brand:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:6px}
+
+/* Design do cabecalho: foco por teclado do CTA principal com contorno platinado */
+.nav__cta:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:999px}
