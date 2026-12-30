@@ -1685,3 +1685,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design do formulario: foco por teclado do botao de enviar com contorno platinado */
 .form__submit:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
+
+/* Design dos botoes: foco por teclado dos botoes principais e secundarios com contorno platinado */
+.btn:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
