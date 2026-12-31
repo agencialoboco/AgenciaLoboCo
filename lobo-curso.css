@@ -118,3 +118,6 @@
 
 /* Design do curso: foco por teclado dos cards de aula */
 .curso__card:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-color:rgba(223,231,245,.85)}
+
+/* Design do curso: foco por teclado do card de destaque do curso nas mentorias */
+.curso__destaque:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-color:rgba(223,231,245,.85)}
