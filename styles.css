@@ -1646,6 +1646,7 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Area de toque de acessibilidade: link de pular para o conteudo com 44px */
 .skip-link{display:inline-flex;align-items:center;min-height:44px}
+
 /* Areas de toque: links de quem responde e da fonte oficial */
 .quem__links a,.fonte a{display:inline-flex;align-items:center;min-height:44px;padding:2px 1px}
 
@@ -1669,7 +1670,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design da navegacao: foco por teclado do botao de grupo do menu com sublinhado platinado */
 .nav__grupo-btn:focus-visible{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent-2);text-decoration-thickness:2px;text-underline-offset:5px}
-
 
 /* Design da navegacao: foco por teclado do botao do menu mobile com contorno platinado */
 .nav__toggle:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:6px}
@@ -1703,7 +1703,9 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design dos artigos: foco por teclado do link de voltar ao blog com contorno platinado */
 .article__back a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
 /* Design do blog: foco por teclado do link inteiro do card com contorno platinado */
 .blog-card>a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:16px}
 
-
+/* Design da home: foco por teclado dos links de ver todos os artigos com contorno platinado */
+.services__more a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
