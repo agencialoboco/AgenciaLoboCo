@@ -1709,3 +1709,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design da home: foco por teclado dos links de ver todos os artigos com contorno platinado */
 .services__more a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design das fontes: foco por teclado dos links da lista de fontes com contorno platinado */
+.fontes li a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
