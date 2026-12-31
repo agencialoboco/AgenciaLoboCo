@@ -1694,3 +1694,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design do cabecalho: foco por teclado dos links do menu principal com contorno platinado */
 .nav__list a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
+
+/* Design de acessibilidade: foco por teclado do link de pular para o conteudo com contorno platinado */
+.skip-link:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px}
