@@ -1,3 +1,8 @@
+- Google Ads vai pausar a conta inteira de quem anunciar conteúdo restrito sem certificação: o prazo é 30 de janeiro de 2027: https://agencialoboco.com.br/artigo-google-ads-pausa-conta-certificacao-2027
+- Anúncios só de chamada do Google Ads param de veicular em fevereiro de 2027: migre a intenção para campanha com recurso de chamada: https://agencialoboco.com.br/artigo-google-ads-anuncios-so-chamada-fevereiro-2027
+- Formulário de lead no título do anúncio do Google agora exige gasto mínimo e verificação: conta nova começa pela página própria: https://agencialoboco.com.br/artigo-google-lead-form-gasto-minimo-verificacao
+- Duas lojas foram processadas nos EUA por alegação de rastrear quem recusou cookies: o banner não basta, a tag precisa obedecer: https://agencialoboco.com.br/artigo-lojas-processadas-tracking-apos-recusa-cookies
+- HubSpot mostra como seguir a visita que veio de IA até o contato e o negócio: visita de ChatGPT se julga por cliente, e não por sessão: https://agencialoboco.com.br/artigo-hubspot-medida-trafego-ia-chatgpt-crm
 - Site da empresa em domínio de plataforma emprestada: John Mueller explicou por que o Google fica mais cauteloso: https://agencialoboco.com.br/artigo-dominio-proprio-github-google-cautela
 - Google Ads começou a mostrar leads de chamada qualificados por IA: antes de comemorar, confira a gravação e o CRM: https://agencialoboco.com.br/artigo-google-ads-leads-chamada-qualificados-ia
 - Modo IA do Google testa a cidade da loja na foto do produto: empresa local do Rio precisa deixar endereço e estoque coerentes: https://agencialoboco.com.br/artigo-modo-ia-google-cidade-produto-loja
