@@ -1700,3 +1700,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design da prova: foco por teclado dos links dos cards de prova da home com contorno platinado */
 .prova__card a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design dos artigos: foco por teclado do link de voltar ao blog com contorno platinado */
+.article__back a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
