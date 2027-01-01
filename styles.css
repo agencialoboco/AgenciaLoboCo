@@ -1712,3 +1712,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design das fontes: foco por teclado dos links da lista de fontes com contorno platinado */
 .fontes li a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design da prova: foco por teclado dos links de quem responde e da fonte oficial com contorno platinado */
+.quem__links a:focus-visible,.fonte a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
