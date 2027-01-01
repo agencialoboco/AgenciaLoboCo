@@ -1718,3 +1718,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design da indicacao: foco por teclado do link do cartao do programa de indicacao com contorno platinado */
 #lobo-indicacao a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:999px}
+
+/* Design da rolagem: barra de rolagem do Firefox em platinado sobre preto, igual a do WebKit */
+html{scrollbar-color:rgba(223,231,245,.55) #000}
