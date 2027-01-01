@@ -1736,3 +1736,6 @@ html{scrollbar-width:thin}
 
 /* Design das mentorias: foco por teclado dos cards de mentoria com contorno platinado */
 .mentoria__card:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:16px}
+
+/* Design dos artigos: foco por teclado dos links de servico do bloco Continue lendo com contorno platinado */
+.article__related p a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
