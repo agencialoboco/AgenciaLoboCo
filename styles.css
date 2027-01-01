@@ -1727,3 +1727,6 @@ html{scrollbar-color:rgba(223,231,245,.55) #000}
 
 /* Design do formulario: foco por teclado dos links da dica do formulario com contorno platinado */
 .form__hint a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design do curso: foco por teclado dos links de navegacao entre aulas com contorno platinado */
+.curso__nav-ant:focus-visible,.curso__nav-prox:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:12px}
