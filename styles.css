@@ -1724,3 +1724,6 @@ html{scrollbar-color:rgba(223,231,245,.55) #000}
 
 /* Design da faixa de mentorias: foco por teclado do botao secundario do curso com contorno platinado */
 .mentoria__btn-sec:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:999px}
+
+/* Design do formulario: foco por teclado dos links da dica do formulario com contorno platinado */
+.form__hint a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
