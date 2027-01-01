@@ -1,3 +1,8 @@
+- Anúncio no ChatGPT não pode levar para o Instagram: a OpenAI proibiu URL do Instagram e conversa de mensagem como destino: https://agencialoboco.com.br/artigo-chatgpt-ads-proibe-instagram-destino
+- Palavra-chave no Demand Gen não segura mais o Discover e o Gmail: ajuda do Google diz que o anúncio veicula sem restrição nesses canais: https://agencialoboco.com.br/artigo-demand-gen-palavra-chave-discover-gmail
+- Google testa no anúncio patrocinado o mesmo cabeçalho do resultado orgânico: nome do site, favicon e endereço numa linha só: https://agencialoboco.com.br/artigo-google-testa-cabecalho-anuncio-patrocinado
+- ChatGPT começou a mostrar imagens grandes no meio das respostas: a foto da sua página virou parte da resposta, e não enfeite: https://agencialoboco.com.br/artigo-chatgpt-imagens-grandes-respostas
+- Google está etiquetando empresas no Ask Maps: selo curto acima do nome mostra o que a empresa oferece, em teste avistado em restaurantes: https://agencialoboco.com.br/artigo-google-ask-maps-etiquetas-empresa
 - Apagar página ruim em massa não salva o site: Mueller explica noindex, 404 e a melhoria que precisa aparecer: https://agencialoboco.com.br/artigo-mueller-remover-conteudo-ia-massa-noindex-404
 - Perguntas no Modo IA são 3 vezes mais longas e buscas com mais de 15 palavras triplicaram: o que mudar na sua página: https://agencialoboco.com.br/artigo-perguntas-longas-google-modo-ia-3x
 - Citações do ChatGPT apareceram com a etiqueta de IA do Google no Reino Unido: por que o seu relatório de tráfego de IA pode misturar canais: https://agencialoboco.com.br/artigo-chatgpt-citacoes-etiqueta-google-ai-uk
