@@ -1739,3 +1739,6 @@ html{scrollbar-width:thin}
 
 /* Design dos artigos: foco por teclado dos links de servico do bloco Continue lendo com contorno platinado */
 .article__related p a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design do rodape: foco por teclado dos links da area legal com contorno platinado */
+.footer__legal a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
