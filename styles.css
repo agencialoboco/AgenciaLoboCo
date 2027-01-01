@@ -1721,3 +1721,6 @@ a, button { -webkit-tap-highlight-color: rgba(223, 231, 245, .12); }
 
 /* Design da rolagem: barra de rolagem do Firefox em platinado sobre preto, igual a do WebKit */
 html{scrollbar-color:rgba(223,231,245,.55) #000}
+
+/* Design da faixa de mentorias: foco por teclado do botao secundario do curso com contorno platinado */
+.mentoria__btn-sec:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:999px}
