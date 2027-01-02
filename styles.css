@@ -1745,3 +1745,6 @@ html{scrollbar-width:thin}
 
 /* Design do curso: foco por teclado do link de retorno ao indice das aulas com contorno platinado */
 .curso__indice-topo:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:12px}
+
+/* Design dos cards: foco por teclado dos titulos dos cards com contorno platinado */
+.card h3 a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
