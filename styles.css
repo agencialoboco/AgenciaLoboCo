@@ -1751,3 +1751,6 @@ html{scrollbar-width:thin}
 
 /* Design do rodape: foco por teclado dos links de navegacao e sociais com contorno platinado */
 .footer__nav a:focus-visible,.footer__social a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design do blog: foco por teclado dos links de leitura dos cards com contorno platinado */
+.blog-card__link:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
