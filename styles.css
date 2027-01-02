@@ -1748,3 +1748,6 @@ html{scrollbar-width:thin}
 
 /* Design dos cards: foco por teclado dos titulos dos cards com contorno platinado */
 .card h3 a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
+
+/* Design do rodape: foco por teclado dos links de navegacao e sociais com contorno platinado */
+.footer__nav a:focus-visible,.footer__social a:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:4px}
