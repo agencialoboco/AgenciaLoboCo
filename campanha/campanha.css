@@ -252,3 +252,6 @@ p{margin:0}
 .micro { align-items: flex-start; }
 .micro::before { margin-top: .5em; }
 @media (max-width: 560px) { .quem__fatos strong { font-size: 1.2rem; } .quem__fatos li { padding: 12px 10px; } }
+
+/* Design das campanhas: foco por teclado do botao do topo com contorno platinado */
+.topo__cta:focus-visible{outline:3px solid rgba(223,231,245,.65);outline-offset:3px;border-radius:999px}
